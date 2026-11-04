@@ -22,5 +22,9 @@ The vault is in `knowledge/composition/` (Obsidian markdown written for agents).
    `knowledge/composition/data/instruments.json` (full range = error, practical range = warning).
 7. Before handing music to the user, run `workflows/validate-generated-midi.md`.
 
-REAPER mechanics (status, build_beat specs, Kontakt loading, session safety) still follow the project's
-`AGENTS.md`.
+8. Guitar: `orchestration/instruments/classical-guitar-solo.md` (playable fingering, structure) and
+   `performance/guitar-ample-performance.md` (Ample keyswitches, velocity, legato, tremolo).
+
+REAPER mechanics follow the project's `AGENTS.md` (status, session safety). Before writing the session
+through the bridge (build_beat specs, Kontakt/SWAM loading, keyswitches, render and measure), read
+`docs/music-sessions.md`.

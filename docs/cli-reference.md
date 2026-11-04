@@ -1,0 +1,168 @@
+# Reaper Manager CLI Reference
+
+Full flag list: `node .\bin\reaper-manager.js --help`. Run `status` first (see `AGENTS.md`).
+
+Use the CLI rather than writing queue JSON by hand.
+
+Color tracks by name:
+
+```powershell
+node .\bin\reaper-manager.js color --contains CLICK --color red
+```
+
+Color all tracks:
+
+```powershell
+node .\bin\reaper-manager.js color --all --color azul
+```
+
+Create FX returns and sends from selected tracks:
+
+```powershell
+node .\bin\reaper-manager.js returns --count 2 --fx RVerb --from selected
+```
+
+Create FX returns without automatically creating sends:
+
+```powershell
+node .\bin\reaper-manager.js returns --count 2 --fx RVerb --from none
+```
+
+Add FX to selected tracks:
+
+```powershell
+node .\bin\reaper-manager.js add-fx --selected --fx RVerb
+```
+
+Remove FX from all tracks only when explicitly requested:
+
+```powershell
+node .\bin\reaper-manager.js remove-fx --all
+```
+
+Delete tracks only when explicitly requested:
+
+```powershell
+node .\bin\reaper-manager.js delete-tracks --selected
+node .\bin\reaper-manager.js delete-tracks --all
+```
+
+Adjust track volume relatively in dB:
+
+```powershell
+node .\bin\reaper-manager.js volume --all --db -3
+```
+
+Pan tracks:
+
+```powershell
+node .\bin\reaper-manager.js pan --selected --pan L35
+```
+
+Adjust send levels from matching source tracks, optionally filtered by destination:
+
+```powershell
+node .\bin\reaper-manager.js send-volume --selected --dest Reverb --db 2
+```
+
+Adjust selected item volume:
+
+```powershell
+node .\bin\reaper-manager.js item-volume --selected --db -3
+```
+
+Run automatic item gain staging:
+
+```powershell
+node .\bin\reaper-manager.js gain-stage --all-items
+node .\bin\reaper-manager.js gain-stage --selected-items
+node .\bin\reaper-manager.js gain-stage --selected-tracks
+node .\bin\reaper-manager.js gain-stage --contains FLAUTA --preview
+```
+
+Level selected vocal items into take volume envelopes for pre-compressor gain staging, targeting the -18 dBFS working point with a smooth curve by default:
+
+```powershell
+node .\bin\reaper-manager.js vocal-level --selected-items --preview
+node .\bin\reaper-manager.js vocal-level --selected-items
+node .\bin\reaper-manager.js vocal-level --selected-items --replace-envelope
+```
+
+Rebuild clipped peaks (A-SPADE by default, plateau ripple aware) of the first selected item's active take as REAPER sample edits (non-destructive, one undo step). Works on the time selection by default, `--item` for the whole item. The take must have headroom (render it as a new take with lower gain first if it clips at 0 dBFS) and sample edits enabled in Take settings. Needs Python with numpy and scipy:
+
+```powershell
+node .\bin\reaper-manager.js declip --preview
+node .\bin\reaper-manager.js declip
+node .\bin\reaper-manager.js declip --item
+```
+
+Mark vocal syllables that sound thin: `LEJOS` (quieter: singer moved away; `--fix` gives back the physically expected proximity bass plus level) or `FUERTE` (louder: shouted; `--fix` only lowers level). Analyses the first selected item's active take (whole item, or `--selection`), drops `PROX n` markers where each correction starts (re-running replaces them) and, with `--fix`, writes take automation on the original take (volume envelope + automated "Proximity EQ" ReaEQ low shelf; `--replace-envelope` to overwrite) or, with `--fix --render`, adds a corrected render as a new take. Refuses to run on a `prox-fix` take. Needs Python with numpy and scipy:
+
+```powershell
+node .\bin\reaper-manager.js proximity-detect --preview
+node .\bin\reaper-manager.js proximity-detect --fix
+node .\bin\reaper-manager.js proximity-detect --fix --amount 0.7 --mic-cm 5
+```
+
+Undo the last Reaper Manager action during bench tests:
+
+```powershell
+node .\bin\reaper-manager.js undo --count 1
+```
+
+Set track states:
+
+```powershell
+node .\bin\reaper-manager.js track-state --contains VOX --mute on
+node .\bin\reaper-manager.js track-state --selected --solo toggle
+```
+
+Select tracks:
+
+```powershell
+node .\bin\reaper-manager.js select-tracks --contains FLAUTA
+node .\bin\reaper-manager.js select-tracks --contains GTR --mode add
+node .\bin\reaper-manager.js select-tracks --all --mode remove
+```
+
+Rename tracks:
+
+```powershell
+node .\bin\reaper-manager.js rename --contains CLICK --prefix REF_
+```
+
+Create tracks:
+
+```powershell
+node .\bin\reaper-manager.js create-tracks --count 2 --name FX
+```
+
+Create a folder from contiguous selected tracks:
+
+```powershell
+node .\bin\reaper-manager.js folder --selected --name DRUMS
+```
+
+Route tracks to a bus:
+
+```powershell
+node .\bin\reaper-manager.js route-to-bus --selected --bus DRUMS --disable-main
+```
+
+Bypass or enable FX:
+
+```powershell
+node .\bin\reaper-manager.js fx-bypass --selected --fx RVerb --state toggle
+```
+
+Create a standard rock session structure. This clears existing tracks by default, so use it only after an explicit destructive request:
+
+```powershell
+node .\bin\reaper-manager.js rock-template
+```
+
+Translate a simple Spanish request through the local parser:
+
+```powershell
+node .\bin\reaper-manager.js ask "Coloreame todas las pistas que contengan la palabra CLICK de rojo"
+```
