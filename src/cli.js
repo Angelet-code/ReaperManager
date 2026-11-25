@@ -5,6 +5,7 @@ import {
   buildAdjustVolumeCommand,
   buildAutoBalanceCommand,
   buildColorTracksCommand,
+  buildCloseProjectCommand,
   buildCopyBalanceCommand,
   buildCreateReturnsCommand,
   buildCreateTracksCommand,
@@ -15,6 +16,7 @@ import {
   buildGainStageCommand,
   buildInspectProjectCommand,
   buildItemVolumeCommand,
+  buildListProjectsCommand,
   buildPanCommand,
   buildQuantizePlucksCommand,
   buildRemoveFxCommand,
@@ -22,6 +24,7 @@ import {
   buildRockTemplateCommand,
   buildRouteToBusCommand,
   buildSendVolumeCommand,
+  buildSwitchProjectCommand,
   buildSelectTracksCommand,
   buildSelectItemsCommand,
   buildSeparateSibilantsCommand,
@@ -134,6 +137,12 @@ export async function main(argv) {
       return runBuiltCommand({ type: "reload_modules" }, root);
     case "undo":
       return undoCommand(rest, root);
+    case "projects":
+      return runBuiltCommand(buildListProjectsCommand(), root, parseOptions(rest));
+    case "switch-project":
+      return switchProjectCommand(rest, root);
+    case "close-project":
+      return closeProjectCommand(rest, root);
     case "swing":
       return swingCommand(rest, root);
     case "humanize":
@@ -440,6 +449,24 @@ async function undoCommand(args, root) {
   return runBuiltCommand(buildUndoCommand({ count: options.count || options._[0] || 1 }), root, options);
 }
 
+function projectTabOptions(options) {
+  const positional = options._?.[0];
+  const index = options.index ?? (positional !== undefined && /^\d+$/.test(String(positional)) ? positional : undefined);
+  const name = options.name ?? (index === undefined ? positional : undefined);
+  return { index, name: typeof name === "string" ? name : undefined };
+}
+
+async function switchProjectCommand(args, root) {
+  const options = parseOptions(args);
+  return runBuiltCommand(buildSwitchProjectCommand(projectTabOptions(options)), root, options);
+}
+
+async function closeProjectCommand(args, root) {
+  const options = parseOptions(args);
+  const command = buildCloseProjectCommand({ ...projectTabOptions(options), save: options.save === true });
+  return runBuiltCommand(command, root, options);
+}
+
 async function colorCommand(args, root) {
   const options = parseOptions(args);
   return runBuiltCommand(buildColorTracksCommand(options), root, options);
@@ -570,6 +597,10 @@ function printHelp() {
   node ${bin} route-to-bus --selected --bus DRUMS --disable-main
   node ${bin} fx-bypass --selected --fx RVerb --state toggle
   node ${bin} undo --count 1
+  node ${bin} projects
+  node ${bin} switch-project --index 2
+  node ${bin} switch-project --name "La Forja"
+  node ${bin} close-project --index 2 [--save]
   node ${bin} music profiles --assumed
   node ${bin} music resolve --profile swam/flute-3
   node ${bin} rock-template

@@ -924,6 +924,113 @@ local function command_save_project(command)
   return { path = saved }
 end
 
+-- Open project tabs in tab order (1-based index), with the active one marked.
+local function project_tabs()
+  local active = reaper.EnumProjects(-1, "")
+  local tabs = {}
+  local i = 0
+  while true do
+    local proj, path = reaper.EnumProjects(i, "")
+    if not proj then break end
+    path = path or ""
+    local name = path:match("([^/\\]+)$") or ""
+    if name == "" then name = "(sin guardar)" end
+    tabs[#tabs + 1] = {
+      index = i + 1,
+      name = name,
+      path = path,
+      active = proj == active,
+      dirty = reaper.IsProjectDirty(proj) ~= 0,
+      tracks = reaper.CountTracks(proj),
+      proj = proj
+    }
+    i = i + 1
+  end
+  return tabs
+end
+
+local function public_tab(tab)
+  return { index = tab.index, name = tab.name, path = tab.path, active = tab.active, dirty = tab.dirty,
+    tracks = tab.tracks }
+end
+
+-- List the open project tabs: { }
+local function command_list_projects()
+  local list = {}
+  for _, tab in ipairs(project_tabs()) do list[#list + 1] = public_tab(tab) end
+  return { projects = list, count = #list }
+end
+
+-- Resolve one tab from { index (1-based) | name (substring of tab name or path) }.
+local function find_project_tab(tabs, command, label)
+  if command.index ~= nil then
+    local index = math.floor(tonumber(command.index) or 0)
+    local target = tabs[index]
+    if not target then error("no project tab " .. tostring(command.index) .. " (open tabs: " .. #tabs .. ")") end
+    return target
+  end
+  local query = tostring(command.name or ""):lower()
+  if query == "" then error(label .. " needs index or name") end
+  local matches = {}
+  for _, tab in ipairs(tabs) do
+    if tab.name:lower():find(query, 1, true) or tab.path:lower():find(query, 1, true) then
+      matches[#matches + 1] = tab
+    end
+  end
+  if #matches == 0 then error("no project tab matches '" .. tostring(command.name) .. "'") end
+  if #matches > 1 then
+    local names = {}
+    for _, tab in ipairs(matches) do names[#names + 1] = tab.index .. ": " .. tab.name end
+    error("ambiguous project name '" .. tostring(command.name) .. "': " .. table.concat(names, ", "))
+  end
+  return matches[1]
+end
+
+-- Bring another project tab to the front: { index | name }
+local function command_switch_project(command)
+  local target = find_project_tab(project_tabs(), command, "switch_project")
+  reaper.SelectProjectInstance(target.proj)
+  reaper.UpdateArrange()
+  local _, path = reaper.EnumProjects(-1, "")
+  target.active = true
+  local result = public_tab(target)
+  result.path = path or target.path
+  result.tracks = reaper.CountTracks(0)
+  return { switched = result }
+end
+
+-- Close one project tab: { index | name, save (bool) }. A tab with unsaved changes is refused unless save is
+-- true (REAPER would otherwise open a blocking "save changes?" dialog); an unsaved tab with no file cannot be
+-- saved without a dialog and is refused too. The previously active tab is brought back afterwards.
+local function command_close_project(command)
+  local tabs = project_tabs()
+  local target = find_project_tab(tabs, command, "close_project")
+  local previous
+  for _, tab in ipairs(tabs) do if tab.active then previous = tab end end
+  local saved = false
+  if target.dirty then
+    if command.save ~= true then
+      error("project tab " .. target.index .. " (" .. target.name .. ") has unsaved changes; " ..
+        "save it first or pass save=true")
+    end
+    if target.path == "" then error("project tab " .. target.index .. " was never saved; save it with a path first") end
+    reaper.Main_SaveProject(target.proj, false)
+    if reaper.IsProjectDirty(target.proj) ~= 0 then error("saving " .. target.name .. " failed; tab left open") end
+    saved = true
+  end
+  reaper.SelectProjectInstance(target.proj)
+  reaper.Main_OnCommand(40860, 0) -- Close current project tab
+  if previous and previous.proj ~= target.proj then
+    for _, tab in ipairs(project_tabs()) do
+      if tab.proj == previous.proj then reaper.SelectProjectInstance(tab.proj) end
+    end
+  end
+  reaper.UpdateArrange()
+  local remaining = {}
+  for _, tab in ipairs(project_tabs()) do remaining[#remaining + 1] = public_tab(tab) end
+  return { closed = public_tab(target), saved = saved, projects = remaining, count = #remaining }
+end
+
 -- Lock one part to another's real timing (a bass to the kick): { tracks | contains (followers), to (guide track),
 --   window_ms (default 45), offset_ms (lag behind the guide, default 0) }.
 -- Follower notes within the window of a guide note start exactly on it (+ offset); the rest take the shift of
@@ -1263,6 +1370,9 @@ function M.register(registry)
   registry.command("write_envelope", command_write_envelope)
   registry.command("open_project", command_open_project, { bypass_undo = true })
   registry.command("save_project", command_save_project, { bypass_undo = true })
+  registry.command("list_projects", command_list_projects, { read_only = true })
+  registry.command("switch_project", command_switch_project, { bypass_undo = true })
+  registry.command("close_project", command_close_project, { bypass_undo = true })
   registry.command("flatten_tempo", command_flatten_tempo)
   registry.command("fx_params", command_fx_params, {
     read_only = function(command) return command.params == nil end

@@ -110,6 +110,29 @@ Undo the last Reaper Manager action during bench tests:
 node .\bin\reaper-manager.js undo --count 1
 ```
 
+List the open project tabs (read-only) and bring another one to the front. Every other command acts on the
+active tab, so switch first and check `status` before mutating. Index is 1-based in tab order; `--name` matches
+a substring of the tab's file name or path and fails if several tabs match. Switching creates no undo point.
+
+```powershell
+node .\bin\reaper-manager.js projects
+node .\bin\reaper-manager.js switch-project --index 2
+node .\bin\reaper-manager.js switch-project --name "La Forja"
+```
+
+Close a tab (same `--index`/`--name` target). A tab with unsaved changes is refused, because REAPER would open a
+blocking "save changes?" dialog; pass `--save` to save it first (only for tabs that already have a file). Unsaved
+changes are never discarded. The previously active tab comes back to the front afterwards. Only close a tab the
+user asked to close.
+
+```powershell
+node .\bin\reaper-manager.js close-project --index 2
+node .\bin\reaper-manager.js close-project --name "prueba" --save
+```
+
+To start a new project in its own tab, use the bridge commands `save_project` with a `path` and then
+`open_project` on that path (see `docs/music-sessions.md`).
+
 Set track states:
 
 ```powershell

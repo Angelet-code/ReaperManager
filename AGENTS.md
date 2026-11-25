@@ -13,7 +13,7 @@ If the user asks for a REAPER action, do not start with broad repo exploration. 
 3. If the bridge is stopped or missing, ask the user to press the `Reaper Manager` toolbar button in REAPER. Do not reinstall unless the user asks for install/repair or the installed bridge is clearly outdated.
 4. For simple requests, use one primitive command. For compound requests, use several primitive commands so REAPER undo stays granular.
 5. Only inspect source files when adding/changing capabilities, debugging a failure, or when no existing command can satisfy the request. Only inspect `.reaper-manager\queue` after a timeout or suspected stale command.
-6. Work on the active REAPER project/tab reported by `status`; do not try to switch tabs unless the user explicitly asks.
+6. Work on the active REAPER project/tab reported by `status`; do not switch tabs unless the user explicitly asks (`projects` lists tabs, `switch-project --index N | --name X` switches, `close-project` closes only on request and never discards unsaved changes).
 7. Summarize what changed and how many tracks/items/sends were affected.
 
 Common direct mappings:

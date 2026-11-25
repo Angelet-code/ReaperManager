@@ -28,6 +28,10 @@ import {
   buildSeparateSibilantsCommand,
   buildTrackStateCommand,
   buildUndoCommand,
+  buildListProjectsCommand,
+  buildSwitchProjectCommand,
+  buildCloseProjectCommand,
+  normalizeCommand as normalizeForTabs,
   buildVocalLevelCommand,
   parseColor,
   parsePan
@@ -711,6 +715,26 @@ test("buildUndoCommand validates the undo count", () => {
   assert.throws(() => buildUndoCommand({ count: 0 }), /Undo count/);
   assert.throws(() => buildUndoCommand({ count: 1.5 }), /Undo count/);
   assert.deepEqual(buildUndoCommand({ count: "2" }), { type: "undo", count: 2 });
+});
+
+test("project tab commands build list and switch payloads", () => {
+  assert.deepEqual(buildListProjectsCommand(), { type: "list_projects" });
+  assert.deepEqual(buildSwitchProjectCommand({ index: "2" }), { type: "switch_project", index: 2 });
+  assert.deepEqual(buildSwitchProjectCommand({ name: " La Forja " }), { type: "switch_project", name: "La Forja" });
+  assert.throws(() => buildSwitchProjectCommand({}), /exactly one/);
+  assert.throws(() => buildSwitchProjectCommand({ index: 1, name: "x" }), /exactly one/);
+  assert.throws(() => buildSwitchProjectCommand({ index: 0 }), /starting at 1/);
+  assert.throws(() => buildSwitchProjectCommand({ index: 1.5 }), /starting at 1/);
+  assert.deepEqual(normalizeForTabs({ type: "list_projects" }), { type: "list_projects" });
+  assert.deepEqual(normalizeForTabs({ type: "switch_project", index: 3 }), { type: "switch_project", index: 3 });
+});
+
+test("close-project needs one tab target and only saves when asked", () => {
+  assert.deepEqual(buildCloseProjectCommand({ index: "2" }), { type: "close_project", index: 2 });
+  assert.deepEqual(buildCloseProjectCommand({ name: "Forja", save: true }), { type: "close_project", name: "Forja", save: true });
+  assert.deepEqual(buildCloseProjectCommand({ index: 1, save: "yes" }), { type: "close_project", index: 1 });
+  assert.throws(() => buildCloseProjectCommand({}), /close-project needs exactly one/);
+  assert.deepEqual(normalizeForTabs({ type: "close_project", index: 2 }), { type: "close_project", index: 2 });
 });
 
 test("CLI help lists the separate-sibilants command surface", () => {
