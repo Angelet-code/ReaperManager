@@ -43,6 +43,7 @@ Translate with [[library-translation-table]] before using a number on another li
 | [[legato-overlap-and-attack-offsets]] | Overlaps, slur velocity, early starts for slow attacks | overlap ~35 ms median (10–150); slur velocity by note length; CSS-type delays are library-specific |
 | [[velocity-and-timing-humanization]] | Humanizing timing and velocity of any part | played-in spread is ±25–45 ms (p10–p90), velocity sd ~20–26 |
 | [[modeled-instruments-swam]] | Programming SWAM or Sample Modeling soloists | CC11 = breath/bow, CC1 = vibrato, velocity on overlap = portamento; the manual's numbers and our validated set |
+| [[spitfire-symphony-orchestra]] | Writing MIDI for any Spitfire Symphony Orchestra (SSO) patch, or choosing Performance vs All-techniques | Performance patches: overlap = legato, velocity picks attack and slur type (strings slur 1–19 = portamento); TP winds/brass CC21 0–9 = flutter; latching keyswitches from MIDI 0; UACC; timing undocumented, open questions listed |
 | [[guitar-ample-performance]] | MIDI for an Ample Sound guitar (classical L), or a guitar/tremolo that sounds mechanical or too strong | String Force before every note; legato = keyswitch + overlap on one string; soft velocity layer (<64); dynamics inside figures, per phrase and per pickup; tremolo open work |
 
 ## Code

@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-02T23:27:52.813Z",
+  "generated": "2026-11-04T00:49:57.620Z",
   "root": "knowledge/composition",
-  "count": 178,
+  "count": 179,
   "notes": [
     {
       "id": "film-scoring.action-ostinato-pedal-gallop",
@@ -8505,7 +8505,7 @@
         "legato-overlap-and-attack-offsets",
         "cc-expression-phrase-shapes"
       ],
-      "words": 1596
+      "words": 1711
     },
     {
       "id": "performance.modeled-instruments-swam",
@@ -8544,6 +8544,63 @@
         "legato-overlap-and-attack-offsets"
       ],
       "words": 833
+    },
+    {
+      "id": "performance.spitfire-symphony-orchestra",
+      "path": "performance/spitfire-symphony-orchestra.md",
+      "link": "[[spitfire-symphony-orchestra]]",
+      "title": "Programming Spitfire Symphony Orchestra (SSO, Kontakt 2024–2025)",
+      "domain": "performance",
+      "style_scope": "Spitfire Symphony Orchestra Kontakt library v1.0–1.4.x (relaunch, new UI)",
+      "tags": [
+        "spitfire",
+        "sso",
+        "kontakt",
+        "legato",
+        "keyswitch",
+        "uacc",
+        "velocity",
+        "vibrato",
+        "timpani",
+        "harp",
+        "piano",
+        "library-guide"
+      ],
+      "aliases": [
+        "SSO",
+        "Spitfire Symphony Orchestra",
+        "Spitfire Symphonic Strings",
+        "Symphonic Brass",
+        "Symphonic Woodwinds",
+        "Performance legato Spitfire",
+        "Total Performance",
+        "UACC",
+        "keyswitches Spitfire",
+        "timbales SSO",
+        "arpa SSO",
+        "harp pedals",
+        "glissando arpa",
+        "piano SSO"
+      ],
+      "use_when": "Writing MIDI (notes, velocity, CC1/CC11/CC21 curves, keyswitches) for any Spitfire Symphony Orchestra patch, or choosing between its Performance, Total Performance and All-techniques patches.",
+      "summary": "SSO Performance patches choose the articulation from velocity, overlap and playing speed: overlap = legato; on strings the slur velocity picks portamento (1–19), fingered (20–84) or bowed (85–127), and the first note's velocity picks a smooth (1–9) or short-articulated attack. Total Performance winds and brass read CC21 0–9 as flutter tongue, so never park vibrato at 0. All-techniques patches use latching keyswitches from MIDI 0. Timing and latency are undocumented: measure before setting early starts.",
+      "sources": [
+        "SSO user manual (Spitfire, 96 pp., (c) 2026) p.11-19, 26-30, 36, 43-49, 53-59, 61-70, 77-81, 87, 89-95",
+        "SSO What's New 1.0.1 PDF p.6-12",
+        "SSO changelogs 1.0.1, 1.0.2, 1.1, 1.3, 1.3.4 (local Documentation) and 1.4.7 (support.spitfireaudio.com)",
+        "Spitfire support: Total Performance additions (article 11815652)",
+        "Spitfire Symphonic Brass manual v5 p.9, 17",
+        "secondary: Sound On Sound SSO review 2024; Steinberg forum thread 914288"
+      ],
+      "related": [
+        "_performance",
+        "library-translation-table",
+        "user-taste",
+        "legato-overlap-and-attack-offsets",
+        "cc-expression-phrase-shapes",
+        "orchestral-mockup-template"
+      ],
+      "words": 2394
     },
     {
       "id": "performance.tutti-balance-by-role",

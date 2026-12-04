@@ -42,7 +42,7 @@ cercana a SWAM.
 | B1 | **VI-Control: "Consolidated list of MIDI mockups and project files for study"** (ene. 2026) | Índice maestro: Balfe, Duc, LOTR Prologue, Star Wars Main Title, Oppenheimer, The Village (Gleckman), packs de pago… | Varios | Varía | Varias | El índice es gratis; algunos enlaces son de pago o de Patreon | https://vi-control.net/community/threads/consolidated-list-of-midi-mockups-and-project-files-for-study.169383/ | V |
 | B2 | **VSL "Movie Masterpieces" (Jay Bacal)** | Unos 30 temas de cine como proyectos de Cubase, entre ellos **John Powell, HTTYD 2 "Together We Map the World"**, además de Goldsmith, Horner, Zimmer e Hisaishi. | .cpr (Cubase) + vídeo/mp3 | Sí, pero las articulaciones van por *expression maps* y una exportación a MIDI las pierde | VSL Synchron (VE Pro) | Gratis; necesita Cubase para exportar (la prueba de 60 días sirve) | https://www.vsl.co.at/masterpieces · hilo: https://vi-control.net/community/threads/the-final-batch-10-new-vsl-movie-masterpieces-cubase-projects-available.136593/ | V (la página oficial dio 502 una vez) |
 | B3 | **Ashton Gleckman: "Film Score Project Files – Download Hub"** | Unas 40 maquetas estilo Zimmer/Nolan (Interstellar, Dune, Dark Knight, Gladiator…). | Proyectos y MIDI; formato sin especificar | Sí (I) | Varias | Gratis | https://vi-control.net/community/threads/film-score-project-files-download-hub.73680/ | V |
-| B4 | **Lorne Balfe: proyectos oficiales** | Cubase + MIDI de MI: Fallout, His Dark Materials, The Crown, AC3, Kung Fu Panda 3… "para estudio", a cambio de una donación benéfica (2020). | .cpr + .mid | Sí | Sobre todo Spitfire | Gratis | Enlaces de Hightail listados en B1; post original: https://x.com/Lornebalfe/status/1268550100697133065. **Probablemente caducados.** | I |
+| B4 | **Lorne Balfe: proyectos oficiales** | Cubase + MIDI de MI: Fallout, His Dark Materials, The Crown, AC3, Kung Fu Panda 3… "para estudio", a cambio de una donación benéfica (2020). | .cpr + .mid | Sí | Sobre todo Spitfire | Gratis | Enlaces de Hightail listados en B1; post original: https://x.com/Lornebalfe/status/1268550100697133065. Vivos el 2026-11-04; los 15 `.mid` están en el lote 3 | V |
 | B5 | **Sonuscore LUX** | 8 demos con .mid (Tilman Sillescu, Robin Hoffmann…), entre ellas una maqueta de Scheherazade. | .mid | Probable | LUX Orchestral | Gratis, parece que sin cuenta | https://www.sonuscore.com/demos-and-midifiles/ | V |
 | B6 | **Thinkspace (Guy Michelmore) con Orchestral Tools** | Proyecto Cubase de Berlin Orchestra; Con Sordino Strings con proyecto Cubase, MIDI, stems y mezcla. | .cpr + .mid | Probable | OT Berlin | Gratis a cambio del email | https://thinkspace.ac.uk/signup/orchestral-tools · https://thinkspace.ac.uk/?p=100798 | V |
 | B7 | **VSL Synchron Prime "BOOSTER" / Orchestration Recipes** | Canciones-tutorial con proyectos para varios DAW, un MIDI y presets. | .mid + proyectos | Sí (I) | Synchron Prime | Gratis vía Vienna Assistant (requiere cuenta VSL) | https://www.vsl.co.at/tutorials/guides/orchestration-recipes/start | Disponibilidad actual sin confirmar |
@@ -540,7 +540,7 @@ misma regla que en el lote 1: solo análisis, nunca al repo y nunca copiar.
 | VSL Movie Masterpieces (Jay Bacal, unas 30 piezas, entre ellas *HTTYD 2*) | Son `.cpr` de **Cubase**, de 11–13 MB cada uno (Mulan 11,5 MB, Howl 13,4 MB, en Dropbox). Exportar el MIDI requiere Cubase (prueba de 60 días con cuenta Steinberg). Las *expression maps* se pierden, así que hay que anotar las articulaciones a mano. Merece la pena para el balance de tutti, pero lo decide el usuario: cuenta, instalación y tiempo |
 | Carpeta de Drive con *Finding Nemo* Main Title (21 KB), *Concerning Hobbits* (106 KB) y *No Time to Die* Final Ascent / Matera (173 / 80 KB) | Aparece en el índice justo después de los packs **de pago** de Benjamin Botkin y sin autor. Podría ser contenido de pago compartido sin permiso. No se descarga hasta confirmar su origen |
 | Ashton Gleckman, *Narnia – Free Pack* | 1,1 GB: lleva audio o stems. Si interesa, solo el MIDI suelto |
-| Lorne Balfe (unos 25 proyectos en Hightail) | Proyectos de Cubase grandes; enlaces de 2020, probablemente caducados; habría que abrir Hightail uno a uno |
+| Lorne Balfe: los `.cpr` y los stems | Los enlaces siguen vivos (comprobado el 2026-11-04) y cada envío trae un `.mid` suelto, así que no hace falta Cubase. Los 15 `.mid` se descargaron en el lote 3. Los `.cpr` (7–40 MB) y los stems (1,2 y 2,6 GB) no se bajan |
 | *Oppenheimer – Can You Hear The Music* (Dropbox) | Dropbox no da el tamaño sin descargar; la autoría no se indica |
 | ProjectSAM tutorials, Audio Imperia Nucleus | MIDI pensado para librerías que no tenemos |
 | Patreon / Synthestration / Forte / ManyWorlds (este último tiene MIDI para SWAM a 4,80–6,99 £ cada uno) | De pago. ManyWorlds podría interesar por SWAM, pero lo decide el usuario |
@@ -818,3 +818,170 @@ alineados en el compás 52 (120,79 s), con A sonando. Lo abre `open_project` en 
 | Entrada de cuerda en 59:1 | **137,4 s** | +141 ms | +1 | +11 |
 | Ligado en 60:1, junto al pizzicato | **139,7 s** | +83 ms | −57 | −7 |
 | Tutti en 64:1 y ligado en 64:2½ | **149,2 s y 150,4 s** | +139 / +100 ms | −31 / −70 | +29 / −15 |
+
+## Lote 3: sesiones de Lorne Balfe (2026-11-04)
+
+Son 15 `.mid` (1,97 MB) de los envíos de Hightail de 14th Street Music de 2020. Hightail solo sirve los
+archivos con la sesión del navegador (`curl` da 401), así que se bajaron como un zip desde el navegador
+integrado. Están en `reference-midi/_downloads/balfe/`, catalogados en `catalog.json` (grupo `tutti`) y
+con una tabla por pista en `reference-midi/_reports/balfe/` (`--tracks`).
+
+Los nombres de pista dicen la librería. La base es la familia de **Spitfire Symphony Orchestra**
+(Symphonic Strings, Brass y Woodwinds, Spitfire Percussion), mezclada con Albion, Chamber y Solo
+Strings, Mural, HZ Strings/Percussion y sintes. Es la mejor referencia que tenemos para SSO.
+
+| Pieza | Pistas SSO | Notas en SSO |
+|---|---|---|
+| The Crown – Main Titles | 14/19 | 97 % |
+| COD MW2 – Main Theme | 22/31 | 77 % |
+| The Crown – Duck Shoot | 17/30 | 67 % |
+| Assassin's Creed 3 – Main Theme | 16/25 | 64 % |
+| His Dark Materials – Main Titles | 35/54 | 60 % |
+| His Dark Materials – The Life of Roger Parslow | 25/35 | 60 % |
+| 6 Underground – I Am The Danger | 10/24 | 53 % |
+| Beyond Two Souls – Jodie's Theme | 7/10 | 46 % |
+| Kung Fu Panda 3 – Father and Son | 20/46 | 46 % |
+| Penguins of Madagascar – Main Theme | 36/56 | 43 % |
+| Mission Impossible Fallout – Main Theme | 32/73 | 33 % |
+| Genius S2 – Main Titles | 14/29 | 21 % |
+| His Dark Materials S2 – Main Theme | 3/51 | 10 % |
+| Bad Boys For Life – Main Theme | 14/47 | 8 % |
+| His Dark Materials S2 – Ruta Skadi | 3/77 | 0 % |
+
+El recuento es por nombre de pista, así que es aproximado. Licencia: compartidas por el compositor para
+estudio, sin más condiciones. Se usan solo para medir, como el resto.
+
+## Perfil de SSO medido en las sesiones de Balfe (2026-11-04)
+
+**Cómo se midió.** `scripts/build-balfe-sso-catalog.mjs` agrupa las pistas SSO de los 15 MIDI por sección y
+articulación y escribe `reference-midi/balfe-sso.json`. Se excluyen las copias "(D)", los patches
+multiarticulación "Core Tech", los trémolos y los *falls*. Después se pasan por
+`analyze-reference-midi.mjs --catalog` (informe en `reference-midi/_reports/balfe/sso-profile.md`) y por
+`scripts/cc-pair-fit.mjs`, que relaciona CC1 con CC11.
+
+**Límite.** Balfe usaba las librerías Symphonic sueltas (2015–2020), con un patch por articulación
+("Long", "SPICC", "Pleg" = Performance legato), no el SSO de 2024. El manual de 2024 dice que el esquema de
+velocity de Performance strings es el mismo, pero conviene confirmarlo de oído. El retardo de pista que
+tuviera en Cubase no está en el MIDI.
+
+| Grupo | Pistas | Notas | CC1 en notas | CC11 en notas | Ajuste CC1 = k·CC11 + c |
+|---|---|---|---|---|---|
+| Cuerda legato (Pleg) | 19 | 873 | 112 | 108 | 0,98·CC11 − 4 |
+| Cuerda larga | 40 | 2369 | 100 | 100 | 0,97·CC11 − 8 |
+| Cuerda corta | 33 | 18447 | fijo | 78 (fijo por pasaje) | — |
+| Metal largo | 49 | 2158 | 94 | 93 | 0,93·CC11 + 4 |
+| Metal legato | 6 | 218 | 119 | 111 | 0,95·CC11 + 6 |
+| Metal corto | 25 | 1369 | fijo | 98 (fijo) | — |
+| Madera larga | 12 | 342 | 76 | 76 | 1,21·CC11 − 21 |
+| Madera corta | 13 | 1015 | — | 64 (fijo) | — |
+
+### Lo que hace Balfe con SSO
+
+1. **Sin desplazar nada en el MIDI.** Las notas están en la rejilla: 0 ms de desfase en todos los grupos y
+   86–100 % cuantizado. No adelanta las notas ni humaniza el tiempo.
+2. **CC1 y CC11 se mueven juntos**, como un solo gesto (correlación 0,83–0,90). CC1 sigue a CC11 casi 1:1
+   (pendiente 0,93–0,98) en cuerda y metal, y más abierto en madera (1,21). Los dos se escriben densos, unos
+   10 eventos por segundo.
+3. **Las cortas no llevan curva.** CC1 y CC11 quedan fijos en cada pasaje y la dinámica va en la velocity.
+4. **Velocity de las cortas.** En cuerda va a 108 en tiempo fuerte y a 93 en débil (acento de unos 15
+   puntos), con desviación típica de 24. En metal va casi siempre a 123–127 y el nivel lo pone CC11 (~98).
+   En madera va de 93 a 107.
+5. **Duración de las cortas** respecto al intervalo entre notas: 0,52 en cuerda, 0,58 en metal, 0,30 en
+   madera.
+6. **Legato de cuerda (Performance).** Solape de 45 ms (30–45). La velocity de ligado va a 85–91
+   (legato con cambio de arco, zona 85–127) y la del primer ataque a 92 (ataque articulado). Las líneas
+   son continuas: duración/intervalo igual a 1 y sin huecos.
+7. **Forma de frase en las largas.**
+   - La curva empieza a subir **210–305 ms antes** del note-on (mediana 212 en legato, 272 en largas,
+     305 en metal).
+   - El pico llega pronto (al 5–11 % de la frase) y se mantiene en una meseta al 85–95 % del máximo.
+   - El final cae despacio: 0,5–2 s en cuerda larga, y en madera baja hasta el 46 % del pico.
+8. **Respiración entre frases.** 0 ms en cuerda, unos 78 ms en metal, unos 25 ms en madera.
+9. **Vibrato (CC21) casi no se usa.** Solo 13 de 39 pistas largas de cuerda lo escriben. Cuando aparece
+   va a ~64 en cuerda y ~80–90 en madera, y llega a la mitad hacia el 40 % de la nota (unos 520 ms en
+   cuerda).
+
+### Comparado con nuestro perfil (`src/music/profiles/spitfire-sso.json` y R17)
+
+| Parámetro | Nuestro | Balfe | Propuesta para un A/B |
+|---|---|---|---|
+| `dynamics.layerMap` (CC1 desde CC11) | 0,78·x + 6 (A) | ~0,97·x − 6 en cuerda, 0,93·x + 4 en metal, 1,2·x − 20 en madera | por familia, con los valores de Balfe |
+| Solape de legato | 60 ms | 45 ms | 45 ms |
+| Velocity de ligado (Performance strings) | 50–66, ligado de dedo | 85–91, cambio de arco | B = 88 y comparar |
+| Velocity del primer ataque (Performance) | 7, entrada suave | 92, ataque articulado | B = 92 en entradas marcadas y 7 en las suaves |
+| Adelanto de ataque y de ligado | 50 / 90 ms (A) | 0 ms en el MIDI | B = 0 |
+| Anticipo de la curva antes del note-on | 120–150 ms (R17) | 210–305 ms | B = 220 ms |
+| Vibrato de sección | inicio al 60 %, en todas las largas | casi nunca; ~64 cuando aparece | B = sin CC21 salvo en frases expresivas |
+| Cortas: velocity en tiempo fuerte y débil | humanizado (6–7 ms) | 108 / 93 en cuerda, ~127 en metal | acento de 15 puntos en cuerda y metal a 120–127 con CC11 bajo |
+
+Nada de esto cambia todavía los valores por defecto del motor. Según R17, cada cambio necesita un A/B de
+oído a igual sonoridad. Lo que más cambia el sonido son la velocity de legato (dedo o arco) y el adelanto
+de 0 ms.
+
+### A/B de oído del perfil de Balfe (2026-11-04)
+
+Se hizo a ciegas en dos pasajes de Cartografía del Viento SSO: c. 142–161 (legato de violines, trompas y
+cuerda larga) y c. 1004–1019 (cortas, trompas y legato). La sonoridad se igualó a ±0,4 dB. El usuario eligió
+X, que era **A (el perfil actual)** en los dos pasajes, pero dijo que casi no notaba la diferencia porque
+los sintes tapaban la orquesta. **Resultado no concluyente**: hay que repetirlo con la cuerda expuesta.
+
+Lo que se probó junto en B: adelanto de 0 ms, CC1 casi 1:1 con la curva, solape de 45 ms, y en la cuerda
+Performance ligado con cambio de arco (velocity 87–91) y primer ataque articulado (90). No se sabe cuál de
+estos cambios pesa más. Si se quiere separar, lo más probable son el legato con arco y quitar el adelanto.
+Archivos: `renders/ab-balfe/` (renders, clave y proyecto de escucha), `out_ab/A` y `out_ab/B`, y el perfil
+`src/music/profiles/spitfire-sso-balfe.json`.
+
+## Cuerda solista: lo que ya teníamos, medido por separado (2026-11-04)
+
+**Cómo se midió.** El catálogo `reference-midi/soloists.json` reúne solo pistas de cuerda solista,
+agrupadas por instrumento y tipo de librería, y se pasa por `analyze-reference-midi.mjs --catalog`.
+Informe completo en `reference-midi/_reports/soloists.md` y `.json`.
+
+| Grupo | Fuente | Notas | Tipo |
+|---|---|---|---|
+| vln/vla/vc-csss | Cinematic Studio Solo Strings, vídeo de presentación (desarrollador) | 114 / 30 / 44 | sampleada, como SSO |
+| vln-sm, vla-sm | Sample Modeling: Vicentini (Paganini, Chaikovski), Roemer, Mulawa (Reger) | 698 / 54 | modelada, como SWAM |
+| vln/vla/vc-reveal | Cuarteto REVEAL de Sample Modeling, emparejado con la grabación real | 301 / 127 / 117 | modelada |
+| vln/vc-swam-live | Reo, SWAM tocado en directo con teclado MPE | 305 / 100 | SWAM |
+| vln/vc-midfild | MID-FiLD, frases de melodía principal (CC1) | 17706 / 7675 | dataset |
+
+### Capa del intérprete (comparable entre librerías)
+
+| Métrica | Modeladas (SM, REVEAL, SWAM en directo) | CSSS | MID-FiLD | Nuestro SWAM | Nuestro chelo SSO |
+|---|---|---|---|---|---|
+| Timing del ataque | mediana 0, ±25 ms (p10–p90) | ±45 ms | en la rejilla | ±24 ms (R17) | adelanto 10 ms |
+| Solape de legato | 23–47 ms | ver nota | 36–42 ms | 28–50 ms | 60 ms |
+| Curva: inicio / pico | 0,54–0,71 | 0,68–0,76 | 0,76–0,79 | arranca al 60 % | — |
+| Curva: anticipo antes del note-on | 170–240 ms | 0 | 0 | **120 ms** | — |
+| Curva: posición del pico | 0,30–0,46 | 0,27–0,38 | 0,49–0,51 | — | — |
+| Valle en las ligadas | **7–13 % del nivel** (SWAM en directo 12–21 %) | ~0 | 1–2 % | **0** (solo en los cambios de arco) | — |
+| Valle al rearticular | 16–38 % | ~0 | 2 % | 12 puntos de CC (~17 %) | — |
+| Vibrato: llega a la mitad | 0,13–0,32 de la nota (violín 265–420 ms; viola 125–160 ms) | sin CC | — | violín 120 ms, chelo 140 ms | por frase, inicio 0,45 |
+| Vibrato al empezar la nota | 0 (REVEAL) o ~39 (SM) | — | — | 35 % de la profundidad | — |
+
+**Notas**
+- **CSSS** no se puede comparar en solape y huecos. Liga con un solape enorme (95–614 ms) y deja huecos de
+  140–190 ms. Lo más probable es que active el legato con el pedal (CC64) y que el vídeo alterne notas
+  sueltas y ligadas. Su velocity de ligado (36–43) cae en la zona de legato lento de CSS, el equivalente al
+  ligado de dedo de SSO (20–84).
+- **REVEAL**, la única fuente comparada con músicos reales, usa poco vibrato: en la mediana de las notas
+  largas el CC de vibrato se queda en 0, y en el chelo no aparece. Sus frases son cortas (1,1–1,3 s, unas 3
+  notas), con estilo de cuarteto clásico.
+- **SWAM en directo** cae casi a 0 al final de la frase (el 91–93 % del máximo), igual que nuestra regla de
+  dejar caer CC11 antes del último note-off.
+
+### Qué sugiere para nuestros solistas (pendiente de A/B de oído)
+
+Nuestro SWAM ya coincide en timing, solape y forma general de la frase. Las diferencias claras son tres,
+todas de la capa del intérprete:
+
+1. **Anticipo de la curva:** las referencias empiezan a subir 170–240 ms antes de la nota; nosotros, 120 ms.
+2. **Valle en las ligadas:** las referencias bajan la expresión un 7–13 % en cada cambio de nota ligada;
+   nosotros solo bajamos en los cambios de arco. Esto choca con la regla de "una curva continua sin valles
+   en las ligadas", que se validó para vientos SWAM, no para cuerda. Hay que comprobarlo de oído antes de
+   tocar nada.
+3. **Vibrato más tardío:** el violín llega a la mitad hacia los 265–420 ms (un 30 % de la nota); nosotros,
+   a los 120 ms. REVEAL además empieza sin vibrato y lo usa poco.
+
+Para el chelo solista de SSO, CSSS no contradice lo que ya validamos de oído: ligado de dedo y sin
+adelanto apreciable.
