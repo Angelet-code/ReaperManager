@@ -8,6 +8,9 @@ import { interp } from "../core/curves.js";
 import { sortNotes } from "./breath.js";
 import { events, phrasesOf, unslurRepeats } from "./phrases.js";
 import { breathLayer } from "./breath-layer.js";
+import { humanVibrato } from "./vibrato-human.js";
+import { prepareBowing, playBowing } from "./bowing.js";
+import { bendVibrato } from "./vibrato-bend.js";
 
 export function performModeled(name, d, cfg, ctx) {
   const { timeline: { ms2qn, secs }, options } = ctx;
@@ -17,7 +20,10 @@ export function performModeled(name, d, cfg, ctx) {
   const D = interp(d.dyn, 60);
   const ns = sortNotes(d.notes);
   unslurRepeats(ns);
-  ctx.breaths.plan(name, cfg.stamina, ns, D);
+  // bowed passages (notes with strokes): the bowing decides slurs and bow changes, not the bow planner
+  const bowed = !!cfg.bowing && ns.some((n) => n.stroke !== undefined);
+  if (bowed) prepareBowing(ns, cfg, ctx);
+  ctx.breaths.plan(name, cfg.stamina, bowed ? ns.filter((n) => n.stroke === undefined) : ns, D);
   // durations: overlap on slurs, a gap on articulated notes (clean re-articulation)
   const [j1, j2] = cfg.timing.jitterMs;
   const [ov0, ov1] = lg.overlapMs;
@@ -25,7 +31,7 @@ export function performModeled(name, d, cfg, ctx) {
     const nx = ns[i + 1];
     n.pos = Math.max(0, n.pos + ms2qn(r.rr(j1) + r.rr(j2), n.pos));
     if (n.slur && nx) n.len = nx.pos - n.pos + ms2qn(ov0 + Math.abs(r.rr(ov1 - ov0)), nx.pos);
-    else if (nx && nx.pos - (n.pos + n.len) < ms2qn(lg.tightMs, n.pos)) n.len = Math.max(0.05, nx.pos - n.pos - ms2qn(lg.gapMs, n.pos));
+    else if (nx && nx.pos - (n.pos + n.len) < ms2qn(lg.tightMs, n.pos)) n.len = Math.max(0.05, nx.pos - n.pos - ms2qn(n.gapMs ?? lg.gapMs, n.pos));
   });
   const evs = events(ns);
   // the vibrato of a slurred note may not pass the start of the next one (the overlap lengthens the note and
@@ -33,7 +39,8 @@ export function performModeled(name, d, cfg, ctx) {
   const nextPos = new Map(evs.map((e, i) => [e, evs[i + 1] ? evs[i + 1].pos : Infinity]));
   const [mapOff, mapK] = ex.dynMap;
   const toCC = (v) => mapOff + v * mapK;
-  d.cc = d.cc.filter((c) => c.cc !== ex.cc && c.cc !== vib.cc);
+  const human = vib.model === "human";
+  d.cc = d.cc.filter((c) => c.cc !== ex.cc && c.cc !== vib.cc && (!human || c.cc !== vib.rate?.cc));
   const sv = vel.slur;
   let prevEnd = -Infinity;
   for (const ph of phrasesOf(evs)) {
@@ -66,7 +73,8 @@ export function performModeled(name, d, cfg, ctx) {
       const atk = i === 0 ? Math.min(ms2qn(string ? atkMs.string : atkMs.wind, e.pos), e.len * 0.3) : ms2qn(atkMs.inPhrase, e.pos);
       // the expression already moves before the note-on, from 60 % of the target
       if (i === 0) d.cc.push({ pos: Math.min(p0 - 0.005, Math.max(prevEnd + 0.02, p0 - ms2qn(string ? lead.stringMs : lead.windMs, p0), 0)), cc: ex.cc, value: clamp(target * lead.from, ex.floor) });
-      if (i > 0 && !slurredIn) d.cc.push({ pos: e.pos, cc: ex.cc, value: clamp(target - (string ? ex.rearticulationDip.string : ex.rearticulationDip.wind)) });
+      const dip = n.bowAttack === "change" ? cfg.bowing.changeDip : string ? ex.rearticulationDip.string : ex.rearticulationDip.wind;
+      if (i > 0 && !slurredIn) d.cc.push({ pos: e.pos, cc: ex.cc, value: clamp(target - dip) });
       d.cc.push({ pos: e.pos + atk, cc: ex.cc, value: target });
       const dur = secs(e.len, e.pos);
       if (dur >= ln.minSec) {
@@ -74,7 +82,9 @@ export function performModeled(name, d, cfg, ctx) {
         d.cc.push({ pos: e.pos + e.len * 0.88, cc: ex.cc, value: clamp(target + ln.late) });
       }
       const depth = vib.depth * (0.55 + D(e.pos) / 180);
-      if (options.vibrato === "note") {
+      if (human) {
+        // written after the phrase loop (styles/vibrato-human.js)
+      } else if (options.vibrato === "note") {
         // per note (La Forja v3): only an attacked wind note starts without vibrato
         if (dur >= vib.minSec) {
           const dl = Math.min(ms2qn(vib.delaySec * 1000, e.pos), e.len * 0.45);
@@ -107,5 +117,8 @@ export function performModeled(name, d, cfg, ctx) {
       d.cc.push({ pos: Math.max(0, p0 - 0.01), pb: -Math.round(pbc.scoop * per) }, { pos: p0 + ms2qn(120, p0), pb: 0 });
     }
   }
+  if (human) humanVibrato(name, d, cfg, ctx, phrasesOf(evs), D, (e) => nextPos.get(e));
+  if (bowed) playBowing(name, d, cfg, ctx, D);
+  if (bowed && cfg.bowing.vibrato) bendVibrato(name, d, cfg, ctx, D);
   if (options.swamBreath && cfg.breathLayer) breathLayer(name, d, cfg, ctx, evs, options.swamBreath);
 }

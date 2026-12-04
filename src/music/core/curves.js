@@ -26,13 +26,28 @@ export function linear(pts) {
   };
 }
 
-// Drop points that a straight line between their neighbours already gives (within 1 unit).
-export const thin = (pts) => pts.filter((p, i) => {
-  if (i === 0 || i === pts.length - 1) return true;
-  const a = pts[i - 1], b = pts[i + 1];
-  const f = (p.pos - a.pos) / Math.max(1e-6, b.pos - a.pos);
-  return Math.abs(a.value + (b.value - a.value) * f - p.value) >= 1;
-});
+// Drop points that a straight line between the kept points already gives (within 1 unit): Douglas–Peucker.
+// (Comparing each point only with its immediate neighbours, as before Nov 2026, erased every slow curve: on a
+// swell sampled every 0.25 qn each point is within a unit of its neighbours' line, so a 3-bar hairpin came out
+// as one straight ramp.)
+export const thin = (pts) => {
+  if (pts.length <= 2) return pts.slice();
+  const keep = new Array(pts.length).fill(false);
+  keep[0] = keep[pts.length - 1] = true;
+  const stack = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [i, j] = stack.pop();
+    const a = pts[i], b = pts[j];
+    let worst = -1, at = -1;
+    for (let k = i + 1; k < j; k++) {
+      const f = (pts[k].pos - a.pos) / Math.max(1e-6, b.pos - a.pos);
+      const dev = Math.abs(a.value + (b.value - a.value) * f - pts[k].value);
+      if (dev > worst) { worst = dev; at = k; }
+    }
+    if (at > 0 && worst >= 1) { keep[at] = true; stack.push([i, at], [at, j]); }
+  }
+  return pts.filter((_, i) => keep[i]);
+};
 
 // Points of a straight ramp, one every `step` qn (both ends included).
 export function rampPoints(p0, v0, p1, v1, step = 0.5) {

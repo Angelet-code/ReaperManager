@@ -1,0 +1,3177 @@
+{
+  "library": "Spitfire Symphony Orchestra (Kontakt, 2024 relaunch)",
+  "vendor": "Spitfire Audio",
+  "_doc": "One Kontakt per section. Legato lines use the Performance patches (legato by overlap, velocity picks the attack and the transition). Everything else uses the section's 'All techniques' patch, switched by latching keyswitches from MIDI 0 in strip order: a generator writes long and short parts as two engine tracks (<id> and <id>-short) and merges them into one REAPER track with the keyswitches (see the album's lib/sso.mjs). Short patches write no expression CC (the merge sets CC11 for each short passage). Status: D documented (SSO manual, knowledge/composition/performance/spitfire-symphony-orchestra.md), M measured here, A assumed until calibrated. Release CC is unknown for SSO, so none is written.",
+  "defaults": {
+    "articulation": {
+      "method": "keyswitch",
+      "status": "M"
+    },
+    "ensemble": true,
+    "dynamics": {
+      "cc": 1,
+      "layerMap": [
+        0.78,
+        6
+      ],
+      "status": "A"
+    },
+    "expression": {
+      "cc": 11,
+      "status": "D"
+    },
+    "vibrato": {
+      "cc": 21,
+      "onset": 0.6,
+      "status": "D",
+      "_doc": "onset: a section starts its phrases with ~60 % of the vibrato (staggered desks); the delayed onset from ~0 (default 0.2) is a soloist's habit"
+    },
+    "release": {
+      "cc": null,
+      "status": "D"
+    },
+    "latency": {
+      "attackMs": 50,
+      "slurMs": 90,
+      "jitterMs": 8,
+      "status": "A"
+    }
+  },
+  "patches": {
+    "violins-1-legato": {
+      "match": [
+        "SSO - Violins 1 - Performance"
+      ],
+      "style": "sampled-legato",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          93
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "legato": {
+        "mode": "overlap-mono",
+        "overlapMs": 60,
+        "releaseGapMs": 30,
+        "staccatoGapMs": 120,
+        "status": "D"
+      },
+      "vibrato": {
+        "scale": 1.0
+      },
+      "noteShape": {
+        "dip": 4
+      },
+      "velocity": {
+        "_doc": "Performance strings (D): phrase start 1-9 smooth, 10+ adds a short attack; slur 1-19 portamento, 20-84 fingered, 85+ bowed. Slow leaps stay fingered (no portamento unless written).",
+        "attack": {
+          "base": 7,
+          "perDyn": 0
+        },
+        "slurMap": {
+          "fast": 66,
+          "mid": 58,
+          "slow": 50,
+          "slowLeap": 34,
+          "fastSec": 0.22,
+          "midSec": 0.45,
+          "jitter": 5,
+          "leapJitter": 4
+        },
+        "status": "D"
+      },
+      "latency": {
+        "attackMs": 60,
+        "slurMs": 55,
+        "bowChangeSlurMs": 15,
+        "status": "R",
+        "_doc": "by ear (Nov 2026, El cielo VLN1 LEG): slurs at 110 ms early rushed; soft slurs ~55 ms, firm vel-80 bow-change slurs ~15 ms early (the transition is heard at its note-on). bowChangeSlurMs is not read by the engine yet."
+      },
+      "kontaktRange": {
+        "range": [
+          55,
+          98
+        ],
+        "status": "R",
+        "_doc": "Blue keys in Kontakt 2026-11-20; notes outside are silent."
+      }
+    },
+    "celli-legato": {
+      "match": [
+        "SSO - Celli - Performance"
+      ],
+      "style": "sampled-legato",
+      "family": "strings",
+      "instrument": "cello",
+      "range": {
+        "practical": [
+          36,
+          76
+        ],
+        "full": [
+          36,
+          82
+        ]
+      },
+      "legato": {
+        "mode": "overlap-mono",
+        "overlapMs": 60,
+        "releaseGapMs": 30,
+        "staccatoGapMs": 120,
+        "status": "D"
+      },
+      "vibrato": {
+        "scale": 1.0
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "velocity": {
+        "attack": {
+          "base": 7,
+          "perDyn": 0
+        },
+        "slurMap": {
+          "fast": 66,
+          "mid": 58,
+          "slow": 50,
+          "slowLeap": 34,
+          "fastSec": 0.22,
+          "midSec": 0.45,
+          "jitter": 5,
+          "leapJitter": 4
+        },
+        "status": "D"
+      },
+      "latency": {
+        "attackMs": 60,
+        "slurMs": 55,
+        "bowChangeSlurMs": 15,
+        "status": "R",
+        "_doc": "by ear (Nov 2026, El cielo VLN1 LEG): slurs at 110 ms early rushed; soft slurs ~55 ms, firm vel-80 bow-change slurs ~15 ms early (the transition is heard at its note-on). bowChangeSlurMs is not read by the engine yet."
+      },
+      "kontaktRange": {
+        "range": [
+          36,
+          84
+        ],
+        "status": "R",
+        "_doc": "Blue keys in Kontakt 2026-11-20; notes outside are silent."
+      }
+    },
+    "solo-cello-legato": {
+      "match": [
+        "SSO - Solo Cello - Performance"
+      ],
+      "style": "sampled-legato",
+      "family": "strings",
+      "instrument": "cello",
+      "ensemble": false,
+      "_doc": "Solo Strings Performance: legato by overlap; assumed to read velocity like the section Performance patches (attack 1-9 smooth; slur 20-84 fingered, 85+ bowed). A bow change inside a phrase is an overlap with a bowed-legato velocity (legato.bowChangeVel), not a gap: at 96 some changes came out accented (+2–3 dB bump, heard as 'mucho ataque'), and 87 changed nothing (the bowed transition sample itself bumps): a cantabile hides its bow changes, so they use the firm end of the fingered zone (76).",
+      "range": {
+        "practical": [
+          36,
+          76
+        ],
+        "full": [
+          36,
+          81
+        ]
+      },
+      "legato": {
+        "mode": "overlap-mono",
+        "overlapMs": 60,
+        "releaseGapMs": 30,
+        "staccatoGapMs": 120,
+        "bowChangeVel": 76,
+        "status": "A"
+      },
+      "vibrato": {
+        "scale": 2.0,
+        "onset": 0.45,
+        "_doc": "a solo cantabile needs CC21 ~60-100: at the section scale (1.0) the verse measured ±0-4 cents, no vibrato"
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "velocity": {
+        "attack": {
+          "base": 7,
+          "perDyn": 0
+        },
+        "slurMap": {
+          "fast": 66,
+          "mid": 58,
+          "slow": 50,
+          "slowLeap": 34,
+          "fastSec": 0.22,
+          "midSec": 0.45,
+          "jitter": 5,
+          "leapJitter": 4
+        },
+        "status": "A"
+      },
+      "latency": {
+        "attackMs": 10,
+        "slurMs": 40,
+        "status": "R",
+        "_doc": "by ear (Nov 2026): the transition is heard at its note-on; 190 ms early (from the pitch settling 220-400 ms later) sounded VERY early. Pitch settling is not the perceived onset: do not anticipate legato by it"
+      }
+    },
+    "horns-legato": {
+      "match": [
+        "SSO - Horns a2 - Performance"
+      ],
+      "style": "sampled-legato",
+      "family": "brass",
+      "instrument": "horn",
+      "range": {
+        "practical": [
+          41,
+          74
+        ],
+        "full": [
+          38,
+          77
+        ]
+      },
+      "legato": {
+        "mode": "overlap-mono",
+        "overlapMs": 60,
+        "releaseGapMs": 30,
+        "staccatoGapMs": 120,
+        "status": "D"
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 6
+      },
+      "velocity": {
+        "_doc": "Brass Performance (D, as Total Performance): attack 1-9 tenuto, 10+ tongued; slur 1-84, 85+ tongued legato.",
+        "attack": {
+          "base": 7,
+          "perDyn": 0
+        },
+        "slurMap": {
+          "fast": 66,
+          "mid": 60,
+          "slow": 54,
+          "slowLeap": 50,
+          "fastSec": 0.22,
+          "midSec": 0.45,
+          "jitter": 5,
+          "leapJitter": 4
+        },
+        "status": "D"
+      },
+      "latency": {
+        "attackMs": 60,
+        "slurMs": 100,
+        "status": "A"
+      },
+      "kontaktRange": {
+        "range": [
+          40,
+          76
+        ],
+        "status": "R",
+        "_doc": "Blue keys in Kontakt 2026-11-20; notes outside are silent."
+      }
+    },
+    "violins-1": {
+      "match": [
+        "SSO - Violins 1 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          93
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "vibrato": {
+        "scale": 0.85
+      },
+      "noteShape": {
+        "dip": 7
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            55,
+            97
+          ],
+          [
+            "Long CS",
+            55,
+            97
+          ],
+          [
+            "Long Harmonics",
+            79,
+            107
+          ],
+          [
+            "Long Flautando",
+            55,
+            97
+          ],
+          [
+            "Long Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Long Sul Tasto",
+            55,
+            97
+          ],
+          [
+            "Long Sul G",
+            55,
+            73
+          ],
+          [
+            "Marcato Attack",
+            55,
+            97
+          ],
+          [
+            "Spiccato",
+            55,
+            97
+          ],
+          [
+            "Short 0'5",
+            55,
+            97
+          ],
+          [
+            "Short 1'0",
+            55,
+            97
+          ],
+          [
+            "Short Brushed",
+            55,
+            97
+          ],
+          [
+            "Short Brushed CS",
+            55,
+            97
+          ],
+          [
+            "Short Harmonics",
+            79,
+            109
+          ],
+          [
+            "Short CS",
+            55,
+            97
+          ],
+          [
+            "Pizzicato",
+            55,
+            97
+          ],
+          [
+            "Pizzicato Bartok",
+            55,
+            90
+          ],
+          [
+            "Col Legno",
+            55,
+            97
+          ],
+          [
+            "Long CS Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Long Super Sul Tasto",
+            55,
+            97
+          ],
+          [
+            "Long (Rachm.)",
+            55,
+            97
+          ],
+          [
+            "Long CS Blend",
+            55,
+            97
+          ],
+          [
+            "Tremolo",
+            55,
+            97
+          ],
+          [
+            "Trem Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Trem CS Ms (150bpm)",
+            55,
+            97
+          ],
+          [
+            "Trem Ms (150bpm)",
+            55,
+            97
+          ],
+          [
+            "Trem Ms (180bpm)",
+            55,
+            97
+          ],
+          [
+            "Trill (Minor 2nd)",
+            55,
+            97
+          ],
+          [
+            "Trill (Major 2nd)",
+            55,
+            97
+          ],
+          [
+            "Trill (Minor 3rd)",
+            55,
+            97
+          ],
+          [
+            "Trill (Major 3rd)",
+            55,
+            97
+          ],
+          [
+            "FX",
+            55,
+            97
+          ]
+        ]
+      }
+    },
+    "violins-2": {
+      "match": [
+        "SSO - Violins 2 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          91
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "vibrato": {
+        "scale": 0.85
+      },
+      "noteShape": {
+        "dip": 7
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            55,
+            97
+          ],
+          [
+            "Long CS",
+            55,
+            97
+          ],
+          [
+            "Long Harmonics",
+            79,
+            107
+          ],
+          [
+            "Long Flautando",
+            55,
+            97
+          ],
+          [
+            "Long Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Long Sul G",
+            55,
+            73
+          ],
+          [
+            "Marcato Attack",
+            55,
+            97
+          ],
+          [
+            "Spiccato",
+            55,
+            97
+          ],
+          [
+            "Short 0'5",
+            55,
+            97
+          ],
+          [
+            "Short 1'0",
+            55,
+            97
+          ],
+          [
+            "Short Brushed",
+            55,
+            97
+          ],
+          [
+            "Short Brushed CS",
+            55,
+            97
+          ],
+          [
+            "Short Harmonics",
+            79,
+            109
+          ],
+          [
+            "Short CS",
+            55,
+            97
+          ],
+          [
+            "Pizzicato",
+            55,
+            97
+          ],
+          [
+            "Pizzicato Bartok",
+            55,
+            97
+          ],
+          [
+            "Col Legno",
+            55,
+            97
+          ],
+          [
+            "Long CS Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Long Super Sul Tasto",
+            55,
+            97
+          ],
+          [
+            "Long (Rachm.)",
+            55,
+            97
+          ],
+          [
+            "Long CS Blend",
+            55,
+            97
+          ],
+          [
+            "Tremolo",
+            55,
+            97
+          ],
+          [
+            "Trem Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Trem CS",
+            55,
+            97
+          ],
+          [
+            "Trem Ms (150bpm)",
+            55,
+            97
+          ],
+          [
+            "Trem Ms (180bpm)",
+            55,
+            97
+          ],
+          [
+            "Trill (Minor 2nd)",
+            55,
+            97
+          ],
+          [
+            "Trill (Major 2nd)",
+            55,
+            97
+          ],
+          [
+            "FX",
+            55,
+            97
+          ]
+        ]
+      }
+    },
+    "violas": {
+      "match": [
+        "SSO - Violas - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "viola",
+      "range": {
+        "practical": [
+          48,
+          84
+        ],
+        "full": [
+          48,
+          90
+        ]
+      },
+      "vibrato": {
+        "scale": 0.85
+      },
+      "noteShape": {
+        "dip": 7
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            48,
+            90
+          ],
+          [
+            "Long CS",
+            48,
+            90
+          ],
+          [
+            "Long Harmonics",
+            72,
+            102
+          ],
+          [
+            "Long Flautando",
+            48,
+            90
+          ],
+          [
+            "Long Sul Pont",
+            48,
+            90
+          ],
+          [
+            "Long Sul C",
+            48,
+            66
+          ],
+          [
+            "Marcato Attack",
+            48,
+            90
+          ],
+          [
+            "Spiccato",
+            48,
+            90
+          ],
+          [
+            "Short 0'5",
+            48,
+            90
+          ],
+          [
+            "Short 1'0",
+            48,
+            90
+          ],
+          [
+            "Short Brushed",
+            48,
+            90
+          ],
+          [
+            "Short Brushed CS",
+            48,
+            90
+          ],
+          [
+            "Short Harmonics",
+            72,
+            105
+          ],
+          [
+            "Short CS",
+            48,
+            90
+          ],
+          [
+            "Pizzicato",
+            48,
+            90
+          ],
+          [
+            "Pizzicato Bartok",
+            48,
+            90
+          ],
+          [
+            "Col Legno",
+            48,
+            90
+          ],
+          [
+            "Long CS Sul Pont",
+            48,
+            90
+          ],
+          [
+            "Long Super Sul Tasto",
+            48,
+            90
+          ],
+          [
+            "Long (Rachm.)",
+            48,
+            90
+          ],
+          [
+            "Long CS Blend",
+            48,
+            90
+          ],
+          [
+            "Tremolo",
+            48,
+            90
+          ],
+          [
+            "Trem Sul Pont",
+            48,
+            90
+          ],
+          [
+            "Trem CS",
+            48,
+            90
+          ],
+          [
+            "Trem Ms (150bpm)",
+            48,
+            90
+          ],
+          [
+            "Trem Ms (180bpm)",
+            48,
+            90
+          ],
+          [
+            "Trill (Minor 2nd)",
+            48,
+            90
+          ],
+          [
+            "Trill (Major 2nd)",
+            48,
+            90
+          ],
+          [
+            "FX",
+            48,
+            90
+          ]
+        ]
+      }
+    },
+    "celli": {
+      "match": [
+        "SSO - Celli - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "cello",
+      "range": {
+        "practical": [
+          36,
+          76
+        ],
+        "full": [
+          36,
+          82
+        ]
+      },
+      "vibrato": {
+        "scale": 0.85
+      },
+      "noteShape": {
+        "dip": 8
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            36,
+            82
+          ],
+          [
+            "Long CS",
+            36,
+            82
+          ],
+          [
+            "Long Harmonics",
+            60,
+            96
+          ],
+          [
+            "Long Flautando",
+            36,
+            82
+          ],
+          [
+            "Long Sul Pont",
+            36,
+            85
+          ],
+          [
+            "Long Sul C",
+            35,
+            54
+          ],
+          [
+            "Marcato Attack",
+            36,
+            82
+          ],
+          [
+            "Spiccato",
+            36,
+            82
+          ],
+          [
+            "Short 0'5",
+            36,
+            82
+          ],
+          [
+            "Short 1'0",
+            36,
+            82
+          ],
+          [
+            "Short Brushed",
+            36,
+            82
+          ],
+          [
+            "Short Brushed CS",
+            35,
+            82
+          ],
+          [
+            "Short Harmonics",
+            60,
+            99
+          ],
+          [
+            "Short CS",
+            36,
+            82
+          ],
+          [
+            "Pizzicato",
+            36,
+            82
+          ],
+          [
+            "Pizzicato Bartok",
+            36,
+            66
+          ],
+          [
+            "Col Legno",
+            36,
+            82
+          ],
+          [
+            "Long CS Sul Pont",
+            36,
+            82
+          ],
+          [
+            "Long Super Sul Tasto",
+            36,
+            82
+          ],
+          [
+            "Long (Rachm.)",
+            36,
+            82
+          ],
+          [
+            "Long CS Blend",
+            36,
+            82
+          ],
+          [
+            "Tremolo",
+            36,
+            82
+          ],
+          [
+            "Trem Sul Pont",
+            36,
+            82
+          ],
+          [
+            "Trem CS",
+            36,
+            82
+          ],
+          [
+            "Trem CS Ms (150bpm)",
+            36,
+            82
+          ],
+          [
+            "Trem Ms (150bpm)",
+            36,
+            82
+          ],
+          [
+            "Trem Ms (180bpm)",
+            36,
+            82
+          ],
+          [
+            "Trill (Minor 2nd)",
+            36,
+            82
+          ],
+          [
+            "Trill (Major 2nd)",
+            36,
+            82
+          ],
+          [
+            "Trill (Minor 3rd)",
+            36,
+            82
+          ],
+          [
+            "Trill (Major 3rd)",
+            36,
+            82
+          ],
+          [
+            "FX",
+            36,
+            82
+          ]
+        ]
+      }
+    },
+    "basses": {
+      "match": [
+        "SSO - Basses - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "double_bass",
+      "range": {
+        "practical": [
+          24,
+          50
+        ],
+        "full": [
+          24,
+          54
+        ]
+      },
+      "vibrato": {
+        "scale": 0.6
+      },
+      "noteShape": {
+        "dip": 9
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            24,
+            54
+          ],
+          [
+            "Long Harmonics",
+            60,
+            78
+          ],
+          [
+            "Long Flautando",
+            24,
+            54
+          ],
+          [
+            "Long Sul Pont",
+            24,
+            54
+          ],
+          [
+            "Marcato Attack",
+            24,
+            54
+          ],
+          [
+            "Spiccato",
+            24,
+            54
+          ],
+          [
+            "Short 0'5",
+            24,
+            54
+          ],
+          [
+            "Short 1'0",
+            24,
+            54
+          ],
+          [
+            "Staccato Dig",
+            24,
+            54
+          ],
+          [
+            "Short Spicc-Pizz",
+            24,
+            54
+          ],
+          [
+            "Short Harmonics",
+            63,
+            77
+          ],
+          [
+            "Pizzicato",
+            24,
+            54
+          ],
+          [
+            "Pizzicato Bartok",
+            24,
+            54
+          ],
+          [
+            "Col Legno",
+            24,
+            54
+          ],
+          [
+            "Long Super Sul Tasto",
+            24,
+            54
+          ],
+          [
+            "Long Sul Pont (Dist)",
+            24,
+            54
+          ],
+          [
+            "Tremolo",
+            24,
+            54
+          ],
+          [
+            "Trem Sul Pont",
+            24,
+            54
+          ],
+          [
+            "Trem Ms (150bpm)",
+            24,
+            54
+          ],
+          [
+            "Trem Ms (180bpm)",
+            24,
+            54
+          ],
+          [
+            "Trill (Minor 2nd)",
+            24,
+            54
+          ],
+          [
+            "Trill (Major 2nd)",
+            24,
+            54
+          ],
+          [
+            "FX",
+            24,
+            54
+          ]
+        ]
+      }
+    },
+    "violins-1-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          93
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 12,
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            55,
+            97
+          ],
+          [
+            "Long CS",
+            55,
+            97
+          ],
+          [
+            "Long Harmonics",
+            79,
+            107
+          ],
+          [
+            "Long Flautando",
+            55,
+            97
+          ],
+          [
+            "Long Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Long Sul Tasto",
+            55,
+            97
+          ],
+          [
+            "Long Sul G",
+            55,
+            73
+          ],
+          [
+            "Marcato Attack",
+            55,
+            97
+          ],
+          [
+            "Spiccato",
+            55,
+            97
+          ],
+          [
+            "Short 0'5",
+            55,
+            97
+          ],
+          [
+            "Short 1'0",
+            55,
+            97
+          ],
+          [
+            "Short Brushed",
+            55,
+            97
+          ],
+          [
+            "Short Brushed CS",
+            55,
+            97
+          ],
+          [
+            "Short Harmonics",
+            79,
+            109
+          ],
+          [
+            "Short CS",
+            55,
+            97
+          ],
+          [
+            "Pizzicato",
+            55,
+            97
+          ],
+          [
+            "Pizzicato Bartok",
+            55,
+            90
+          ],
+          [
+            "Col Legno",
+            55,
+            97
+          ],
+          [
+            "Long CS Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Long Super Sul Tasto",
+            55,
+            97
+          ],
+          [
+            "Long (Rachm.)",
+            55,
+            97
+          ],
+          [
+            "Long CS Blend",
+            55,
+            97
+          ],
+          [
+            "Tremolo",
+            55,
+            97
+          ],
+          [
+            "Trem Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Trem CS Ms (150bpm)",
+            55,
+            97
+          ],
+          [
+            "Trem Ms (150bpm)",
+            55,
+            97
+          ],
+          [
+            "Trem Ms (180bpm)",
+            55,
+            97
+          ],
+          [
+            "Trill (Minor 2nd)",
+            55,
+            97
+          ],
+          [
+            "Trill (Major 2nd)",
+            55,
+            97
+          ],
+          [
+            "Trill (Minor 3rd)",
+            55,
+            97
+          ],
+          [
+            "Trill (Major 3rd)",
+            55,
+            97
+          ],
+          [
+            "FX",
+            55,
+            97
+          ]
+        ]
+      }
+    },
+    "violins-2-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          91
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 12,
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            55,
+            97
+          ],
+          [
+            "Long CS",
+            55,
+            97
+          ],
+          [
+            "Long Harmonics",
+            79,
+            107
+          ],
+          [
+            "Long Flautando",
+            55,
+            97
+          ],
+          [
+            "Long Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Long Sul G",
+            55,
+            73
+          ],
+          [
+            "Marcato Attack",
+            55,
+            97
+          ],
+          [
+            "Spiccato",
+            55,
+            97
+          ],
+          [
+            "Short 0'5",
+            55,
+            97
+          ],
+          [
+            "Short 1'0",
+            55,
+            97
+          ],
+          [
+            "Short Brushed",
+            55,
+            97
+          ],
+          [
+            "Short Brushed CS",
+            55,
+            97
+          ],
+          [
+            "Short Harmonics",
+            79,
+            109
+          ],
+          [
+            "Short CS",
+            55,
+            97
+          ],
+          [
+            "Pizzicato",
+            55,
+            97
+          ],
+          [
+            "Pizzicato Bartok",
+            55,
+            97
+          ],
+          [
+            "Col Legno",
+            55,
+            97
+          ],
+          [
+            "Long CS Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Long Super Sul Tasto",
+            55,
+            97
+          ],
+          [
+            "Long (Rachm.)",
+            55,
+            97
+          ],
+          [
+            "Long CS Blend",
+            55,
+            97
+          ],
+          [
+            "Tremolo",
+            55,
+            97
+          ],
+          [
+            "Trem Sul Pont",
+            55,
+            97
+          ],
+          [
+            "Trem CS",
+            55,
+            97
+          ],
+          [
+            "Trem Ms (150bpm)",
+            55,
+            97
+          ],
+          [
+            "Trem Ms (180bpm)",
+            55,
+            97
+          ],
+          [
+            "Trill (Minor 2nd)",
+            55,
+            97
+          ],
+          [
+            "Trill (Major 2nd)",
+            55,
+            97
+          ],
+          [
+            "FX",
+            55,
+            97
+          ]
+        ]
+      }
+    },
+    "violas-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "viola",
+      "range": {
+        "practical": [
+          48,
+          84
+        ],
+        "full": [
+          48,
+          90
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 12,
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            48,
+            90
+          ],
+          [
+            "Long CS",
+            48,
+            90
+          ],
+          [
+            "Long Harmonics",
+            72,
+            102
+          ],
+          [
+            "Long Flautando",
+            48,
+            90
+          ],
+          [
+            "Long Sul Pont",
+            48,
+            90
+          ],
+          [
+            "Long Sul C",
+            48,
+            66
+          ],
+          [
+            "Marcato Attack",
+            48,
+            90
+          ],
+          [
+            "Spiccato",
+            48,
+            90
+          ],
+          [
+            "Short 0'5",
+            48,
+            90
+          ],
+          [
+            "Short 1'0",
+            48,
+            90
+          ],
+          [
+            "Short Brushed",
+            48,
+            90
+          ],
+          [
+            "Short Brushed CS",
+            48,
+            90
+          ],
+          [
+            "Short Harmonics",
+            72,
+            105
+          ],
+          [
+            "Short CS",
+            48,
+            90
+          ],
+          [
+            "Pizzicato",
+            48,
+            90
+          ],
+          [
+            "Pizzicato Bartok",
+            48,
+            90
+          ],
+          [
+            "Col Legno",
+            48,
+            90
+          ],
+          [
+            "Long CS Sul Pont",
+            48,
+            90
+          ],
+          [
+            "Long Super Sul Tasto",
+            48,
+            90
+          ],
+          [
+            "Long (Rachm.)",
+            48,
+            90
+          ],
+          [
+            "Long CS Blend",
+            48,
+            90
+          ],
+          [
+            "Tremolo",
+            48,
+            90
+          ],
+          [
+            "Trem Sul Pont",
+            48,
+            90
+          ],
+          [
+            "Trem CS",
+            48,
+            90
+          ],
+          [
+            "Trem Ms (150bpm)",
+            48,
+            90
+          ],
+          [
+            "Trem Ms (180bpm)",
+            48,
+            90
+          ],
+          [
+            "Trill (Minor 2nd)",
+            48,
+            90
+          ],
+          [
+            "Trill (Major 2nd)",
+            48,
+            90
+          ],
+          [
+            "FX",
+            48,
+            90
+          ]
+        ]
+      }
+    },
+    "celli-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "cello",
+      "range": {
+        "practical": [
+          36,
+          76
+        ],
+        "full": [
+          36,
+          82
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 11,
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            36,
+            82
+          ],
+          [
+            "Long CS",
+            36,
+            82
+          ],
+          [
+            "Long Harmonics",
+            60,
+            96
+          ],
+          [
+            "Long Flautando",
+            36,
+            82
+          ],
+          [
+            "Long Sul Pont",
+            36,
+            85
+          ],
+          [
+            "Long Sul C",
+            35,
+            54
+          ],
+          [
+            "Marcato Attack",
+            36,
+            82
+          ],
+          [
+            "Spiccato",
+            36,
+            82
+          ],
+          [
+            "Short 0'5",
+            36,
+            82
+          ],
+          [
+            "Short 1'0",
+            36,
+            82
+          ],
+          [
+            "Short Brushed",
+            36,
+            82
+          ],
+          [
+            "Short Brushed CS",
+            35,
+            82
+          ],
+          [
+            "Short Harmonics",
+            60,
+            99
+          ],
+          [
+            "Short CS",
+            36,
+            82
+          ],
+          [
+            "Pizzicato",
+            36,
+            82
+          ],
+          [
+            "Pizzicato Bartok",
+            36,
+            66
+          ],
+          [
+            "Col Legno",
+            36,
+            82
+          ],
+          [
+            "Long CS Sul Pont",
+            36,
+            82
+          ],
+          [
+            "Long Super Sul Tasto",
+            36,
+            82
+          ],
+          [
+            "Long (Rachm.)",
+            36,
+            82
+          ],
+          [
+            "Long CS Blend",
+            36,
+            82
+          ],
+          [
+            "Tremolo",
+            36,
+            82
+          ],
+          [
+            "Trem Sul Pont",
+            36,
+            82
+          ],
+          [
+            "Trem CS",
+            36,
+            82
+          ],
+          [
+            "Trem CS Ms (150bpm)",
+            36,
+            82
+          ],
+          [
+            "Trem Ms (150bpm)",
+            36,
+            82
+          ],
+          [
+            "Trem Ms (180bpm)",
+            36,
+            82
+          ],
+          [
+            "Trill (Minor 2nd)",
+            36,
+            82
+          ],
+          [
+            "Trill (Major 2nd)",
+            36,
+            82
+          ],
+          [
+            "Trill (Minor 3rd)",
+            36,
+            82
+          ],
+          [
+            "Trill (Major 3rd)",
+            36,
+            82
+          ],
+          [
+            "FX",
+            36,
+            82
+          ]
+        ]
+      }
+    },
+    "basses-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "double_bass",
+      "range": {
+        "practical": [
+          24,
+          50
+        ],
+        "full": [
+          24,
+          54
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 8,
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            24,
+            54
+          ],
+          [
+            "Long Harmonics",
+            60,
+            78
+          ],
+          [
+            "Long Flautando",
+            24,
+            54
+          ],
+          [
+            "Long Sul Pont",
+            24,
+            54
+          ],
+          [
+            "Marcato Attack",
+            24,
+            54
+          ],
+          [
+            "Spiccato",
+            24,
+            54
+          ],
+          [
+            "Short 0'5",
+            24,
+            54
+          ],
+          [
+            "Short 1'0",
+            24,
+            54
+          ],
+          [
+            "Staccato Dig",
+            24,
+            54
+          ],
+          [
+            "Short Spicc-Pizz",
+            24,
+            54
+          ],
+          [
+            "Short Harmonics",
+            63,
+            77
+          ],
+          [
+            "Pizzicato",
+            24,
+            54
+          ],
+          [
+            "Pizzicato Bartok",
+            24,
+            54
+          ],
+          [
+            "Col Legno",
+            24,
+            54
+          ],
+          [
+            "Long Super Sul Tasto",
+            24,
+            54
+          ],
+          [
+            "Long Sul Pont (Dist)",
+            24,
+            54
+          ],
+          [
+            "Tremolo",
+            24,
+            54
+          ],
+          [
+            "Trem Sul Pont",
+            24,
+            54
+          ],
+          [
+            "Trem Ms (150bpm)",
+            24,
+            54
+          ],
+          [
+            "Trem Ms (180bpm)",
+            24,
+            54
+          ],
+          [
+            "Trill (Minor 2nd)",
+            24,
+            54
+          ],
+          [
+            "Trill (Major 2nd)",
+            24,
+            54
+          ],
+          [
+            "FX",
+            24,
+            54
+          ]
+        ]
+      }
+    },
+    "flutes": {
+      "match": [
+        "SSO - Flutes a2 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "woodwinds",
+      "instrument": "flute",
+      "range": {
+        "practical": [
+          62,
+          93
+        ],
+        "full": [
+          60,
+          96
+        ]
+      },
+      "vibrato": {
+        "scale": 0.6
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            60,
+            96
+          ],
+          [
+            "Long Flutter",
+            60,
+            96
+          ],
+          [
+            "Long Harmonics",
+            84,
+            96
+          ],
+          [
+            "Long Overblown",
+            60,
+            74
+          ],
+          [
+            "Long Hollow",
+            60,
+            84
+          ],
+          [
+            "Multi Tongued",
+            60,
+            96
+          ],
+          [
+            "Marcato",
+            60,
+            96
+          ],
+          [
+            "Tenuto",
+            60,
+            96
+          ],
+          [
+            "Staccato",
+            60,
+            96
+          ],
+          [
+            "Short Overblown",
+            60,
+            96
+          ],
+          [
+            "Trill (Minor 2nd)",
+            60,
+            96
+          ],
+          [
+            "Trill (Major 2nd)",
+            60,
+            96
+          ],
+          [
+            "Marcato SFZ",
+            60,
+            96
+          ]
+        ]
+      }
+    },
+    "oboes": {
+      "match": [
+        "SSO - Oboes a2 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "woodwinds",
+      "instrument": "oboe",
+      "range": {
+        "practical": [
+          60,
+          86
+        ],
+        "full": [
+          58,
+          91
+        ]
+      },
+      "vibrato": {
+        "scale": 0.6
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            58,
+            90
+          ],
+          [
+            "Long Flutter",
+            58,
+            90
+          ],
+          [
+            "Marcato",
+            58,
+            90
+          ],
+          [
+            "Staccato",
+            58,
+            91
+          ],
+          [
+            "Trill (Minor 2nd)",
+            58,
+            90
+          ],
+          [
+            "Trill (Major 2nd)",
+            58,
+            90
+          ]
+        ]
+      }
+    },
+    "clarinets": {
+      "match": [
+        "SSO - Clarinets a2 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "woodwinds",
+      "instrument": "clarinet_bb",
+      "range": {
+        "practical": [
+          50,
+          86
+        ],
+        "full": [
+          50,
+          89
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            50,
+            89
+          ],
+          [
+            "Multi Tongued",
+            50,
+            86
+          ],
+          [
+            "Marcato",
+            50,
+            88
+          ],
+          [
+            "Tenuto",
+            50,
+            86
+          ],
+          [
+            "Staccato",
+            50,
+            89
+          ],
+          [
+            "Trill (Minor 2nd)",
+            50,
+            88
+          ],
+          [
+            "Trill (Major 2nd)",
+            50,
+            88
+          ]
+        ]
+      }
+    },
+    "bassoons": {
+      "match": [
+        "SSO - Bassoons a2 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "woodwinds",
+      "instrument": "bassoon",
+      "range": {
+        "practical": [
+          36,
+          70
+        ],
+        "full": [
+          34,
+          74
+        ]
+      },
+      "vibrato": {
+        "scale": 0.4
+      },
+      "noteShape": {
+        "dip": 6
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            34,
+            74
+          ],
+          [
+            "Long Flutter",
+            34,
+            60
+          ],
+          [
+            "Multi Tongued",
+            34,
+            70
+          ],
+          [
+            "Marcato",
+            34,
+            74
+          ],
+          [
+            "Tenuto",
+            34,
+            74
+          ],
+          [
+            "Staccato",
+            34,
+            74
+          ],
+          [
+            "Trill (Minor 2nd)",
+            34,
+            74
+          ],
+          [
+            "Trill (Major 2nd)",
+            34,
+            74
+          ]
+        ]
+      }
+    },
+    "flutes-short": {
+      "style": "sampled-short",
+      "family": "woodwinds",
+      "instrument": "flute",
+      "range": {
+        "practical": [
+          62,
+          93
+        ],
+        "full": [
+          60,
+          96
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            60,
+            96
+          ],
+          [
+            "Long Flutter",
+            60,
+            96
+          ],
+          [
+            "Long Harmonics",
+            84,
+            96
+          ],
+          [
+            "Long Overblown",
+            60,
+            74
+          ],
+          [
+            "Long Hollow",
+            60,
+            84
+          ],
+          [
+            "Multi Tongued",
+            60,
+            96
+          ],
+          [
+            "Marcato",
+            60,
+            96
+          ],
+          [
+            "Tenuto",
+            60,
+            96
+          ],
+          [
+            "Staccato",
+            60,
+            96
+          ],
+          [
+            "Short Overblown",
+            60,
+            96
+          ],
+          [
+            "Trill (Minor 2nd)",
+            60,
+            96
+          ],
+          [
+            "Trill (Major 2nd)",
+            60,
+            96
+          ],
+          [
+            "Marcato SFZ",
+            60,
+            96
+          ]
+        ]
+      }
+    },
+    "oboes-short": {
+      "style": "sampled-short",
+      "family": "woodwinds",
+      "instrument": "oboe",
+      "range": {
+        "practical": [
+          60,
+          86
+        ],
+        "full": [
+          58,
+          91
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            58,
+            90
+          ],
+          [
+            "Long Flutter",
+            58,
+            90
+          ],
+          [
+            "Marcato",
+            58,
+            90
+          ],
+          [
+            "Staccato",
+            58,
+            91
+          ],
+          [
+            "Trill (Minor 2nd)",
+            58,
+            90
+          ],
+          [
+            "Trill (Major 2nd)",
+            58,
+            90
+          ]
+        ]
+      }
+    },
+    "clarinets-short": {
+      "style": "sampled-short",
+      "family": "woodwinds",
+      "instrument": "clarinet_bb",
+      "range": {
+        "practical": [
+          50,
+          86
+        ],
+        "full": [
+          50,
+          89
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            50,
+            89
+          ],
+          [
+            "Multi Tongued",
+            50,
+            86
+          ],
+          [
+            "Marcato",
+            50,
+            88
+          ],
+          [
+            "Tenuto",
+            50,
+            86
+          ],
+          [
+            "Staccato",
+            50,
+            89
+          ],
+          [
+            "Trill (Minor 2nd)",
+            50,
+            88
+          ],
+          [
+            "Trill (Major 2nd)",
+            50,
+            88
+          ]
+        ]
+      }
+    },
+    "bassoons-short": {
+      "style": "sampled-short",
+      "family": "woodwinds",
+      "instrument": "bassoon",
+      "range": {
+        "practical": [
+          36,
+          70
+        ],
+        "full": [
+          34,
+          74
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            34,
+            74
+          ],
+          [
+            "Long Flutter",
+            34,
+            60
+          ],
+          [
+            "Multi Tongued",
+            34,
+            70
+          ],
+          [
+            "Marcato",
+            34,
+            74
+          ],
+          [
+            "Tenuto",
+            34,
+            74
+          ],
+          [
+            "Staccato",
+            34,
+            74
+          ],
+          [
+            "Trill (Minor 2nd)",
+            34,
+            74
+          ],
+          [
+            "Trill (Major 2nd)",
+            34,
+            74
+          ]
+        ]
+      }
+    },
+    "horns": {
+      "match": [
+        "SSO - Horns a6 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "brass",
+      "instrument": "horn",
+      "range": {
+        "practical": [
+          41,
+          74
+        ],
+        "full": [
+          38,
+          77
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 7
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            31,
+            75
+          ],
+          [
+            "Long Cuivre",
+            53,
+            75
+          ],
+          [
+            "Marcato",
+            31,
+            75
+          ],
+          [
+            "Tenuto",
+            31,
+            75
+          ],
+          [
+            "Staccato",
+            31,
+            75
+          ],
+          [
+            "Multi Tongued",
+            39,
+            75
+          ],
+          [
+            "Rip",
+            53,
+            75
+          ],
+          [
+            "Fall",
+            53,
+            75
+          ]
+        ]
+      }
+    },
+    "trumpets": {
+      "match": [
+        "SSO - Trumpets a2 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "brass",
+      "instrument": "trumpet_c",
+      "range": {
+        "practical": [
+          55,
+          81
+        ],
+        "full": [
+          52,
+          86
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 6
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            52,
+            86
+          ],
+          [
+            "Long (Muted)",
+            52,
+            86
+          ],
+          [
+            "Marcato",
+            52,
+            86
+          ],
+          [
+            "Tenuto",
+            52,
+            86
+          ],
+          [
+            "Staccato",
+            52,
+            86
+          ],
+          [
+            "Trill (Minor 2nd)",
+            52,
+            86
+          ],
+          [
+            "Trill (Major 2nd)",
+            52,
+            86
+          ],
+          [
+            "Multi Tongued",
+            52,
+            86
+          ],
+          [
+            "Long Mariachi",
+            52,
+            86
+          ],
+          [
+            "Rip",
+            55,
+            86
+          ],
+          [
+            "Fall",
+            55,
+            86
+          ]
+        ]
+      }
+    },
+    "trombones": {
+      "match": [
+        "SSO - Tenor Trombones a2 - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "brass",
+      "instrument": "trombone_tenor",
+      "range": {
+        "practical": [
+          40,
+          70
+        ],
+        "full": [
+          34,
+          72
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 7
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            29,
+            72
+          ],
+          [
+            "Long Cuivre",
+            29,
+            72
+          ],
+          [
+            "Marcato",
+            29,
+            72
+          ],
+          [
+            "Tenuto",
+            29,
+            72
+          ],
+          [
+            "Staccato",
+            29,
+            72
+          ],
+          [
+            "Multi Tongued",
+            36,
+            72
+          ],
+          [
+            "FX Glissandi",
+            null,
+            null
+          ],
+          [
+            "Rip",
+            29,
+            72
+          ],
+          [
+            "Fall",
+            29,
+            72
+          ]
+        ],
+        "_note": "FX Glissandi (index 6) not read: its keys are glissando triggers."
+      }
+    },
+    "tuba": {
+      "match": [
+        "SSO - Tuba Solo - All techniques"
+      ],
+      "style": "sampled-long",
+      "family": "brass",
+      "instrument": "tuba",
+      "range": {
+        "practical": [
+          28,
+          55
+        ],
+        "full": [
+          26,
+          63
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 8
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            25,
+            64
+          ],
+          [
+            "Long Stopped",
+            24,
+            66
+          ],
+          [
+            "Marcato",
+            24,
+            66
+          ],
+          [
+            "Tenuto",
+            24,
+            66
+          ],
+          [
+            "Staccato",
+            24,
+            66
+          ],
+          [
+            "Short Stopped",
+            24,
+            68
+          ],
+          [
+            "Rip",
+            26,
+            66
+          ],
+          [
+            "Fall",
+            26,
+            68
+          ]
+        ]
+      }
+    },
+    "horns-short": {
+      "style": "sampled-short",
+      "family": "brass",
+      "instrument": "horn",
+      "range": {
+        "practical": [
+          41,
+          74
+        ],
+        "full": [
+          38,
+          77
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            31,
+            75
+          ],
+          [
+            "Long Cuivre",
+            53,
+            75
+          ],
+          [
+            "Marcato",
+            31,
+            75
+          ],
+          [
+            "Tenuto",
+            31,
+            75
+          ],
+          [
+            "Staccato",
+            31,
+            75
+          ],
+          [
+            "Multi Tongued",
+            39,
+            75
+          ],
+          [
+            "Rip",
+            53,
+            75
+          ],
+          [
+            "Fall",
+            53,
+            75
+          ]
+        ]
+      }
+    },
+    "trumpets-short": {
+      "style": "sampled-short",
+      "family": "brass",
+      "instrument": "trumpet_c",
+      "range": {
+        "practical": [
+          55,
+          81
+        ],
+        "full": [
+          52,
+          86
+        ]
+      },
+      "humanize": {
+        "ms": 5
+      },
+      "expression": {
+        "cc": null
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            52,
+            86
+          ],
+          [
+            "Long (Muted)",
+            52,
+            86
+          ],
+          [
+            "Marcato",
+            52,
+            86
+          ],
+          [
+            "Tenuto",
+            52,
+            86
+          ],
+          [
+            "Staccato",
+            52,
+            86
+          ],
+          [
+            "Trill (Minor 2nd)",
+            52,
+            86
+          ],
+          [
+            "Trill (Major 2nd)",
+            52,
+            86
+          ],
+          [
+            "Multi Tongued",
+            52,
+            86
+          ],
+          [
+            "Long Mariachi",
+            52,
+            86
+          ],
+          [
+            "Rip",
+            55,
+            86
+          ],
+          [
+            "Fall",
+            55,
+            86
+          ]
+        ]
+      }
+    },
+    "trombones-short": {
+      "style": "sampled-short",
+      "family": "brass",
+      "instrument": "trombone_tenor",
+      "range": {
+        "practical": [
+          40,
+          70
+        ],
+        "full": [
+          34,
+          72
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            29,
+            72
+          ],
+          [
+            "Long Cuivre",
+            29,
+            72
+          ],
+          [
+            "Marcato",
+            29,
+            72
+          ],
+          [
+            "Tenuto",
+            29,
+            72
+          ],
+          [
+            "Staccato",
+            29,
+            72
+          ],
+          [
+            "Multi Tongued",
+            36,
+            72
+          ],
+          [
+            "FX Glissandi",
+            null,
+            null
+          ],
+          [
+            "Rip",
+            29,
+            72
+          ],
+          [
+            "Fall",
+            29,
+            72
+          ]
+        ],
+        "_note": "FX Glissandi (index 6) not read: its keys are glissando triggers."
+      }
+    },
+    "tuba-short": {
+      "style": "sampled-short",
+      "family": "brass",
+      "instrument": "tuba",
+      "range": {
+        "practical": [
+          28,
+          55
+        ],
+        "full": [
+          26,
+          63
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "articulations": {
+        "_doc": "Read from Kontakt's blue keys per articulation, 'All techniques' patch, 2026-11-20 (status R). Index = keyswitch (MIDI note from 0). [lo, hi] = mapped MIDI range; a note outside it is silent.",
+        "strip": [
+          [
+            "Long",
+            25,
+            64
+          ],
+          [
+            "Long Stopped",
+            24,
+            66
+          ],
+          [
+            "Marcato",
+            24,
+            66
+          ],
+          [
+            "Tenuto",
+            24,
+            66
+          ],
+          [
+            "Staccato",
+            24,
+            66
+          ],
+          [
+            "Short Stopped",
+            24,
+            68
+          ],
+          [
+            "Rip",
+            26,
+            66
+          ],
+          [
+            "Fall",
+            26,
+            68
+          ]
+        ]
+      }
+    }
+  },
+  "otherPatchRanges": {
+    "_doc": "Patches loaded in the El cielo project with no engine entry yet: blue keys read in Kontakt 2026-11-20 (status R).",
+    "SSO - Flute Solo - Total Performance": [
+      59,
+      98
+    ],
+    "SSO - Harp - Normale": [
+      23,
+      104
+    ],
+    "SSO - Celeste": [
+      34,
+      103
+    ]
+  }
+}

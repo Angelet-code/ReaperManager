@@ -22,6 +22,14 @@ export function performSampled(name, d, cfg, ctx) {
   const ns = sortNotes(d.notes);
   unslurRepeats(ns);
   ctx.breaths.plan(name, cfg.stamina, ns, D);
+  // a bow change inside a phrase (bow planner cut with no breath gap, or a note marked bowChange): patches that
+  // play a bowed legato on a high slur velocity keep the overlap and change the bow there
+  const bcv = cfg.legato?.bowChangeVel;
+  if (legato && bcv) ns.forEach((n, i) => {
+    const nx = ns[i + 1];
+    if (!nx) return;
+    if ((n.breath && !cfg.stamina?.gapMs) || nx.bowChange) { n.slur = true; nx.afterBreath = false; nx.vel = nx.vel ?? bcv; }
+  });
   const feel = options.feel || {};
   const onBeat = (feel[name] ?? feel.sampled) === "on-beat";
   const lat = cfg.latency;
@@ -107,9 +115,11 @@ export function performSampled(name, d, cfg, ctx) {
         ph.forEach((e, i) => {
           const vt = vibOf(e);
           const cut = ph[i + 1] ? ph[i + 1].pos : Infinity;
-          const into = i === 0 ? (e.len >= 0.9 ? vt * 0.2 : vt * 0.45) : Math.max(level * 0.95, vt * 0.6);
+          // onset: share of the vibrato a phrase starts with (a section's desks never all start without it)
+          const on = cfg.vibrato?.onset ?? 0.2;
+          const into = i === 0 ? (e.len >= 0.9 ? vt * on : vt * Math.max(0.45, on)) : Math.max(level * 0.95, vt * 0.6);
           const pts = [[e.pos, into]];
-          if (i === 0 && e.len >= 0.9) pts.push([e.pos + Math.min(0.6, e.len * 0.35), vt * 0.3]);
+          if (i === 0 && e.len >= 0.9) pts.push([e.pos + Math.min(0.6, e.len * 0.35), vt * Math.max(0.3, on + 0.1)]);
           if (e.len >= 0.9) pts.push([e.pos + e.len * 0.75, vt]);
           if (i === ph.length - 1 && e.len >= 0.9) pts.push([e.pos + e.len, vt * 0.85]);
           pts.filter(([p], j) => j === 0 || p < cut - 0.01).forEach(([p, v]) => d.cc.push({ pos: p, cc: vibCc, value: clamp(v) }));

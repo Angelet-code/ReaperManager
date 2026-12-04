@@ -16,7 +16,7 @@ export function trackItems(d, timeline, { bounds, names = {}, single = false, ti
     const a = cuts[i], b = cuts[i + 1], p0 = pos(a), p1 = pos(b);
     const isFirst = i === 0, isLast = i === cuts.length - 2;
     const inSeg = (p) => (isFirst || p >= p0 - 0.3) && (isLast || p < p1 - 0.3);
-    const notes = d.notes.filter((n) => inSeg(n.pos)).map((n) => ({ pitch: n.pitch, beat: +Math.max(0, n.pos - p0).toFixed(4), len: +(n.len - Math.max(0, p0 - n.pos)).toFixed(4), vel: n.vel }));
+    const notes = d.notes.filter((n) => inSeg(n.pos)).map((n) => ({ pitch: n.pitch, beat: +Math.max(0, n.pos - p0).toFixed(4), len: +(n.len - Math.max(0, p0 - n.pos)).toFixed(4), vel: n.vel, ...(n.chan !== undefined ? { chan: n.chan } : {}) }));
     if (!notes.length) continue;
     const ccs = d.cc.filter((c) => c.pos >= p0 - 1e-6 && (isLast || c.pos < p1 - 1e-6))
       .map((c) => (c.pb !== undefined ? { beat: +(c.pos - p0).toFixed(4), pb: c.pb } : { beat: +(c.pos - p0).toFixed(4), cc: c.cc, value: clamp(c.value, 0, 127) }));

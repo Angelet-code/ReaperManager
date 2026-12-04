@@ -1,0 +1,858 @@
+{
+  "library": "Spitfire Symphony Orchestra, variant B: Lorne Balfe measurements (A/B only)",
+  "vendor": "Spitfire Audio",
+  "_doc": "A/B variant of spitfire-sso, not a default. Values measured in the Lorne Balfe SSO sessions (docs/reference-midi-sources.md, Perfil de SSO medido en las sesiones de Balfe): CC1 follows the dynamic curve almost 1:1 per family, no early starts, 45 ms legato overlap, bowed legato (slur 85-91) and an articulated first attack in Performance strings. Vibrato, CC11 and shorts are as in spitfire-sso. No match lists, so only an explicit profile id selects it.",
+  "defaults": {
+    "articulation": {
+      "method": "keyswitch",
+      "status": "M"
+    },
+    "ensemble": true,
+    "dynamics": {
+      "cc": 1,
+      "layerMap": [
+        0.97,
+        -6
+      ],
+      "status": "M",
+      "_doc": "Balfe strings: CC1 = 0.97*CC11 - 8 (longs), -4 (legato)"
+    },
+    "expression": {
+      "cc": 11,
+      "status": "D"
+    },
+    "vibrato": {
+      "cc": 21,
+      "onset": 0.6,
+      "status": "D",
+      "_doc": "onset: a section starts its phrases with ~60 % of the vibrato (staggered desks); the delayed onset from ~0 (default 0.2) is a soloist's habit"
+    },
+    "release": {
+      "cc": null,
+      "status": "D"
+    },
+    "latency": {
+      "attackMs": 0,
+      "slurMs": 0,
+      "jitterMs": 0,
+      "status": "M",
+      "_doc": "Balfe: every note on the grid"
+    }
+  },
+  "patches": {
+    "violins-1-legato": {
+      "style": "sampled-legato",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          93
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "legato": {
+        "mode": "overlap-mono",
+        "overlapMs": 45,
+        "releaseGapMs": 30,
+        "staccatoGapMs": 120,
+        "status": "M"
+      },
+      "vibrato": {
+        "scale": 1
+      },
+      "noteShape": {
+        "dip": 4
+      },
+      "velocity": {
+        "_doc": "Balfe Pleg: attack 92 (73-122), slur 85-91 (bowed zone)",
+        "attack": {
+          "base": 90,
+          "perDyn": 0
+        },
+        "slurMap": {
+          "fast": 88,
+          "mid": 88,
+          "slow": 90,
+          "slowLeap": 85,
+          "fastSec": 0.22,
+          "midSec": 0.45,
+          "jitter": 3,
+          "leapJitter": 3
+        },
+        "status": "M"
+      },
+      "latency": {
+        "attackMs": 0,
+        "slurMs": 0,
+        "status": "M"
+      }
+    },
+    "celli-legato": {
+      "style": "sampled-legato",
+      "family": "strings",
+      "instrument": "cello",
+      "range": {
+        "practical": [
+          36,
+          76
+        ],
+        "full": [
+          36,
+          82
+        ]
+      },
+      "legato": {
+        "mode": "overlap-mono",
+        "overlapMs": 45,
+        "releaseGapMs": 30,
+        "staccatoGapMs": 120,
+        "status": "M"
+      },
+      "vibrato": {
+        "scale": 1
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "velocity": {
+        "attack": {
+          "base": 90,
+          "perDyn": 0
+        },
+        "slurMap": {
+          "fast": 88,
+          "mid": 88,
+          "slow": 90,
+          "slowLeap": 85,
+          "fastSec": 0.22,
+          "midSec": 0.45,
+          "jitter": 3,
+          "leapJitter": 3
+        },
+        "status": "M",
+        "_doc": "Balfe Pleg: attack 92 (73-122), slur 85-91 (bowed zone)"
+      },
+      "latency": {
+        "attackMs": 0,
+        "slurMs": 0,
+        "status": "M"
+      }
+    },
+    "solo-cello-legato": {
+      "style": "sampled-legato",
+      "family": "strings",
+      "instrument": "cello",
+      "ensemble": false,
+      "_doc": "Solo Strings Performance: legato by overlap; assumed to read velocity like the section Performance patches (attack 1-9 smooth; slur 20-84 fingered, 85+ bowed). A bow change inside a phrase is an overlap with a bowed-legato velocity (legato.bowChangeVel), not a gap: at 96 some changes came out accented (+2–3 dB bump, heard as 'mucho ataque'), and 87 changed nothing (the bowed transition sample itself bumps): a cantabile hides its bow changes, so they use the firm end of the fingered zone (76).",
+      "range": {
+        "practical": [
+          36,
+          76
+        ],
+        "full": [
+          36,
+          81
+        ]
+      },
+      "legato": {
+        "mode": "overlap-mono",
+        "overlapMs": 45,
+        "releaseGapMs": 30,
+        "staccatoGapMs": 120,
+        "bowChangeVel": 76,
+        "status": "M"
+      },
+      "vibrato": {
+        "scale": 2,
+        "onset": 0.45,
+        "_doc": "a solo cantabile needs CC21 ~60-100: at the section scale (1.0) the verse measured ±0-4 cents, no vibrato"
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "velocity": {
+        "attack": {
+          "base": 90,
+          "perDyn": 0
+        },
+        "slurMap": {
+          "fast": 88,
+          "mid": 88,
+          "slow": 90,
+          "slowLeap": 85,
+          "fastSec": 0.22,
+          "midSec": 0.45,
+          "jitter": 3,
+          "leapJitter": 3
+        },
+        "status": "M",
+        "_doc": "Balfe Pleg: attack 92 (73-122), slur 85-91 (bowed zone)"
+      },
+      "latency": {
+        "attackMs": 0,
+        "slurMs": 0,
+        "status": "M"
+      }
+    },
+    "horns-legato": {
+      "style": "sampled-legato",
+      "family": "brass",
+      "instrument": "horn",
+      "range": {
+        "practical": [
+          41,
+          74
+        ],
+        "full": [
+          38,
+          77
+        ]
+      },
+      "legato": {
+        "mode": "overlap-mono",
+        "overlapMs": 45,
+        "releaseGapMs": 30,
+        "staccatoGapMs": 120,
+        "status": "M"
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 6
+      },
+      "velocity": {
+        "_doc": "Brass Performance (D, as Total Performance): attack 1-9 tenuto, 10+ tongued; slur 1-84, 85+ tongued legato.",
+        "attack": {
+          "base": 7,
+          "perDyn": 0
+        },
+        "slurMap": {
+          "fast": 66,
+          "mid": 60,
+          "slow": 54,
+          "slowLeap": 50,
+          "fastSec": 0.22,
+          "midSec": 0.45,
+          "jitter": 5,
+          "leapJitter": 4
+        },
+        "status": "D"
+      },
+      "latency": {
+        "attackMs": 0,
+        "slurMs": 0,
+        "status": "M"
+      },
+      "dynamics": {
+        "layerMap": [
+          0.93,
+          4
+        ]
+      }
+    },
+    "violins-1": {
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          93
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "vibrato": {
+        "scale": 0.85
+      },
+      "noteShape": {
+        "dip": 7
+      }
+    },
+    "violins-2": {
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          91
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "vibrato": {
+        "scale": 0.85
+      },
+      "noteShape": {
+        "dip": 7
+      }
+    },
+    "violas": {
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "viola",
+      "range": {
+        "practical": [
+          48,
+          84
+        ],
+        "full": [
+          48,
+          90
+        ]
+      },
+      "vibrato": {
+        "scale": 0.85
+      },
+      "noteShape": {
+        "dip": 7
+      }
+    },
+    "celli": {
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "cello",
+      "range": {
+        "practical": [
+          36,
+          76
+        ],
+        "full": [
+          36,
+          82
+        ]
+      },
+      "vibrato": {
+        "scale": 0.85
+      },
+      "noteShape": {
+        "dip": 8
+      }
+    },
+    "basses": {
+      "style": "sampled-long",
+      "family": "strings",
+      "instrument": "double_bass",
+      "range": {
+        "practical": [
+          24,
+          50
+        ],
+        "full": [
+          24,
+          54
+        ]
+      },
+      "vibrato": {
+        "scale": 0.6
+      },
+      "noteShape": {
+        "dip": 9
+      }
+    },
+    "violins-1-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          93
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 12
+    },
+    "violins-2-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "violin",
+      "range": {
+        "practical": [
+          55,
+          91
+        ],
+        "full": [
+          55,
+          97
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 12
+    },
+    "violas-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "viola",
+      "range": {
+        "practical": [
+          48,
+          84
+        ],
+        "full": [
+          48,
+          90
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 12
+    },
+    "celli-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "cello",
+      "range": {
+        "practical": [
+          36,
+          76
+        ],
+        "full": [
+          36,
+          82
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 11
+    },
+    "basses-short": {
+      "style": "sampled-short",
+      "family": "strings",
+      "instrument": "double_bass",
+      "range": {
+        "practical": [
+          24,
+          50
+        ],
+        "full": [
+          24,
+          54
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      },
+      "maxRate": 8
+    },
+    "flutes": {
+      "style": "sampled-long",
+      "family": "woodwinds",
+      "instrument": "flute",
+      "range": {
+        "practical": [
+          62,
+          93
+        ],
+        "full": [
+          60,
+          96
+        ]
+      },
+      "vibrato": {
+        "scale": 0.6
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "dynamics": {
+        "layerMap": [
+          1.2,
+          -20
+        ]
+      }
+    },
+    "oboes": {
+      "style": "sampled-long",
+      "family": "woodwinds",
+      "instrument": "oboe",
+      "range": {
+        "practical": [
+          60,
+          86
+        ],
+        "full": [
+          58,
+          91
+        ]
+      },
+      "vibrato": {
+        "scale": 0.6
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "dynamics": {
+        "layerMap": [
+          1.2,
+          -20
+        ]
+      }
+    },
+    "clarinets": {
+      "style": "sampled-long",
+      "family": "woodwinds",
+      "instrument": "clarinet_bb",
+      "range": {
+        "practical": [
+          50,
+          86
+        ],
+        "full": [
+          50,
+          89
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 5
+      },
+      "dynamics": {
+        "layerMap": [
+          1.2,
+          -20
+        ]
+      }
+    },
+    "bassoons": {
+      "style": "sampled-long",
+      "family": "woodwinds",
+      "instrument": "bassoon",
+      "range": {
+        "practical": [
+          36,
+          70
+        ],
+        "full": [
+          34,
+          74
+        ]
+      },
+      "vibrato": {
+        "scale": 0.4
+      },
+      "noteShape": {
+        "dip": 6
+      },
+      "dynamics": {
+        "layerMap": [
+          1.2,
+          -20
+        ]
+      }
+    },
+    "flutes-short": {
+      "style": "sampled-short",
+      "family": "woodwinds",
+      "instrument": "flute",
+      "range": {
+        "practical": [
+          62,
+          93
+        ],
+        "full": [
+          60,
+          96
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      }
+    },
+    "oboes-short": {
+      "style": "sampled-short",
+      "family": "woodwinds",
+      "instrument": "oboe",
+      "range": {
+        "practical": [
+          60,
+          86
+        ],
+        "full": [
+          58,
+          91
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      }
+    },
+    "clarinets-short": {
+      "style": "sampled-short",
+      "family": "woodwinds",
+      "instrument": "clarinet_bb",
+      "range": {
+        "practical": [
+          50,
+          86
+        ],
+        "full": [
+          50,
+          89
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      }
+    },
+    "bassoons-short": {
+      "style": "sampled-short",
+      "family": "woodwinds",
+      "instrument": "bassoon",
+      "range": {
+        "practical": [
+          36,
+          70
+        ],
+        "full": [
+          34,
+          74
+        ]
+      },
+      "humanize": {
+        "ms": 7
+      },
+      "expression": {
+        "cc": null
+      }
+    },
+    "horns": {
+      "style": "sampled-long",
+      "family": "brass",
+      "instrument": "horn",
+      "range": {
+        "practical": [
+          41,
+          74
+        ],
+        "full": [
+          38,
+          77
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 7
+      },
+      "dynamics": {
+        "layerMap": [
+          0.93,
+          4
+        ]
+      }
+    },
+    "trumpets": {
+      "style": "sampled-long",
+      "family": "brass",
+      "instrument": "trumpet_c",
+      "range": {
+        "practical": [
+          55,
+          81
+        ],
+        "full": [
+          52,
+          86
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 6
+      },
+      "dynamics": {
+        "layerMap": [
+          0.93,
+          4
+        ]
+      }
+    },
+    "trombones": {
+      "style": "sampled-long",
+      "family": "brass",
+      "instrument": "trombone_tenor",
+      "range": {
+        "practical": [
+          40,
+          70
+        ],
+        "full": [
+          34,
+          72
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 7
+      },
+      "dynamics": {
+        "layerMap": [
+          0.93,
+          4
+        ]
+      }
+    },
+    "tuba": {
+      "style": "sampled-long",
+      "family": "brass",
+      "instrument": "tuba",
+      "range": {
+        "practical": [
+          28,
+          55
+        ],
+        "full": [
+          26,
+          63
+        ]
+      },
+      "vibrato": {
+        "cc": null
+      },
+      "noteShape": {
+        "dip": 8
+      },
+      "dynamics": {
+        "layerMap": [
+          0.93,
+          4
+        ]
+      }
+    },
+    "horns-short": {
+      "style": "sampled-short",
+      "family": "brass",
+      "instrument": "horn",
+      "range": {
+        "practical": [
+          41,
+          74
+        ],
+        "full": [
+          38,
+          77
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      }
+    },
+    "trumpets-short": {
+      "style": "sampled-short",
+      "family": "brass",
+      "instrument": "trumpet_c",
+      "range": {
+        "practical": [
+          55,
+          81
+        ],
+        "full": [
+          52,
+          86
+        ]
+      },
+      "humanize": {
+        "ms": 5
+      },
+      "expression": {
+        "cc": null
+      }
+    },
+    "trombones-short": {
+      "style": "sampled-short",
+      "family": "brass",
+      "instrument": "trombone_tenor",
+      "range": {
+        "practical": [
+          40,
+          70
+        ],
+        "full": [
+          34,
+          72
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      }
+    },
+    "tuba-short": {
+      "style": "sampled-short",
+      "family": "brass",
+      "instrument": "tuba",
+      "range": {
+        "practical": [
+          28,
+          55
+        ],
+        "full": [
+          26,
+          63
+        ]
+      },
+      "humanize": {
+        "ms": 6
+      },
+      "expression": {
+        "cc": null
+      }
+    }
+  }
+}
