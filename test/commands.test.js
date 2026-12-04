@@ -14,6 +14,9 @@ import {
   buildDetectArrangementCommand,
   buildFolderCommand,
   buildFxBypassCommand,
+  buildFxListCommand,
+  buildFxParamsCommand,
+  buildFxSetCommand,
   buildGainStageCommand,
   buildInspectProjectCommand,
   buildItemVolumeCommand,
@@ -997,4 +1000,48 @@ test("natural rock template command parses destructive request", () => {
   const command = parseNatural("Borra todas las pistas y crea una estructura de pistas para un grupo de rock estándar");
   assert.equal(command.type, "create_rock_template");
   assert.equal(command.clearExisting, true);
+});
+
+test("fx-list defaults to every track plus master and is filterable", () => {
+  assert.deepEqual(buildFxListCommand({}).filter, { type: "all", includeMaster: true });
+  assert.deepEqual(buildFxListCommand({ master: true }).filter, { type: "master" });
+  const vox = buildFxListCommand({ contains: "VOX", fx: "Pro-C" });
+  assert.equal(vox.type, "list_track_fx");
+  assert.equal(vox.filter.type, "name_contains");
+  assert.equal(vox.fxContains, "Pro-C");
+});
+
+test("fx-params requires a plugin selector", () => {
+  assert.throws(() => buildFxParamsCommand({ contains: "VOX" }), /--fx/);
+  const command = buildFxParamsCommand({ contains: "VOX", slot: "2", param: "thresh" });
+  assert.equal(command.type, "get_fx_params");
+  assert.equal(command.slot, 2);
+  assert.equal(command.param, "thresh");
+  assert.throws(() => buildFxParamsCommand({ fx: "X", slot: "0" }), /slot/);
+});
+
+test("fx-set needs a target, a param and exactly one value form", () => {
+  const command = buildFxSetCommand({ contains: "VOX", fx: "Pro-C", param: "Threshold", value: "-18 dB" });
+  assert.equal(command.type, "set_fx_param");
+  assert.equal(command.value, "-18 dB");
+  assert.equal(command.normalized, null);
+  assert.throws(() => buildFxSetCommand({ fx: "Pro-C", param: "Threshold", value: "-18" }), /target/);
+  assert.throws(() => buildFxSetCommand({ contains: "VOX", fx: "Pro-C", value: "-18" }), /--param/);
+  assert.throws(() => buildFxSetCommand({ contains: "VOX", fx: "Pro-C", param: "T" }), /exactly one/);
+  assert.throws(() => buildFxSetCommand({ contains: "VOX", fx: "Pro-C", param: "T", value: "1", normalized: "0.5" }), /exactly one/);
+  assert.throws(() => buildFxSetCommand({ contains: "VOX", fx: "Pro-C", param: "T", normalized: "2" }), /between 0 and 1/);
+  const master = buildFxSetCommand({ master: true, slot: "1", "param-index": "3", normalized: "0.5" });
+  assert.deepEqual(master.filter, { type: "master" });
+  assert.equal(master.paramIndex, 3);
+  assert.equal(master.normalized, 0.5);
+});
+
+test("link_fx_param_cc needs a param and a CC 0..127 or off", async () => {
+  const { normalizeCommand } = await import("../src/commands/index.js");
+  const base = { type: "link_fx_param_cc", filter: { type: "name_equals", value: "SSO SVN" }, fxContains: "Kontakt" };
+  assert.equal(normalizeCommand({ ...base, param: "Bow Emph.", cc: 20 }).cc, 20);
+  assert.equal(normalizeCommand({ ...base, paramIndex: 4, cc: "off" }).cc, "off");
+  assert.throws(() => normalizeCommand({ ...base, cc: 20 }), /param/);
+  assert.throws(() => normalizeCommand({ ...base, param: "Bow Emph.", cc: 128 }), /0\.\.127/);
+  assert.throws(() => normalizeCommand({ ...base, param: "Bow Emph." }), /0\.\.127/);
 });

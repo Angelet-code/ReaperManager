@@ -3,9 +3,15 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { writeJsonAtomic, readJson } from "./fs-utils.js";
 import { ensureManagerDirs, managerDir, queueDir, responseDir, stateDir } from "./paths.js";
+import { moveExistingRenderTargets } from "./core/render-targets.js";
 
 export function enqueueCommand(command, { root = process.cwd() } = {}) {
   ensureManagerDirs(root);
+  if (command?.type === "render_audio") {
+    for (const { from, to } of moveExistingRenderTargets(command)) {
+      process.stderr.write(`render_audio: moved existing ${path.basename(from)} -> ${path.dirname(to)}\n`);
+    }
+  }
   const id = command.id || `cmd-${Date.now()}-${crypto.randomBytes(4).toString("hex")}`;
   const payload = {
     id,

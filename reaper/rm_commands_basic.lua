@@ -264,11 +264,23 @@ local function command_set_pan(command)
 
   for _, track in ipairs(tracks) do
     local before = reaper.GetMediaTrackInfo_Value(track, "D_PAN")
+    local before_mode = reaper.GetMediaTrackInfo_Value(track, "I_PANMODE")
+    local before_width = reaper.GetMediaTrackInfo_Value(track, "D_WIDTH")
+    -- width (-1..1) switches the track to REAPER's stereo-pan mode (5): the image is moved instead of
+    -- balanced, so a stereo source keeps both channels.
+    if command.width ~= nil then
+      reaper.SetMediaTrackInfo_Value(track, "I_PANMODE", 5)
+      reaper.SetMediaTrackInfo_Value(track, "D_WIDTH", tonumber(command.width))
+    end
     reaper.SetMediaTrackInfo_Value(track, "D_PAN", pan)
     changed[#changed + 1] = {
       track = track_name(track),
       before = before,
-      after = pan
+      after = pan,
+      before_mode = before_mode,
+      before_width = before_width,
+      mode = reaper.GetMediaTrackInfo_Value(track, "I_PANMODE"),
+      width = reaper.GetMediaTrackInfo_Value(track, "D_WIDTH")
     }
   end
 

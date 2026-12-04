@@ -667,7 +667,8 @@ local function command_dump_midi(command)
         local pos = reaper.GetMediaItemInfo_Value(item, "D_POSITION")
         local ib, ibeat = bar_beat(pos)
         local eb, ebeat = bar_beat(pos + reaper.GetMediaItemInfo_Value(item, "D_LENGTH"))
-        entry.items[#entry.items + 1] = { from_bar = ib + ibeat / 4, to_bar = eb + ebeat / 4,
+        entry.items[#entry.items + 1] = { from_bar = ib + ibeat / 4, to_bar = eb + ebeat / 4, index = i,
+          pos_qn = reaper.TimeMap2_timeToQN(0, pos), takes = reaper.CountTakes(item),
           muted = reaper.GetMediaItemInfo_Value(item, "B_MUTE") == 1 }
         local take = reaper.GetActiveTake(item)
         if take and reaper.TakeIsMIDI(take) then
@@ -679,8 +680,10 @@ local function command_dump_midi(command)
             local bar, beat = bar_beat(time)
             if bar >= from_bar and bar <= to_bar and not muted and time >= pos - 0.001 then
               local qn = reaper.MIDI_GetProjQNFromPPQPos(take, sppq)
+              local _, mstart, mend = reaper.TimeMap_GetMeasureInfo(0, bar - 1)
               entry.notes[#entry.notes + 1] = { bar = bar, beat = math.floor(beat * 1000 + 0.5) / 1000,
-                len = math.floor((reaper.MIDI_GetProjQNFromPPQPos(take, eppq) - qn) * 1000 + 0.5) / 1000, pitch = pitch, vel = vel }
+                len = math.floor((reaper.MIDI_GetProjQNFromPPQPos(take, eppq) - qn) * 1000 + 0.5) / 1000, pitch = pitch, vel = vel,
+                qn = math.floor(qn * 1000 + 0.5) / 1000, mlen = math.floor((mend - mstart) * 1000 + 0.5) / 1000, item = i }
             end
           end
         end
@@ -689,6 +692,38 @@ local function command_dump_midi(command)
     end
   end
   return { tracks = report }
+end
+
+-- Read the current selection (read-only): time selection, edit cursor, and per selected item its track
+-- and selected MIDI notes { bar, beat, qn, len (qn), pitch, vel } -- to act on "the note I selected".
+local function command_dump_selection()
+  local ts_start, ts_end = reaper.GetSet_LoopTimeRange(false, false, 0, 0, false)
+  local function where(time)
+    local bar, beat = bar_beat(time)
+    return { time = time, bar = bar, beat = math.floor(beat * 1000 + 0.5) / 1000, qn = reaper.TimeMap2_timeToQN(0, time) }
+  end
+  local result = { cursor = where(reaper.GetCursorPosition()), items = {} }
+  if ts_end > ts_start then result.time_selection = { from = where(ts_start), to = where(ts_end) } end
+  for i = 0, reaper.CountSelectedMediaItems(0) - 1 do
+    local item = reaper.GetSelectedMediaItem(0, i)
+    local _, track_name = reaper.GetTrackName(reaper.GetMediaItem_Track(item))
+    local entry = { track = track_name, position = where(reaper.GetMediaItemInfo_Value(item, "D_POSITION")), notes = {} }
+    local take = reaper.GetActiveTake(item)
+    if take and reaper.TakeIsMIDI(take) then
+      local _, count = reaper.MIDI_CountEvts(take)
+      for n = 0, count - 1 do
+        local _, selected, _, sppq, eppq, _, pitch, vel = reaper.MIDI_GetNote(take, n)
+        if selected then
+          local note = where(reaper.MIDI_GetProjTimeFromPPQPos(take, sppq))
+          note.len = reaper.MIDI_GetProjQNFromPPQPos(take, eppq) - reaper.MIDI_GetProjQNFromPPQPos(take, sppq)
+          note.pitch, note.vel = pitch, vel
+          entry.notes[#entry.notes + 1] = note
+        end
+      end
+    end
+    result.items[#result.items + 1] = entry
+  end
+  return result
 end
 
 -- Delete MIDI notes in ranges: { tracks | contains, ranges = { {from_bar, to_bar}, ... } (1-based fractional bars),
@@ -751,6 +786,89 @@ local function command_shift_pitch(command)
         end
       end
       if moved > 0 then report[#report + 1] = { track = name, moved = moved } end
+    end
+  end
+  reaper.UpdateArrange()
+  return { tracks = report }
+end
+
+-- Surgical MIDI edit on matching tracks (one undo block): { tracks | contains,
+--   scale_cc = { { cc, factor, ranges = { {from_bar, to_bar} } }, ... }  -- multiply CC values (clamped 0..127),
+--   map_cc = { { cc, map = { 128 values }, ranges }, ... }               -- remap CC values through a table,
+--   insert_notes = { { bar, [beat], len (qn), pitch, vel }, ... },         -- e.g. a keyswitch before a note;
+--   set_pitch = { { bar, beat, from, to }, ... } }                        -- with beat, bar/beat as dump_midi gives them.
+-- Bars are 1-based and fractional; a note goes into the MIDI item that covers its position.
+local function command_edit_midi(command)
+  local report = {}
+  for t = 0, reaper.CountTracks(0) - 1 do
+    local track = reaper.GetTrack(0, t)
+    local _, name = reaper.GetTrackName(track)
+    if track_matches(name, command) then
+      local entry = { track = name, cc_changed = 0, notes_added = 0 }
+      for i = 0, reaper.CountTrackMediaItems(track) - 1 do
+        local item = reaper.GetTrackMediaItem(track, i)
+        local take = reaper.GetActiveTake(item)
+        if take and reaper.TakeIsMIDI(take) then
+          for _, rule in ipairs(command.scale_cc or {}) do
+            local in_range = skip_ranges({ skip = rule.ranges })
+            local factor = tonumber(rule.factor) or 1
+            local _, _, ccs = reaper.MIDI_CountEvts(take)
+            for c = 0, ccs - 1 do
+              local _, _, _, ppq, chanmsg, _, msg2, msg3 = reaper.MIDI_GetCC(take, c)
+              if chanmsg == 0xB0 and msg2 == tonumber(rule.cc) and in_range(reaper.MIDI_GetProjQNFromPPQPos(take, ppq)) then
+                local value = math.max(0, math.min(127, math.floor(msg3 * factor + 0.5)))
+                reaper.MIDI_SetCC(take, c, nil, nil, nil, nil, nil, nil, value, true)
+                entry.cc_changed = entry.cc_changed + 1
+              end
+            end
+          end
+          -- map_cc = { { cc, map = { v0, ..., v127 }, ranges } }: replace each value through a 128-entry table,
+          -- e.g. a constant dB offset through a plugin's non-linear CC-to-gain curve.
+          for _, rule in ipairs(command.map_cc or {}) do
+            if type(rule.map) ~= "table" or #rule.map ~= 128 then error("map_cc needs a 128-value map") end
+            local in_range = rule.ranges and skip_ranges({ skip = rule.ranges }) or function() return true end
+            local _, _, ccs = reaper.MIDI_CountEvts(take)
+            for c = 0, ccs - 1 do
+              local _, _, _, ppq, chanmsg, _, msg2, msg3 = reaper.MIDI_GetCC(take, c)
+              if chanmsg == 0xB0 and msg2 == tonumber(rule.cc) and in_range(reaper.MIDI_GetProjQNFromPPQPos(take, ppq)) then
+                local value = math.max(0, math.min(127, math.floor(tonumber(rule.map[msg3 + 1]) + 0.5)))
+                if value ~= msg3 then
+                  reaper.MIDI_SetCC(take, c, nil, nil, nil, nil, nil, nil, value, true)
+                  entry.cc_changed = entry.cc_changed + 1
+                end
+              end
+            end
+          end
+          -- set_pitch = { { bar, beat, from, to }, ... }: re-pitch the note starting there (bar/beat as dump_midi
+          -- reports them), e.g. swap one keyswitch for another.
+          for _, sp in ipairs(command.set_pitch or {}) do
+            local target = reaper.TimeMap2_beatsToTime(0, tonumber(sp.beat), tonumber(sp.bar) - 1)
+            local _, count = reaper.MIDI_CountEvts(take)
+            for n = 0, count - 1 do
+              local _, _, _, sppq, _, _, pitch = reaper.MIDI_GetNote(take, n)
+              if pitch == tonumber(sp.from) and math.abs(reaper.MIDI_GetProjTimeFromPPQPos(take, sppq) - target) < 0.02 then
+                reaper.MIDI_SetNote(take, n, nil, nil, nil, nil, nil, tonumber(sp.to), nil, true)
+                entry.notes_repitched = (entry.notes_repitched or 0) + 1
+              end
+            end
+          end
+          local pos = reaper.GetMediaItemInfo_Value(item, "D_POSITION")
+          local stop = pos + reaper.GetMediaItemInfo_Value(item, "D_LENGTH")
+          for _, n in ipairs(command.insert_notes or {}) do
+            local qn = n.beat and reaper.TimeMap2_timeToQN(0, reaper.TimeMap2_beatsToTime(0, tonumber(n.beat), tonumber(n.bar) - 1))
+              or bar_qn(tonumber(n.bar))
+            local time = reaper.TimeMap2_QNToTime(0, qn)
+            if time >= pos and time < stop then
+              local sppq = reaper.MIDI_GetPPQPosFromProjQN(take, qn)
+              local eppq = reaper.MIDI_GetPPQPosFromProjQN(take, qn + (tonumber(n.len) or 0.04))
+              reaper.MIDI_InsertNote(take, false, false, sppq, eppq, tonumber(n.chan) or 0, tonumber(n.pitch), tonumber(n.vel) or 100, true)
+              entry.notes_added = entry.notes_added + 1
+            end
+          end
+          reaper.MIDI_Sort(take)
+        end
+      end
+      report[#report + 1] = entry
     end
   end
   reaper.UpdateArrange()
@@ -838,7 +956,8 @@ local function command_adjust_velocity(command)
 end
 
 -- Write automation: { track, fx (index) | fx_match, param (name) -- or send_dest (send volume, values in dB) --,
---   points = { {bar, value, shape}, ... } (1-based fractional bars; FX values normalized 0..1; shape: 0 linear, 1 square) }.
+--   points = { {bar, value, shape}, ... } (1-based fractional bars; FX values normalized 0..1; shape: 0 linear, 1 square) }
+--   or clear = true (remove all points and switch the envelope off).
 -- Points already in the covered span are replaced.
 local function command_write_envelope(command)
   local track = find_track(command.track)
@@ -872,6 +991,18 @@ local function command_write_envelope(command)
     to_value = function(norm) return minv + norm * (maxv - minv) end
   end
   if not env then error("could not get envelope") end
+  -- clear = true: remove every point and switch the envelope off (inactive, hidden, unarmed), so the parameter
+  -- follows the plugin again (e.g. a CC assigned inside the instrument).
+  if command.clear then
+    reaper.DeleteEnvelopePointRange(env, -1e9, 1e9)
+    local _, chunk = reaper.GetEnvelopeStateChunk(env, "", false)
+    chunk = chunk:gsub("\nACT 1", "\nACT 0"):gsub("\nVIS 1", "\nVIS 0"):gsub("\nARM 1", "\nARM 0")
+    reaper.SetEnvelopeStateChunk(env, chunk, false)
+    reaper.UpdateArrange()
+    local _, final = reaper.GetEnvelopeStateChunk(env, "", false)
+    return { track = command.track, cleared = true, total = reaper.CountEnvelopePoints(env),
+      active = final:find("\nACT 1") ~= nil }
+  end
   local points = command.points or {}
   if #points == 0 then return { points = 0 } end
   local function time_of(bar)
@@ -1351,6 +1482,8 @@ function M.register(registry)
     table.sort(patches)
     return { dir = patch_dir(), patches = patches }
   end, { read_only = true })
+  registry.command("edit_midi", command_edit_midi)
+  registry.command("dump_selection", command_dump_selection, { read_only = true })
   registry.command("set_sampler", command_set_sampler)
   registry.command("replace_midi", command_replace_midi)
   registry.command("add_midi", command_add_midi)

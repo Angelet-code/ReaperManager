@@ -32,6 +32,8 @@ local function collect_tracks(filter)
       local name = track_name(track)
       local haystack = filter.caseSensitive and name or name:lower()
       if haystack:find(needle, 1, true) then tracks[#tracks + 1] = track end
+    elseif filter.type == "name_equals" then
+      if track_name(track) == filter.value then tracks[#tracks + 1] = track end
     else
       error("unsupported track filter: " .. tostring(filter.type))
     end
@@ -169,10 +171,16 @@ local function collect_items(item_filter)
   end
 
   if item_filter.type == "tracks" then
+    -- optional at_qn: only the items that cover that project quarter-note position (e.g. one piece's item)
+    local at_time = item_filter.at_qn and reaper.TimeMap2_QNToTime(0, tonumber(item_filter.at_qn)) or nil
     local tracks = collect_tracks(item_filter.trackFilter)
     for _, track in ipairs(tracks) do
       for i = 0, reaper.CountTrackMediaItems(track) - 1 do
-        items[#items + 1] = reaper.GetTrackMediaItem(track, i)
+        local item = reaper.GetTrackMediaItem(track, i)
+        local pos = reaper.GetMediaItemInfo_Value(item, "D_POSITION")
+        if not at_time or (at_time >= pos and at_time < pos + reaper.GetMediaItemInfo_Value(item, "D_LENGTH")) then
+          items[#items + 1] = item
+        end
       end
     end
     return items

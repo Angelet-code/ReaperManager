@@ -12,7 +12,7 @@ export { buildTrackFilter, filterByContains, filterFromSource } from "../core/fi
 export { parsePan } from "../core/pan.js";
 export { buildColorTracksCommand, buildDeleteTracksCommand, buildSelectTracksCommand, buildAdjustVolumeCommand, buildPanCommand, buildCopyBalanceCommand, buildTrackStateCommand, buildRenameCommand, buildCreateTracksCommand } from "./tracks.js";
 export { buildCreateReturnsCommand, buildSendVolumeCommand, buildRouteToBusCommand } from "./sends.js";
-export { buildAddFxCommand, buildRemoveFxCommand, buildFxBypassCommand } from "./fx.js";
+export { buildAddFxCommand, buildRemoveFxCommand, buildFxBypassCommand, buildFxListCommand, buildFxParamsCommand, buildFxSetCommand } from "./fx.js";
 export { buildGainStageCommand, buildItemVolumeCommand, buildQuantizePlucksCommand, buildSelectItemsCommand, buildSeparateSibilantsCommand, buildVocalLevelCommand } from "./items.js";
 export { buildAutoBalanceCommand, buildDetectArrangementCommand, buildInspectProjectCommand } from "./mix.js";
 export { buildFolderCommand } from "./folders.js";
@@ -33,6 +33,7 @@ export function normalizeCommand(command, context = {}) {
     case "sample_edit_probe":
     case "sample_edit_dump":
     case "item_chunk_dump":
+    case "item_chunk_set":
       return command;
     case "take_fx_report":
     case "reload_modules":
@@ -56,6 +57,8 @@ export function normalizeCommand(command, context = {}) {
     case "humanize_midi":
     case "lock_midi":
     case "dump_midi":
+    case "dump_selection":
+    case "edit_midi":
     case "delete_midi_notes":
     case "shift_pitch":
     case "set_cc_shape":
@@ -76,6 +79,9 @@ export function normalizeCommand(command, context = {}) {
       return command;
     case "add_take_from_file":
       if (!command.file) throw new CommandError("add_take_from_file needs a file.");
+      return command;
+    case "replace_take_source":
+      if (!command.from || !command.to) throw new CommandError("replace_take_source needs from and to.");
       return command;
     case "sample_edit_apply":
       if (!Array.isArray(command.channels) || command.channels.length === 0) {
@@ -134,7 +140,10 @@ export function normalizeCommand(command, context = {}) {
         db: Number(command.db)
       };
     case "set_track_pan":
-      return { type: "set_track_pan", filter: command.filter || { type: "selected" }, pan: parsePan(command.pan) };
+      return {
+        type: "set_track_pan", filter: command.filter || { type: "selected" }, pan: parsePan(command.pan),
+        ...(command.width !== undefined ? { width: Math.max(-1, Math.min(1, Number(command.width))) } : {})
+      };
     case "copy_track_balance":
       return {
         type: "copy_track_balance",
@@ -162,7 +171,16 @@ export function normalizeCommand(command, context = {}) {
     case "create_folder_for_tracks":
     case "route_tracks_to_bus":
     case "set_fx_bypass":
+    case "list_track_fx":
+    case "get_fx_params":
+    case "set_fx_param":
     case "create_rock_template":
+      return command;
+    case "link_fx_param_cc":
+      if (!command.param && command.paramIndex == null) throw new CommandError("link_fx_param_cc needs param or paramIndex.");
+      if (command.cc !== false && command.cc !== "off" && !(Number.isInteger(command.cc) && command.cc >= 0 && command.cc <= 127)) {
+        throw new CommandError("link_fx_param_cc needs cc 0..127, or false/\"off\" to unlink.");
+      }
       return command;
     default:
       throw new CommandError(`Unsupported command type "${command.type}".`);

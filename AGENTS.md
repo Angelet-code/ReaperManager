@@ -29,6 +29,8 @@ node .\bin\reaper-manager.js vocal-level --selected-items --preview
 node .\bin\reaper-manager.js track-state --contains VOX --mute on
 node .\bin\reaper-manager.js select-tracks --contains flauta
 node .\bin\reaper-manager.js add-fx --selected --fx RVerb
+node .\bin\reaper-manager.js fx-params --contains VOX --fx Pro-C --param thresh
+node .\bin\reaper-manager.js fx-set --contains VOX --fx Pro-C --param Threshold --value "-18 dB"
 node .\bin\reaper-manager.js undo --count 1
 ```
 
@@ -36,7 +38,7 @@ node .\bin\reaper-manager.js undo --count 1
 
 ## Reference Docs (read only when the task needs them)
 
-- `docs/cli-reference.md`: every CLI command with examples (returns, routing, folders, declip,
+- `docs/cli-reference.md`: every CLI command with examples (returns, routing, folders, plugin params, declip,
   proximity-detect, vocal-level, rock-template…). `node .\bin\reaper-manager.js --help` lists all flags.
 - `docs/music-sessions.md`: read before building, editing, rendering or orchestrating a music session through
   the bridge: `build_beat` tempo/meter maps, saving projects, render-and-measure, guitar fingering channels,

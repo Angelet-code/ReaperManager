@@ -2,6 +2,7 @@
 -- item and write SPL values into its SAMPLEEDITS block. The heavy lifting (finding
 -- and rebuilding clipped peaks) happens outside REAPER in scripts/declip.py.
 local M = {}
+local core = require("rm_core")
 
 local function first_selected_take()
   local item = reaper.GetSelectedMediaItem(0, 0)
@@ -495,16 +496,50 @@ local function command_take_fx_report(command)
   return report
 end
 
--- Read-only: writes the first selected item's state chunk to command.out.
-local function command_item_chunk_dump(command)
+-- The item a chunk command works on: { track = name, index = 0-based item on that track } or the first selected.
+local function target_item(command)
+  if command.track then
+    for t = 0, reaper.CountTracks(0) - 1 do
+      local track = reaper.GetTrack(0, t)
+      local _, name = reaper.GetTrackName(track)
+      if name == command.track then
+        local item = reaper.GetTrackMediaItem(track, tonumber(command.index) or 0)
+        if not item then error("No item " .. tostring(command.index) .. " on " .. name) end
+        return item
+      end
+    end
+    error("track not found: " .. tostring(command.track))
+  end
   local item = reaper.GetSelectedMediaItem(0, 0)
   if not item then error("No selected media item.") end
+  return item
+end
+
+-- Read-only: writes the first selected item's state chunk to command.out.
+local function command_item_chunk_dump(command)
+  local item = target_item(command)
   local _, chunk = reaper.GetItemStateChunk(item, "", false)
   local file = io.open(tostring(command.out), "w")
   if not file then error("Cannot write " .. tostring(command.out)) end
   file:write(chunk)
   file:close()
   return { bytes = #chunk, out = command.out }
+end
+
+-- Replaces the first selected item's state chunk with the text in command.file (e.g. to add an A/B take).
+-- The item must keep its IGUID so the replacement is the same item; one undo block reverts it.
+local function command_item_chunk_set(command)
+  local item = target_item(command)
+  local file = io.open(tostring(command.file), "r")
+  if not file then error("Cannot read " .. tostring(command.file)) end
+  local chunk = file:read("*a")
+  file:close()
+  local _, current = reaper.GetItemStateChunk(item, "", false)
+  local guid = current:match("IGUID%s+(%b{})")
+  if guid and not chunk:find(guid, 1, true) then error("Chunk belongs to another item (IGUID differs).") end
+  if not reaper.SetItemStateChunk(item, chunk, false) then error("REAPER rejected the chunk.") end
+  reaper.UpdateArrange()
+  return { bytes = #chunk, takes = reaper.CountTakes(item) }
 end
 
 -- Copies the active take of the first selected item into a new item on the same
@@ -539,10 +574,56 @@ local function command_take_to_new_item(command)
   return { file = file, sample_edits_enabled = chunk:find("SAMPLEEDITS", 1, true) ~= nil }
 end
 
+-- { from, to }: every take whose source file name is `from` (case-insensitive, base name or full path)
+-- now plays `to`, a processed copy with the same length and timing (e.g. a declicked file).
+-- Offsets, rate, gain and envelopes stay on the take. One undo step.
+local function command_replace_take_source(command)
+  local from = tostring(command.from or ""):lower():gsub("/", "\\")
+  local to = tostring(command.to or "")
+  if from == "" then error("replace_take_source needs `from`.") end
+  if to == "" or not reaper.file_exists(to) then error("Replacement file not found: " .. to) end
+  local probe = reaper.PCM_Source_CreateFromFile(to)
+  if not probe then error("REAPER could not open " .. to) end
+  local new_length = reaper.GetMediaSourceLength(probe)
+  reaper.PCM_Source_Destroy(probe)
+
+  local function matches(file)
+    local f = file:lower():gsub("/", "\\")
+    return f == from or f:match("([^\\]+)$") == from:match("([^\\]+)$")
+  end
+
+  local replaced = {}
+  for i = 0, reaper.CountMediaItems(0) - 1 do
+    local item = reaper.GetMediaItem(0, i)
+    for t = 0, reaper.CountTakes(item) - 1 do
+      local take = reaper.GetTake(item, t)
+      local source = take and reaper.GetMediaItemTake_Source(take)
+      local file = source and reaper.GetMediaSourceFileName(source, "") or ""
+      if file ~= "" and matches(file) then
+        local old_length = reaper.GetMediaSourceLength(source)
+        if math.abs(old_length - new_length) > 0.001 then
+          error(("Length mismatch: %s is %.3f s, %s is %.3f s"):format(file, old_length, to, new_length))
+        end
+        local new_source = reaper.PCM_Source_CreateFromFile(to)
+        reaper.SetMediaItemTake_Source(take, new_source)
+        reaper.UpdateItemInProject(item)
+        local summary = core.item_summary(item)
+        replaced[#replaced + 1] = { track = summary.track, position = summary.position, take = t }
+      end
+    end
+  end
+  if #replaced == 0 then error("No take uses " .. tostring(command.from)) end
+  reaper.Main_OnCommand(40441, 0) -- Peaks: Rebuild peaks for selected items (harmless if none selected)
+  reaper.UpdateArrange()
+  return { to = to, replaced = #replaced, takes = replaced }
+end
+
 function M.register(registry)
+  registry.command("replace_take_source", command_replace_take_source)
   registry.command("sample_edit_probe", command_sample_edit_probe, { read_only = true })
   registry.command("sample_edit_dump", command_sample_edit_dump, { read_only = true })
   registry.command("item_chunk_dump", command_item_chunk_dump, { read_only = true })
+  registry.command("item_chunk_set", command_item_chunk_set)
   registry.command("sample_edit_apply", command_sample_edit_apply)
   registry.command("add_take_from_file", command_add_take_from_file)
   registry.command("remove_takes_matching", command_remove_takes_matching)

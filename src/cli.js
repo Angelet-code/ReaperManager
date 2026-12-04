@@ -13,6 +13,9 @@ import {
   buildDetectArrangementCommand,
   buildFolderCommand,
   buildFxBypassCommand,
+  buildFxListCommand,
+  buildFxParamsCommand,
+  buildFxSetCommand,
   buildGainStageCommand,
   buildInspectProjectCommand,
   buildItemVolumeCommand,
@@ -125,6 +128,12 @@ export async function main(argv) {
       return folderCommand(rest, root);
     case "route-to-bus":
       return routeToBusCommand(rest, root);
+    case "fx-list":
+      return runBuiltCommand(buildFxListCommand(parseOptions(rest)), root, parseOptions(rest));
+    case "fx-params":
+      return runBuiltCommand(buildFxParamsCommand(parseOptions(rest)), root, parseOptions(rest));
+    case "fx-set":
+      return runBuiltCommand(buildFxSetCommand(parseOptions(rest)), root, parseOptions(rest));
     case "fx-bypass":
       return fxBypassCommand(rest, root);
     case "rock-template":
@@ -596,6 +605,10 @@ function printHelp() {
   node ${bin} folder --selected --name DRUMS
   node ${bin} route-to-bus --selected --bus DRUMS --disable-main
   node ${bin} fx-bypass --selected --fx RVerb --state toggle
+  node ${bin} fx-list [--contains VOX | --selected | --master] [--fx Pro-C]
+  node ${bin} fx-params --contains VOX --fx Pro-C [--param thresh] [--slot 2] [--limit 200]
+  node ${bin} fx-set --contains VOX --fx Pro-C --param Threshold --value "-18 dB"
+  node ${bin} fx-set --master --slot 1 --param-index 3 --normalized 0.5
   node ${bin} undo --count 1
   node ${bin} projects
   node ${bin} switch-project --index 2

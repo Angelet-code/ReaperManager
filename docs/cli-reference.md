@@ -178,6 +178,30 @@ Bypass or enable FX:
 node .\bin\reaper-manager.js fx-bypass --selected --fx RVerb --state toggle
 ```
 
+Read plugin chains and parameters (read-only, no undo point). Without a track filter `fx-list` covers every
+track plus the master; `--master` targets only the master. `--fx` matches the shown or original plugin name,
+`--slot N` picks the Nth FX in the chain (1-based):
+
+```powershell
+node .\bin\reaper-manager.js fx-list
+node .\bin\reaper-manager.js fx-list --contains VOX
+node .\bin\reaper-manager.js fx-params --contains VOX --fx Pro-C --param thresh
+node .\bin\reaper-manager.js fx-params --master --slot 1 --limit 50
+```
+
+Set one plugin parameter (one undo point). `--value` takes the value as the plugin displays it
+(`-18 dB`, `4:1`, `8 kHz`, `On`); the bridge searches the normalized position that produces it and reports
+`before`/`after`. `--normalized 0..1` sets the raw position. The target must resolve to exactly one FX per
+track and one parameter (exact name wins over partial); otherwise the error lists the candidates so you can add
+`--slot` or `--param-index`:
+
+```powershell
+node .\bin\reaper-manager.js fx-set --contains VOX --fx Pro-C --param Threshold --value "-18 dB"
+node .\bin\reaper-manager.js fx-set --master --slot 1 --param-index 3 --normalized 0.5
+```
+
+Only parameters the plugin exposes to the host can be read or set; meters and plugin UI are not visible.
+
 Create a standard rock session structure. This clears existing tracks by default, so use it only after an explicit destructive request:
 
 ```powershell

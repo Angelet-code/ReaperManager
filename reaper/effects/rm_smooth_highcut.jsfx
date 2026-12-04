@@ -1,0 +1,51 @@
+desc: Reaper Manager - Smooth High-Cut
+//tags: filter lowpass tone utility
+//author: Reaper Manager
+// A gentle low-pass (high-cut) and an output trim meant to be automated: the cutoff is a 0-100 % position
+// mapped exponentially from 150 Hz to 21 kHz, so a straight envelope ramp sweeps evenly by ear. Cutoff and
+// gain are smoothed (~40 ms) and the coefficients are recomputed every 8 samples, so slow automation never
+// zippers. Slope: 12 dB/oct (Butterworth biquad) or 24 dB/oct (two cascaded biquads). The filter always runs
+// (no bypass switch that could click); fully open it sits above 20 kHz.
+
+slider1:100<0,100,0.1>Cutoff (% : 0 = 150 Hz, 100 = open)
+slider2:0<-30,6,0.1>Gain (dB)
+slider3:0<0,1,1{12 dB/oct,24 dB/oct}>Slope
+
+in_pin:left input
+in_pin:right input
+out_pin:left output
+out_pin:right output
+
+@init
+FMIN = 150; FMAX = 21000;
+smooth = exp(-1 / (0.040 * srate));
+lf = log(FMAX); g = 1; cnt = 0;
+la1 = la2 = ra1 = ra2 = lb1 = lb2 = rb1 = rb2 = 0;
+target_lf = log(FMAX); target_g = 1;
+
+function coeffs(f, q) instance(b0, b1, b2, a1, a2) local(w, cw, al, n) (
+  w = 2 * $pi * min(f, 0.45 * srate) / srate; cw = cos(w); al = sin(w) / (2 * q); n = 1 + al;
+  b0 = (1 - cw) / 2 / n; b1 = (1 - cw) / n; b2 = b0; a1 = -2 * cw / n; a2 = (1 - al) / n;
+);
+
+@slider
+target_lf = log(FMIN) + (log(FMAX) - log(FMIN)) * slider1 / 100;
+target_g = 10 ^ (slider2 / 20);
+steep = slider3 >= 0.5;
+
+@sample
+lf = target_lf + (lf - target_lf) * smooth;
+g = target_g + (g - target_g) * smooth;
+(cnt -= 1) <= 0 ? (
+  cnt = 8;
+  steep ? ( A.coeffs(exp(lf), 0.5412); B.coeffs(exp(lf), 1.3066); ) : A.coeffs(exp(lf), 0.7071);
+);
+// transposed direct form II: stable while the coefficients move
+l = A.b0 * spl0 + la1; la1 = A.b1 * spl0 - A.a1 * l + la2; la2 = A.b2 * spl0 - A.a2 * l;
+r = A.b0 * spl1 + ra1; ra1 = A.b1 * spl1 - A.a1 * r + ra2; ra2 = A.b2 * spl1 - A.a2 * r;
+steep ? (
+  x = l; l = B.b0 * x + lb1; lb1 = B.b1 * x - B.a1 * l + lb2; lb2 = B.b2 * x - B.a2 * l;
+  x = r; r = B.b0 * x + rb1; rb1 = B.b1 * x - B.a1 * r + rb2; rb2 = B.b2 * x - B.a2 * r;
+);
+spl0 = l * g;
+spl1 = r * g;

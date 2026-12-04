@@ -35,7 +35,8 @@ export const REAPER_RUNTIME_FILES = [
   "rm_pluck_quantize.lua",
   "rm_project_mix.lua",
   "rm_sample_edit.lua",
-  "rm_beat_builder.lua"
+  "rm_beat_builder.lua",
+  "rm_fx.lua"
 ];
 
 export const COLOR_MAP = {

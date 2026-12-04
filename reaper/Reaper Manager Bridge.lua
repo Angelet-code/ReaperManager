@@ -21,7 +21,8 @@ local runtime_modules = {
   "rm_pluck_quantize",
   "rm_project_mix",
   "rm_sample_edit",
-  "rm_beat_builder"
+  "rm_beat_builder",
+  "rm_fx"
 }
 
 for _, module_name in ipairs(runtime_modules) do
