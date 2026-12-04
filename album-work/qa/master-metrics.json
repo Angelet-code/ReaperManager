@@ -1,0 +1,125 @@
+{
+  "measurementOnly": true,
+  "master": {
+    "file": "A:\\PROYECTOS\\OPENCODE\\Reaper Manager\\album-work\\renders\\El Atlas de la Ultima Luz - album.wav",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bitDepth": 24,
+    "durationSeconds": 903.545,
+    "rmsDb": -28.219102532029318,
+    "peakDb": -2.6800590811683733,
+    "clippedSamples": 0,
+    "stereoCorrelation": 0.4151397201696935
+  },
+  "movements": [
+    {
+      "file": "A:\\PROYECTOS\\OPENCODE\\Reaper Manager\\album-work\\renders\\movimientos\\I - La costa que no estaba en el mapa.wav",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bitDepth": 24,
+      "durationSeconds": 161.5,
+      "rmsDb": -30.371133592651315,
+      "peakDb": -9.059594814405473,
+      "clippedSamples": 0,
+      "stereoCorrelation": 0.4508083703412273,
+      "id": "I",
+      "title": "La costa que no estaba en el mapa",
+      "expectedWrittenSeconds": 160
+    },
+    {
+      "file": "A:\\PROYECTOS\\OPENCODE\\Reaper Manager\\album-work\\renders\\movimientos\\II - Correr hacia el trueno.wav",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bitDepth": 24,
+      "durationSeconds": 176.045,
+      "rmsDb": -28.49249466971664,
+      "peakDb": -6.035890226697049,
+      "clippedSamples": 0,
+      "stereoCorrelation": 0.3806091137967294,
+      "id": "II",
+      "title": "Correr hacia el trueno",
+      "expectedWrittenSeconds": 174.545455
+    },
+    {
+      "file": "A:\\PROYECTOS\\OPENCODE\\Reaper Manager\\album-work\\renders\\movimientos\\III - El nombre que falta.wav",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bitDepth": 24,
+      "durationSeconds": 193.5,
+      "rmsDb": -28.79914809196679,
+      "peakDb": -5.598717769971415,
+      "clippedSamples": 0,
+      "stereoCorrelation": 0.4200250190054974,
+      "id": "III",
+      "title": "El nombre que falta",
+      "expectedWrittenSeconds": 192
+    },
+    {
+      "file": "A:\\PROYECTOS\\OPENCODE\\Reaper Manager\\album-work\\renders\\movimientos\\IV - La herida aprende a arder.wav",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bitDepth": 24,
+      "durationSeconds": 181.5,
+      "rmsDb": -27.306168118207196,
+      "peakDb": -3.252725274708764,
+      "clippedSamples": 0,
+      "stereoCorrelation": 0.4105794302643508,
+      "id": "IV",
+      "title": "La herida aprende a arder",
+      "expectedWrittenSeconds": 180
+    },
+    {
+      "file": "A:\\PROYECTOS\\OPENCODE\\Reaper Manager\\album-work\\renders\\movimientos\\V - Un cielo para volver.wav",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bitDepth": 24,
+      "durationSeconds": 197.0,
+      "rmsDb": -27.199050277309794,
+      "peakDb": -5.553142005809361,
+      "clippedSamples": 0,
+      "stereoCorrelation": 0.40234807155920504,
+      "id": "V",
+      "title": "Un cielo para volver",
+      "expectedWrittenSeconds": 192
+    }
+  ],
+  "structuralIntervals": {
+    "I_48_last_half_beat": {
+      "startSeconds": 136.78571428571433,
+      "endSeconds": 137.1428571428572,
+      "note": "Resoluci\u00f3n de un segundo; no prueba por s\u00ed sola una cola o un corte breve.",
+      "perSecondRmsDb": [
+        -21.54235601051656,
+        -29.067246646323337
+      ]
+    },
+    "II_72_last_eighth": {
+      "startSeconds": 290.6818181818179,
+      "endSeconds": 290.90909090909065,
+      "note": "Resoluci\u00f3n de un segundo; no prueba por s\u00ed sola una cola o un corte breve.",
+      "perSecondRmsDb": [
+        -26.40721590171234
+      ]
+    },
+    "III_48_pulses_2_3": {
+      "startSeconds": 476.54545454545416,
+      "endSeconds": 478.54545454545416,
+      "note": "Resoluci\u00f3n de un segundo; no prueba por s\u00ed sola una cola o un corte breve.",
+      "perSecondRmsDb": [
+        -37.56134626909598,
+        -49.94385155046214,
+        -35.85302202368276
+      ]
+    },
+    "final_natural_tail": {
+      "startSeconds": 898.54545454545,
+      "endSeconds": 903.545,
+      "note": "Resoluci\u00f3n de un segundo; no prueba por s\u00ed sola una cola o un corte breve."
+    }
+  },
+  "limitations": [
+    "RMS y sample peak; no son LUFS ni true peak.",
+    "Las ventanas de un segundo no certifican cortes breves ni calidad musical.",
+    "No hay escucha humana impl\u00edcita en estas m\u00e9tricas."
+  ]
+}
