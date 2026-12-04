@@ -1,0 +1,275 @@
+{
+  "_doc": "Models for perform_shorts.py (fast detached violin, Bach Double b1-16, IOI ~0.105 s), rebuilt from the SSO lab of 2026-11-25 (00 Calibracion/sso_violin_lab, batches D, E, S; rules in reference-audio/analysis/sso_violin_reglas.md, R12-R13). Keys are track names.",
+  "SSO SPIC v2": {
+    "patch": "SSO - Solo Violin - All techniques",
+    "short": {
+      "mode": "vel",
+      "ks": 1,
+      "top": 100,
+      "ratio": 0.8,
+      "shift": 0.027,
+      "fixed": {
+        "1": 90,
+        "11": 127,
+        "21": 40
+      },
+      "table": [
+        [
+          10,
+          -39.8
+        ],
+        [
+          20,
+          -30.5
+        ],
+        [
+          30,
+          -23.0
+        ],
+        [
+          40,
+          -17.5
+        ],
+        [
+          50,
+          -13.6
+        ],
+        [
+          60,
+          -10.0
+        ],
+        [
+          70,
+          -7.4
+        ],
+        [
+          80,
+          -5.8
+        ],
+        [
+          90,
+          -4.1
+        ],
+        [
+          100,
+          -2.2
+        ],
+        [
+          110,
+          -1.0
+        ],
+        [
+          120,
+          0.0
+        ],
+        [
+          127,
+          0.8
+        ]
+      ]
+    },
+    "_doc": "Spiccato (keyswitch 1, latching). Velocity is the dynamic (peak, D5, mean of CC1 90 and 60; 40 dB range); CC1 does not change the level (+-1 dB, round robin). Onset -6 dB at 20-39 ms and peak at 57-85 ms whatever the velocity, so one shift for every note (0.027 was already right: arrival error 0 ms). Two round robins (ring 350 / 525 ms above -20 dB) that cannot be chosen. top 100 leaves +3 dB over the reference P95."
+  },
+  "SSO SPIC v2 S": {
+    "patch": "SSO - Solo Violin - All techniques",
+    "short": {
+      "mode": "vel",
+      "ks": 1,
+      "top": 100,
+      "ratio": 0.45,
+      "shift": 0.027,
+      "fixed": {
+        "1": 90,
+        "11": 127,
+        "21": 40
+      },
+      "table": [
+        [
+          10,
+          -39.8
+        ],
+        [
+          20,
+          -30.5
+        ],
+        [
+          30,
+          -23.0
+        ],
+        [
+          40,
+          -17.5
+        ],
+        [
+          50,
+          -13.6
+        ],
+        [
+          60,
+          -10.0
+        ],
+        [
+          70,
+          -7.4
+        ],
+        [
+          80,
+          -5.8
+        ],
+        [
+          90,
+          -4.1
+        ],
+        [
+          100,
+          -2.2
+        ],
+        [
+          110,
+          -1.0
+        ],
+        [
+          120,
+          0.0
+        ],
+        [
+          127,
+          0.8
+        ]
+      ]
+    },
+    "_doc": "Same as SSO SPIC v2 with written notes of 0.45 IOI: does the note-off shorten the spiccato (separation between notes -5.1 dB, reference -6.7)?"
+  },
+  "SSO PERF SHORT v2": {
+    "patch": "SSO - Solo Violin - Performance",
+    "short": {
+      "mode": "cc",
+      "cc": 11,
+      "vel": 50,
+      "top": 110,
+      "ratio": 0.38,
+      "shift": 0.035,
+      "fixed": {
+        "1": 70,
+        "21": 30
+      },
+      "table": [
+        [
+          30,
+          -12.5
+        ],
+        [
+          40,
+          -10.0
+        ],
+        [
+          50,
+          -8.1
+        ],
+        [
+          60,
+          -6.5
+        ],
+        [
+          70,
+          -5.2
+        ],
+        [
+          80,
+          -4.0
+        ],
+        [
+          90,
+          -3.0
+        ],
+        [
+          100,
+          -2.1
+        ],
+        [
+          110,
+          -1.2
+        ],
+        [
+          120,
+          -0.5
+        ],
+        [
+          127,
+          0.0
+        ]
+      ]
+    },
+    "_doc": "Performance patch, best case found in the lab for IOI 0.105: gap 65 ms (ratio 0.38) = 60 % right pitch (gaps <= 50 ms are read as legato: 10 %; 75-95 ms get worse: 50-10 %). Normal attack vel 50 (no accent), CC1 fixed in layer A (no layer crossing), level per note on CC11 (amplitude law, instantaneous), senza. Kept as the Performance reference: the patch cannot play this passage."
+  },
+  "SSO SPIC v2 N": {
+    "patch": "SSO - Solo Violin - All techniques",
+    "short": {
+      "mode": "vel",
+      "ks": 1,
+      "top": 100,
+      "ratio": 0.8,
+      "shift": 0.027,
+      "fixed": {
+        "1": 90,
+        "11": 127,
+        "21": 40
+      },
+      "table": [
+        [
+          10,
+          -39.8
+        ],
+        [
+          20,
+          -30.5
+        ],
+        [
+          30,
+          -23.0
+        ],
+        [
+          40,
+          -17.5
+        ],
+        [
+          50,
+          -13.6
+        ],
+        [
+          60,
+          -10.0
+        ],
+        [
+          70,
+          -7.4
+        ],
+        [
+          80,
+          -5.8
+        ],
+        [
+          90,
+          -4.1
+        ],
+        [
+          100,
+          -2.2
+        ],
+        [
+          110,
+          -1.0
+        ],
+        [
+          120,
+          0.0
+        ],
+        [
+          127,
+          0.8
+        ]
+      ]
+    },
+    "_doc": "SSO SPIC v2 plus per-note level corrections (velocity), compare.py gain 0.8, two passes (like the old SSO SPIC it2)."
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "_doc": "Models for perform_sso.py (SSO Performance soloists). Measured in REAPER micro-tests on 2026-11-25 (00 Calibracion/sso_violin_lab, scripts/emulation/diag/sso_lab.py + sso_lab_measure.py). Rules and evidence: reference-audio/analysis/sso_violin_reglas.md. Times in seconds, levels in dB. CC tables are [cc, dB] pairs of the sustained level on D5 (relative values are what matter). Fields marked TODO must be measured for each new instrument before use.",
+  "SSO Solo Violin": {
+    "patch": "SSO - Solo Violin - Performance",
+    "panel": {
+      "Bow Emph.": 0.0
+    },
+    "_panel_doc": "fx param name -> normalized value, set with fx-set after loading. Bow Emph. is a switch (0-64 = off, >=96 = on); the saved patch has it ON (127). ON slows every legato transition (+2 st: 224 vs 184 ms) and adds HF bow noise in the transition (2-6 kHz flutter 2.3 vs 1.1 dB).",
+    "cc": {
+      "dyn": 1,
+      "expr": 11,
+      "vib": 21
+    },
+    "vib": {
+      "zones": [
+        {
+          "name": "senza",
+          "value": 30,
+          "cents": 1.4,
+          "min_ref_cents": 0.0
+        },
+        {
+          "name": "vib",
+          "value": 100,
+          "cents": 12.5,
+          "min_ref_cents": 5.0
+        }
+      ],
+      "_doc": "CC21 is a switch: <=64 senza (+-1.4 c), >=65 vibrato (+-12.5 c at CC1 70, 15 c in the loud layer). Identical from 65 to 127. Change it 3 ms before the note-on of the note it belongs to (legato: read by the transition, clean). Mid-note vib->senza gives a -8 dB notch; a change during a sounding legato transition gives -8..-13 dB.",
+      "default": "vib",
+      "hysteresis_cents": 1.0,
+      "min_note_s_for_flip": 0.5,
+      "attack_lead_s": 0.08,
+      "legato_lead_s": 0.003
+    },
+    "layers": {
+      "A": {
+        "cc": [
+          [
+            10,
+            -64.6
+          ],
+          [
+            20,
+            -58.7
+          ],
+          [
+            30,
+            -53.2
+          ],
+          [
+            40,
+            -48.6
+          ],
+          [
+            50,
+            -44.4
+          ],
+          [
+            60,
+            -42.0
+          ],
+          [
+            70,
+            -40.8
+          ],
+          [
+            80,
+            -39.8
+          ]
+        ],
+        "top": 80,
+        "floor": 25
+      },
+      "B": {
+        "cc": [
+          [
+            90,
+            -37.7
+          ],
+          [
+            100,
+            -35.9
+          ],
+          [
+            110,
+            -35.3
+          ],
+          [
+            120,
+            -34.6
+          ],
+          [
+            127,
+            -34.1
+          ]
+        ],
+        "top": 127,
+        "floor": 92
+      }
+    },
+    "_layers_doc": "Two sustain layers on every pitch tested (G4, D5, A5, senza and vib): CC1 <=80 = one sample (CC1 is pure gain, envelope correlation 1.00), >=90 = another sample (brighter +2..5 dB senza; vib 15 c instead of 12.5 c). 81-89 crossfade. Kontakt slews CC1: ~0.25 s down, ~0.6 s up to 90 %.",
+    "layer_default": "A",
+    "phrase": {
+      "smooth_s": 1.5,
+      "dyn_gain": 1.0,
+      "rate_cc_per_s": 30,
+      "step_s": 0.05
+    },
+    "expr": {
+      "law": "amp",
+      "base": 90,
+      "max": 127,
+      "min": 40
+    },
+    "shape": {
+      "gain": 0.6,
+      "smooth_s": 0.2,
+      "min_db": -7.0,
+      "max_db": 2.0,
+      "bridge_before_s": 0.08,
+      "bridge_after_s": 0.22,
+      "attack_freeze_s": 0.15,
+      "slope_db_per_step": 0.6,
+      "step_s": 0.02,
+      "rest_ramp_s": 0.25
+    },
+    "transition": {
+      "fill_db": 0.0,
+      "fill_s": 0.35,
+      "rebow_dip_db": -2.5,
+      "rebow_dip_half_s": 0.1,
+      "max_cc_step": 6
+    },
+    "_transition_doc": "The legato sample already dips: fingered -5..-7 dB (+1 st only -2), bowed -8 dB, measured from the pitch change for ~0.3 s. Never add a CC11 dip at a slur. A +3 dB CC11 fill at the sounding change halves a fingered dip (-6.3 -> -3.2 dB). Bow change = fingered velocity 80 + small CC11 dip at the sounding change, steps <= 6.",
+    "velocity": {
+      "slur": 60,
+      "rebow": 80,
+      "repeat": 40,
+      "attack": {
+        "soft": 5,
+        "normal": 30,
+        "firm": 50,
+        "accent": 80,
+        "strong": 110
+      },
+      "attack_rules": {
+        "soft_if_attack_s_ge": 0.35,
+        "normal_if_attack_s_ge": 0.12,
+        "accent_if_attack_s_lt": 0.06,
+        "accent_if_entry_db_gt": -4.0,
+        "soft_if_entry_db_le": -15.0
+      }
+    },
+    "_velocity_doc": "Non-overlapped note-on: 1-9 soft/bowless attack (-6 dB at 190 ms, no accent); 10-50 normal attack, faster with velocity (vel 20: -6 dB at 63 ms; 50: 43 ms), no accent at CC1 60; 80 +3 dB accent; 110 +8.5 dB (CC1 60) / +13.6 dB (CC1 30). Overlapped note-on: 1-19 slide (20 ms glide, -7 dB), 20-84 fingered (all identical), 85-127 bowed (-8 dB, glide 90-105 ms).",
+    "timing": {
+      "legato_s": 0.145,
+      "repeat_s": 0.03,
+      "attack_s": [
+        [
+          1,
+          0.06
+        ],
+        [
+          9,
+          0.06
+        ],
+        [
+          10,
+          0.05
+        ],
+        [
+          30,
+          0.045
+        ],
+        [
+          50,
+          0.035
+        ],
+        [
+          80,
+          0.03
+        ],
+        [
+          110,
+          0.02
+        ],
+        [
+          127,
+          0.02
+        ]
+      ],
+      "overlap": 0.06,
+      "repeat_gap": 0.05,
+      "attack_min_gap": 0.12,
+      "connect_gap": 0.12,
+      "rebow_dip_db": -7.0,
+      "_legato_s_doc": "0.18 from isolated pairs; 0.145 fits the Pachelbel phrase (render v2a: slurs arrived 30 ms and bow changes 80 ms before the reference pitch with 0.18). One value for every legato note (IOIs kept)."
+    },
+    "_timing_doc": "Pitch arrival after a legato note-on (Bow Emph. off, CC1 80, D5): -5 st 200 ms, -2 182, -1 149, +1 165, +2 185, +5 317 (190 ms slide); CC1 40: +2 208; CC1 110: 174. A different pitch after a gap of <=40 ms is STILL legato (180-220 ms late); 60 ms is ambiguous; >=100 ms is a new attack. Same pitch: gap 10-40 ms = soft re-bow (dip -4..-6.6 dB), 100 ms = separate attack (-10 dB). Legato latency does not drop clearly with speed down to IOI 0.2 s.",
+    "_measured_extra": {
+      "expr_law": "CC11 = 20*log10(v/127) exactly (127/110/90/70/50/30 -> 0/-1.2/-3.0/-5.2/-8.1/-12.6 dB), no timbre change.",
+      "natural_envelope": "Long sample (attack vel 50, D5): first 1.5 s 2-5 dB under its 2-6 s level, +1 dB around 2-4.5 s, -3..-5 dB after 5 s. The same in both CC1 40 and 70 (same layer).",
+      "round_robin": "Fast detached notes (IOI 0.167 s, gap 33 ms, D5/E5): every 3rd D5 arrives 180 ms late and 3-4 dB weaker, reproducible (gap inside the legato window)."
+    },
+    "_mic_doc": "Mics (Kontakt params, sso_fast_lab 25 nov): Mic 1 = Close, Mic 2 = Tree, Mic 3 = Ambient, all loaded; 'Mic Mix Distance' crossfades them (1.0 = Close only, 0.5 = Tree only = patch default, 0.0 = Ambient only). Base 'timing' is the Tree. Tree: legato pitch arrival with vibrato 150-240 ms and +-30-43 ms by note pair (the hall keeps the old note), senza 117-138 ms. Close: 110-125 ms +-5-15 ms whatever CC21; velocity >= 85 ~75 ms; detached attacks 17-28 ms (Tree 28-43).",
+    "mic_timing": {
+      "close": {
+        "legato_s": 0.125,
+        "repeat_s": 0.02,
+        "attack_s": [
+          [
+            1,
+            0.05
+          ],
+          [
+            9,
+            0.05
+          ],
+          [
+            10,
+            0.03
+          ],
+          [
+            30,
+            0.02
+          ],
+          [
+            60,
+            0.02
+          ],
+          [
+            100,
+            0.02
+          ],
+          [
+            127,
+            0.015
+          ]
+        ]
+      }
+    },
+    "fast": {
+      "tree": {
+        "legato_s": 0.13,
+        "rebow_vel": 100,
+        "rebow_s": 0.105,
+        "vib": "senza",
+        "leap_st": 7,
+        "leap_vel": 60,
+        "leap_gap": 0.08,
+        "rebow_dip_db": 0.0
+      },
+      "close": {
+        "legato_s": 0.115,
+        "rebow_vel": 100,
+        "rebow_s": 0.075,
+        "vib": "vib",
+        "leap_st": 7,
+        "leap_vel": 60,
+        "leap_gap": 0.08,
+        "rebow_dip_db": 0.0
+      }
+    },
+    "_fast_doc": "Fast passages (eighths, IOI <= ~0.8 s; perform_sso.py --fast-range A:B [--mic close]): hold one CC21 zone (Tree: senza, its transitions are 60-90 ms earlier and regular; Close: vib), bow changes = legato velocity 100 with Bow Emph. 0 (bowed/accent set: earlier pitch, bow 'consonant'), slurs velocity 60, leaps >= 7 st = new attack (velocity 60, gap 0.08 s; a legato leap slides 200+ ms), no extra CC11 dip at bow changes. Anticipations measured per mic: Tree senza legato 0.13 (117-138 ms), velocity 100 0.105 (108 +- 12); Close legato 0.115 (112-123), velocity 100 0.075 (78 +- 15). A faster legato set engages at IOI <= 0.2 s (~87 ms Close). Evidence: reference-audio/analysis/sso_pasajes_rapidos.md."
+  },
+  "SSO Trumpet Solo": {
+    "patch": "SSO - Trumpet Solo - Total Performance",
+    "panel": {},
+    "_panel_doc": "Exposed params: Dynamics, Vibrato, Mute (0), Expression, Mic 1/2/3 level, Mic Mix Distance. Close = Mic 1/2/3 level 1/0/0 (fx_params); Mic 1 is mono (L/R corr 1.0), 0.3 s after note-off -32 dB (Tree -8..-15 dB, L/R corr 0.3).",
+    "cc": {
+      "dyn": 1,
+      "expr": 11,
+      "vib": 21
+    },
+    "vib": {
+      "zones": [
+        {
+          "name": "senza",
+          "value": 25,
+          "cents": 1.0,
+          "min_ref_cents": 0.0
+        },
+        {
+          "name": "molto",
+          "value": 100,
+          "cents": 5.0,
+          "min_ref_cents": 3.5
+        }
+      ],
+      "_doc": "CC21 (sso_tpt_lab 25 nov): <=9 flutter (never); 10-39 senza (Tree 0.8 c / Close 1.4 c, identical); 40-64 crossfade 'poco' with +1.5..+4.8 dB and darker timbre (avoid); 65-127 molto, identical (Tree 4.5 c, +3.5 dB, darker; Close 6.3 c, same level, +4 dB brighter). A switch changes the timbre, so the model holds one zone for the whole piece ('hold'). Mid-note 25->100 at +1.5 s: vibrato at once, -3..-4 dB for ~0.3 s.",
+      "default": "molto",
+      "hold": "molto",
+      "hysteresis_cents": 1.0,
+      "min_note_s_for_flip": 0.5,
+      "attack_lead_s": 0.08,
+      "legato_lead_s": 0.003
+    },
+    "layers": {
+      "A": {
+        "cc": [
+          [
+            30,
+            -11.2
+          ],
+          [
+            40,
+            -7.2
+          ],
+          [
+            50,
+            -4.2
+          ],
+          [
+            60,
+            -2.5
+          ],
+          [
+            70,
+            -1.4
+          ],
+          [
+            80,
+            0.0
+          ]
+        ],
+        "top": 80,
+        "floor": 40
+      },
+      "B": {
+        "cc": [
+          [
+            90,
+            3.5
+          ],
+          [
+            100,
+            4.1
+          ],
+          [
+            110,
+            5.0
+          ],
+          [
+            127,
+            5.5
+          ]
+        ],
+        "top": 110,
+        "floor": 92
+      }
+    },
+    "mic_layers": {
+      "close": {
+        "A": {
+          "cc": [
+            [
+              30,
+              -7.4
+            ],
+            [
+              40,
+              -5.3
+            ],
+            [
+              50,
+              -2.9
+            ],
+            [
+              60,
+              -1.7
+            ],
+            [
+              70,
+              -0.8
+            ],
+            [
+              80,
+              0.0
+            ]
+          ],
+          "top": 80,
+          "floor": 40
+        },
+        "B": {
+          "cc": [
+            [
+              90,
+              3.2
+            ],
+            [
+              100,
+              3.9
+            ],
+            [
+              110,
+              4.5
+            ],
+            [
+              127,
+              5.0
+            ]
+          ],
+          "top": 110,
+          "floor": 92
+        }
+      }
+    },
+    "_layers_doc": "Three sustain layers on every pitch, both mics (sso_tpt_lab lots A, C, D): <=20 (dark, a 7-10 dB cliff to 30), 30-80 (one sample family), >=90 (another sample; 110-127 identical). Tables = MOLTO vibrato (CC21 100, the zone v2 holds), level relative to CC1 80 averaged over Bb3 D4 F4 Bb4 D5 F5 G5 Bb5 (lot D). Molto 40->80: Tree +7.2 dB, Close +5.3 dB, brightness +6..+17 dB (senza is different: Tree +2.5 dB only, lot A). Layer 3 is uneven by register (CC1 90 vs 80: Tree -2.5..+9.3 dB, Close -4.4..+11 dB, high notes with 10-18 c vibrato): only deliberately. Kontakt slews CC1 up in 0.35-0.6 s and down in 0.05-0.1 s (Tree: -10 dB undershoot on a 100->50 drop).",
+    "layer_default": "A",
+    "phrase": {
+      "smooth_s": 1.5,
+      "dyn_gain": 0.79,
+      "rate_cc_per_s": 10,
+      "step_s": 0.05,
+      "cc1_mode": "intensity",
+      "span_db": 14.0
+    },
+    "expr": {
+      "law": "amp",
+      "base": 88,
+      "max": 127,
+      "min": 16,
+      "pitch_db": {
+        "58": 0.5,
+        "60": 3.0,
+        "62": 1.1,
+        "63": 3.0,
+        "65": -2.4,
+        "67": -2.1,
+        "69": -1.5,
+        "70": -1.8,
+        "72": -3.3,
+        "74": -2.3,
+        "75": -2.1,
+        "77": 4.6,
+        "79": -1.1,
+        "81": 2.3,
+        "82": 2.1
+      }
+    },
+    "shape": {
+      "gain": 0.5,
+      "smooth_s": 0.2,
+      "min_db": -6.0,
+      "max_db": 2.0,
+      "bridge_before_s": 0.08,
+      "bridge_after_s": 0.25,
+      "attack_freeze_s": 0.15,
+      "slope_db_per_step": 0.5,
+      "step_s": 0.02,
+      "rest_ramp_s": 0.25
+    },
+    "transition": {
+      "fill_db": 0.0,
+      "fill_s": 0.35,
+      "rebow_dip_db": 0.0,
+      "rebow_dip_half_s": 0.1,
+      "max_cc_step": 6
+    },
+    "mic_transition": {
+      "close": {
+        "fill_db": 3.0
+      }
+    },
+    "_transition_doc": "Legato dips (Bb4->C5, CC1 60): slurred set (vel 1-84) Tree -3.7 dB, Close -7.7 dB for ~0.35 s; tongued legato (vel 85-127, all identical) Tree -2.4, Close -3.8 dB for ~0.1 s then a +2 dB bump at 0.3-0.45 s. Bigger intervals dip more (Close tongued -5.8..-14 dB for +-5..12 st). The reference dips -1.9 dB (median). Slur fill +3 dB on Close only. 'rebow' = tongued legato on the trumpet.",
+    "velocity": {
+      "slur": 50,
+      "rebow": 100,
+      "repeat": 40,
+      "slur_max_iv": 2,
+      "attack": {
+        "soft": 5,
+        "normal": 5,
+        "firm": 40,
+        "accent": 100,
+        "strong": 100
+      },
+      "attack_rules": {
+        "soft_if_attack_s_ge": 0.35,
+        "normal_if_attack_s_ge": 0.12,
+        "accent_if_attack_s_lt": 0.06,
+        "accent_if_entry_db_gt": -4.0,
+        "soft_if_entry_db_le": -15.0
+      }
+    },
+    "_velocity_doc": "Non-overlapped note-on: 1-9 tenuto (smooth onset, attack 6-9 dB darker than the body; Close: -6 dB at 55 ms then a slow swell over 0.4 s); 10-123 staccato (all identical: Tree +2..6 dB accent at 15-20 ms; Close a short blip then a -10 dB hole 30-100 ms before the body); 124-127 marcato (Tree slow, a -3 dB sag for 0.3 s; Close fast). Lyrical entries = 5. Overlapped: 1-84 slurred (all identical), 85-127 tongued legato (all identical, faster and shallower). Same pitch: gap 0.03 s = soft re-tongue (Close -6 dB, like the reference), 0.08 s = -10 dB, 0.15 s = -21 dB; re-attack velocity 5/40/100 barely matters.",
+    "timing": {
+      "legato_s": 0.18,
+      "rebow_s": 0.145,
+      "repeat_s": 0.03,
+      "attack_s": [
+        [
+          1,
+          0.04
+        ],
+        [
+          9,
+          0.04
+        ],
+        [
+          10,
+          0.02
+        ],
+        [
+          123,
+          0.02
+        ],
+        [
+          124,
+          0.05
+        ],
+        [
+          127,
+          0.05
+        ]
+      ],
+      "overlap": 0.06,
+      "repeat_gap": 0.03,
+      "attack_min_gap": 0.12,
+      "connect_gap": 0.12,
+      "rebow_dip_db": -99.0
+    },
+    "_timing_doc": "Pitch arrival after an overlapped note-on (CC1 60, Tree): tongued +2 138, -2 129, +3 169, +5 135, +7 187, -12 173, -5 406 ms; slurred +2 167, -2 213, +3 182, +5 319 (portamento), -5 294 ms. Close: tongued 74-121 ms (median 85), slurred +2 112, -2 128, +5 309. Speed (Bb4 C5 D5): Close slurred 63-103 ms at IOI 0.6-0.09, tongued 51-72; Tree 109-242 (erratic).",
+    "mic_timing": {
+      "close": {
+        "legato_s": 0.12,
+        "rebow_s": 0.085,
+        "repeat_s": 0.04,
+        "attack_s": [
+          [
+            1,
+            0.05
+          ],
+          [
+            9,
+            0.05
+          ],
+          [
+            10,
+            0.03
+          ],
+          [
+            123,
+            0.03
+          ],
+          [
+            124,
+            0.025
+          ],
+          [
+            127,
+            0.025
+          ]
+        ]
+      }
+    },
+    "mic_expr": {
+      "close": {
+        "pitch_db": {
+          "58": 5.0,
+          "60": 1.5,
+          "62": 1.0,
+          "63": -0.8,
+          "65": -2.3,
+          "67": -1.7,
+          "69": -0.7,
+          "70": -0.8,
+          "72": -4.8,
+          "74": -2.1,
+          "75": -5.0,
+          "77": 2.4,
+          "79": 0.9,
+          "81": 3.8,
+          "82": 3.9
+        }
+      }
+    },
+    "_expr_doc": "CC11 = 20*log10(v/127) exactly, no timbre change (lot A). pitch_db = per-pitch CC11 offset (dB) that evens out the sample levels: molto, CC1 60 and 75 give the same residuals (lot E) around a +0.15 (Tree) / +0.2 (Close) dB/st trend, up to +-5 dB (Tree: C5 +3.3, F5 -4.7, Eb4 -3.0; Close: Bb3 -5.5, C5 +4.8, Eb5 +5.9). Applied per sounding note with 0.12 s ramps.",
+    "mic_phrase": {
+      "close": {
+        "dyn_gain": 0.71
+      }
+    },
+    "_phrase_doc": "dyn_gain fitted on the first v2 render of Il Silenzio so the phrase span of the render equals the reference's (13.1 dB): 0.9 gave Tree 14.9 dB, Close 16.7 dB."
+  }
+}

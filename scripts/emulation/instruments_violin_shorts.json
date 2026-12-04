@@ -1,0 +1,5 @@
+{"_doc":"Fast detached notes (16ths ~100 ms), measured 2026-11-25 in 00 Calibracion/violin_shorts. table = [value, dB relative to the 'top' value] for the level control.",
+"SSO PERF SHORT":{"patch":"SSO - Solo Violin - Performance","short":{"mode":"cc","cc":1,"vel":90,"top":110,"ratio":0.8,"shift":0.02,"fixed":{"11":127,"21":40},"table":[[10,-20],[20,-15],[40,-11],[60,-7.8],[90,-3.3],[110,0],[127,1]]}},
+"SSO SPIC":{"patch":"SSO - Solo Violin - All techniques","short":{"mode":"vel","ks":1,"top":110,"ratio":0.8,"shift":0.02,"fixed":{"1":90,"11":127,"21":40},"table":[[1,-30],[30,-21.1],[50,-11.7],[70,-5.5],[90,-2.9],[110,0],[127,2.6]]}},
+"STRAD DET":{"patch":"Stradivari Violin","short":{"mode":"cc","cc":1,"vel":90,"ks":38,"top":110,"ratio":0.8,"shift":0.02,"fixed":{"11":127,"14":20},"table":[[10,-22],[40,-14.8],[60,-10.4],[90,-0.9],[110,0],[127,0.5]]}},
+"SWAM DET":{"patch":"SWAM Violin 3 - sala orquesta","short":{"mode":"cc","cc":11,"vel":80,"top":110,"ratio":0.8,"shift":0.02,"fixed":{"1":15},"table":[[5,-30],[20,-18],[40,-7.8],[60,-6.6],[90,-1.8],[110,0],[127,0.8]]}}}
