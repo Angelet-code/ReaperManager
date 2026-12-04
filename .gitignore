@@ -26,3 +26,30 @@ Thumbs.db
 
 # Third-party reference MIDI for study (no redistribution); only aggregated numbers are kept in the repo
 /reference-midi/
+
+# Reference recordings downloaded for measurement only (no redistribution)
+/reference-audio/
+
+# Editor / other-assistant local state
+.vs/
+.kimi-input/
+__pycache__/
+*.pyc
+
+# REAPER projects, audio and backups: heavy, live in REAPER (own backups), not in git
+*.rpp
+*.rpp-bak
+*.wav
+*.reapeaks
+AutoSaves/
+/album-work/AUDIOS/
+/album-work/backups/
+/album-work/renders/
+
+# Generated output of piece/album generators and review dumps (regenerable)
+/album-work/out/
+/album-work/render-jobs/
+/albums/*/out/
+/pieces/*/out/
+/scripts/album-review/ed*/
+*.log
