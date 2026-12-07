@@ -1,6 +1,6 @@
 # Reaper Manager Agent Instructions
 
-Local Codex/Claude-to-REAPER mix assistant. The user is a sound engineer and writes mix/setup requests in
+Local agent-to-REAPER assistant (any coding agent: Claude Code loads this file through `CLAUDE.md`). The user is a sound engineer and writes mix/setup requests in
 Spanish; translate them into safe commands sent to REAPER through the local Node CLI. Reply in Spanish,
 concise and operational, unless asked otherwise.
 
@@ -92,5 +92,16 @@ Before composing, arranging, harmonizing, voicing or orchestrating music, read
 - Install/repair only when the user asks: `npm run install:reaper` (copies the Lua bridge, registers the
   action, touches `reaper-kb.ini`/`reaper-menu.ini` with backups). If REAPER is open, tell the user to
   restart it once so the action list and toolbar reload.
-- This project is intentionally local: do not create global instructions in `~/.codex/AGENTS.md`. Open
-  future chats from this workspace root so these instructions load.
+- This project is intentionally local: keep its instructions in this repo, not in an agent's global
+  config, and open future chats from this workspace root so they load.
+- Generators and measurement scripts must not fall back silently. No `except: pass`, no default value for data
+  that should exist; anything replaced, interpolated or skipped is counted and reported at the end of the run,
+  and impossible output fails the run (the music engine's `writeBridgeFiles` already refuses a payload with
+  errors). Keep repo paths relative, never `A:\...` absolutes, so scripts run from any checkout.
+
+## How To Read The Rules In This Repo
+
+Validated means "the best found so far, in the context it was tested", not a permanent law. Taste and
+performance notes say where and when something was validated; when a new piece or listening contradicts a
+rule, ask the user and update the note instead of forcing the old rule. Safety rules above are the
+exception: they stay strict.

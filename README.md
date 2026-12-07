@@ -1,6 +1,19 @@
 # Reaper Manager
 
-Local bridge between Codex and REAPER for mix assistant commands.
+Local bridge between a coding agent (Claude Code, Codex) and REAPER. It started as a mix assistant and now
+has four parts:
+
+- **Bridge and CLI** (`reaper/`, `bin/`, `src/commands/`): structured commands queued to a Lua script in
+  REAPER, one undo block each. Mix and setup commands are listed below and in `docs/cli-reference.md`.
+- **Music engine** (`src/music/`, design in `docs/music-engine.md`): generates MIDI for orchestral, band and
+  beat pieces from library profiles (`src/music/profiles/*.json`), checks the payload REAPER will receive and
+  writes `build_beat`/`replace_midi` commands. Pieces live in `pieces/` and `albums/`.
+- **Listening by measurement** (`docs/music-sessions.md`): render the master or stems through the bridge and
+  measure level, bands and stereo per segment, since the agent cannot hear.
+- **Knowledge** (`knowledge/composition/`, `docs/score-library.md`): harmony, form, orchestration and library
+  notes distilled from books, a searchable score corpus and the user's validated taste.
+
+Agent instructions are in `AGENTS.md` (`CLAUDE.md` imports it). Run `npm test` after changing JavaScript.
 
 ## What it does
 
@@ -10,7 +23,7 @@ Local bridge between Codex and REAPER for mix assistant commands.
 - Adds a `Select Items` toolbar button that selects every item in the project.
 - Adds `vocal-level` for pre-compressor vocal clip gain on selected item take volume envelopes, using macro-to-micro leveling around the `-18 dBFS = 0 VU` working point.
 - Adds `separate-sibilants` for selected vocal items: detects bright consonants, cuts near zero crossings, and moves them to a dedicated processing track.
-- Lets Codex send structured commands through `.reaper-manager/queue`.
+- Lets the agent send structured commands through `.reaper-manager/queue`.
 - Writes command responses and bridge heartbeat into `.reaper-manager/state`.
 
 ## Quick commands
@@ -153,15 +166,15 @@ Tuning: `--threshold`, `--edge`, `--anchor-ms`, `--slew-db`, `--knee-db`,
 If REAPER is open while installing, restart REAPER once so it reloads the action list
 and toolbar configuration.
 
-## New Codex chat quickstart
+## New agent chat quickstart
 
-Open new Codex chats from this workspace:
+Open new agent chats (Claude Code or Codex) from this workspace:
 
 ```text
 A:\PROYECTOS\OPENCODE\Reaper Manager
 ```
 
-Codex will read `AGENTS.md` for project-specific instructions. Before asking it to
+The agent reads `AGENTS.md` (Claude Code through `CLAUDE.md`) for project-specific instructions. Before asking it to
 change REAPER, make sure REAPER is open and the `Reaper Manager` toolbar button has
 been pressed. If `node .\bin\reaper-manager.js status` shows no heartbeat, the bridge
 is not running yet.
