@@ -1,0 +1,9 @@
+# Normalise line endings: LF in the repository, native endings in the working tree.
+# Without this, files saved with CRLF on Windows show as fully changed in every diff.
+* text=auto
+*.pdf binary
+*.wav binary
+*.mp3 binary
+*.mid binary
+*.mxl binary
+*.png binary
