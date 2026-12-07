@@ -1,5 +1,8 @@
 # New Chat Start Prompt
 
+> Archivado el 2026-12-07. Describe el bucle multiagente de Codex para `vocal-level` V2, cuyo último trabajo es de
+> mayo de 2026. Para retomarlo, vuelve a moverlo a `docs/` y actualiza su estado.
+
 Use this prompt to start a clean Codex chat from `A:\PROYECTOS\OPENCODE\Reaper Manager`.
 
 ```text
@@ -8,7 +11,7 @@ Trabaja en `A:\PROYECTOS\OPENCODE\Reaper Manager`.
 Objetivo: continuar la implementacion limpia de `vocal-level` V2 para ReaperManager. Lee primero:
 
 - `AGENTS.md`
-- `docs/agent-loop.md`
+- `docs/archive/agent-loop.md`
 - `docs/vocal-level-v2-brief.md`
 - `docs/vocal-level-precomp.md`
 - `.codex/workflows/vocal-level-v2.md`

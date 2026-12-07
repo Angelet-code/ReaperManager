@@ -1,5 +1,8 @@
 # Bucle Multiagente
 
+> Archivado el 2026-12-07. Describe el bucle multiagente de Codex para `vocal-level` V2, cuyo último trabajo es de
+> mayo de 2026. Para retomarlo, vuelve a moverlo a `docs/` y actualiza su estado.
+
 Este proyecto usa un unico repositorio Git y cuatro areas de trabajo. El objetivo es iterar sin chats inconexos ni variantes perdidas, separando el proyecto estable del laboratorio de funcionalidades.
 
 ## Areas
@@ -43,7 +46,7 @@ subagente.
 - El trabajo activo vive en `feature/vocal-level-precomp`.
 - Cada hito se commitea y se sube: spec, implementacion, fixes de revision.
 - No se hace force push salvo decision explicita.
-- Para abrir un chat limpio, usar `docs/new-chat-start-prompt.md`.
+- Para abrir un chat limpio, usar `docs/archive/new-chat-start-prompt.md`.
 
 ## Reglas De Seguridad
 

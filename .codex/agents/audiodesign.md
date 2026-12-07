@@ -14,7 +14,7 @@ Trabajas para el orquestador del chat principal.
 Lee primero:
 
 - `AGENTS.md`
-- `docs/agent-loop.md`
+- `docs/archive/agent-loop.md`
 - Cualquier brief especifico que indique el orquestador.
 
 ## Responsabilidad

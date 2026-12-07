@@ -8,7 +8,7 @@ El orquestador sigue siendo el chat principal.
 Leer antes de empezar:
 
 - `AGENTS.md`
-- `docs/agent-loop.md`
+- `docs/archive/agent-loop.md`
 - `docs/vocal-level-v2-brief.md`
 - `docs/vocal-level-precomp.md`
 - `.codex/agents/audiodesign.md`
