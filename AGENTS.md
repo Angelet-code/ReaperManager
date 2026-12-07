@@ -61,6 +61,10 @@ node .\bin\reaper-manager.js undo --count 1
 - Never delete tracks, FX, sends, files, or REAPER configuration unless the user explicitly asks for that destructive action (`remove-fx`, `delete-tracks`, `rock-template` clears tracks).
 - The bridge wraps each supported command in one REAPER undo block. For multi-step user requests, prefer multiple focused commands so the user can undo task-by-task instead of one giant undo.
 - If a plugin cannot be resolved, report the error instead of guessing a different plugin.
+- In music sessions: ask the user to save the project early; edit their live work surgically (dump, delete,
+  write) rather than regenerating it; check every build response; load heavy plugins one at a time (SWAM
+  froze REAPER).
+- Never type into plugin windows during computer use: the keystrokes trigger REAPER shortcuts.
 
 ## Plugin Defaults
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T00:49:57.620Z",
+  "generated": "2026-12-07T15:47:14.493Z",
   "root": "knowledge/composition",
   "count": 179,
   "notes": [
@@ -8505,7 +8505,7 @@
         "legato-overlap-and-attack-offsets",
         "cc-expression-phrase-shapes"
       ],
-      "words": 1711
+      "words": 1885
     },
     {
       "id": "performance.modeled-instruments-swam",
@@ -8876,16 +8876,19 @@
         "criterio del usuario"
       ],
       "use_when": "Before writing any music for this user, in any style. Read it with every workflow.",
-      "summary": "The user is a sound engineer who judges by ear. Their validated preferences beat any book rule. Write idiomatic parts per instrument, make the MIDI expressive, mark sections with space and contrast, and get the real chart/reference before writing a cover.",
+      "summary": "The user is a sound engineer who judges by ear. Each rule here is the best found so far, labelled with its evidence, where it was heard and how far it reaches. Inside that scope it beats any book rule; outside it, it is a strong hint. Write idiomatic parts per instrument, make the MIDI expressive, mark sections with space and contrast, and get the real chart/reference before writing a cover.",
       "sources": [
-        "user feedback sessions Oct 2026 (Claude memory: music-arrangement-principles, beat-making-preferences)"
+        "user feedback sessions Oct–Nov 2026 (Claude memory: music-arrangement-principles, beat-making-preferences)",
+        "A/B on La Forja del Alba bars 52–64 (2026-11-02)",
+        "Fantasía de San Juan and Remanso, guitar (Nov 2026)"
       ],
       "related": [
         "START-HERE",
         "compose-film-cue",
-        "arrange-modern-song"
+        "arrange-modern-song",
+        "library-translation-table"
       ],
-      "words": 1603
+      "words": 2127
     },
     {
       "id": "workflow.validate-generated-midi",
