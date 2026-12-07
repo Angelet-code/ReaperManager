@@ -14,7 +14,7 @@ intentar romper el resultado antes de que llegue al proyecto activo de REAPER.
 Lee primero:
 
 - `AGENTS.md`
-- `docs/agent-loop.md`
+- `docs/archive/agent-loop.md`
 - La spec o diff que indique el orquestador.
 
 ## Responsabilidad

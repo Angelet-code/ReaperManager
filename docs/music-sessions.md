@@ -112,11 +112,14 @@ Articulation facts (Kontakt names C3 = MIDI 60):
 - Never guess a keyswitch from a screenshot at 100%: set Kontakt `VIEW > Zoom 200%`, read the Mapping
   page, then confirm by sending one test note (`add_midi` at bar 1 beat 0.6), `transport` play/stop
   (`{"type":"transport","action":"play","bar":1}`), check which articulation lights up, and `undo`.
-- SWAM: CC11 expression as one continuous phrase curve (never dip between slurred notes; fall to ~20
-  before the last note-off for a natural release), CC1 vibrato depth (delayed on long notes); overlap =
-  slur, gap = tongued. Velocity on a slurred note sets portamento time (Portamento Control = Velocity):
-  use ~110–120 for clean slurs, lower only for a deliberate glide (horn max portamento is 2.4 s). On
-  attacked notes velocity sets attack hardness. Check `Transpose` and `Pitch Bend Up/Down` with
+- SWAM: CC11 expression as one continuous phrase curve (never dip between slurred notes), CC1 vibrato depth
+  (delayed on long notes); overlap = slur, gap = tongued. Velocity on a slurred note sets portamento time
+  (Portamento Control = Velocity); on attacked notes it sets attack hardness. The values to use (slur velocity
+  by note length, phrase onset and final fall, timing, overlap) are the set the user chose by ear in
+  `knowledge/composition/workflows/user-taste.md` R17, implemented by the engine's `modeled` style
+  (`src/music/styles/modeled.js`, `src/music/profiles/swam.json`); do not
+  restate them here. The earlier recipe (slurs always at 110–120, the final CC11 sunk to ~20) was version A
+  of that comparison and was rejected. Check `Transpose` and `Pitch Bend Up/Down` with
   `fx_params` after loading: SWAM French Horn F defaults to Transpose -12 and ±12 bend (set to 0 and ±2,
   normalized Transpose 0.93 = 0). Load one per command.
 - Albion longs/legato sample attacks are slow: start notes ~0.04–0.05 beat early, slurred legato notes

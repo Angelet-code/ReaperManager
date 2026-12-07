@@ -105,8 +105,8 @@ Fuente: https://static.audiomodeling.com/manuals/woodwinds/SWAM%20Solo%20Woodwin
     de los solistas SWAM queda en mediana 66–68 (p90 87–90), y ninguna nota supera 95. La fórmula solo
     llega a 105–125 con dinámicas extremas, que los ajustes de balance de las versiones v2–v5 recortaron.
 - **Portamento por velocidad**: depende de la velocidad del note-on de la nota que solapa. Con Portamento
-  Max Time por debajo de 0,15 no hay portamento. Esto coincide con nuestra regla de 110–120 para ligados
-  limpios.
+  Max Time por debajo de 0,15 no hay portamento. Esto coincidía con la regla de entonces de 110–120 para ligados
+  limpios (versión A; la elegida después de oído es la B de `user-taste.md` R17).
 - **Attack Control**: Vel. Hard, Vel. Soft o *Expression*. En modo Expression, el ataque sigue la forma de
   la curva al entrar. **Attack-Expr. Bias** endurece el ataque según el valor de expresión en el note-on.
 - Si Note Off Velocity está desactivado, el note-off vale 112. SWAM llama C3 al MIDI 60 (el número no
@@ -442,7 +442,8 @@ ejecuciones. `FORJA_OUT=<carpeta>` escribe en otra carpeta sin tocar `out/`. B c
   (≥ 0,5 s), ±6, con 4 menos en cuerda. La trompa nunca baja de 100, porque su portamento máximo es de
   2,4 s.
   - No se copian los 47–75 de Sample Modeling: en SWAM la velocidad baja alarga el portamento, y el
-    usuario ya validó de oído 110–120 para ligados limpios.
+    usuario había validado de oído 110–120 para ligados limpios (versión A; sustituida por la B de
+    `user-taste.md` R17 tras el A/B del 2 nov).
 - **SWAM, frase**:
   - CC11 empieza 150 ms (viento) o 120 ms (cuerda) antes del note-on, desde el 60 % del objetivo;
   - llega al objetivo en 90/110 ms;

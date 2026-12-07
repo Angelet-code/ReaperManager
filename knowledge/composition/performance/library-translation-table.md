@@ -52,6 +52,23 @@ Reference libraries (batch 1), for reading their numbers:
 - **Sample Modeling**: CC11 = expression, CC1 = vibrato depth, CC19 = vibrato rate. This is the same
   scheme as SWAM, but the trumpet demos sit at a CC11 median of about 90.
 
+## Pitch, keyswitch and loading facts the user corrected
+
+Moved from [[user-taste]] R11 and R13 (Oct 2026): library facts, not taste. Status **M** unless marked.
+
+- A bridge-created Kontakt instance is empty: tell the user exactly which .nki to load, or load a captured
+  patch (`docs/music-sessions.md`). Owned libraries (Oct 2026; SSO added Nov 2026): Albion ONE (strings,
+  brass low/mid/high, woods), HZ01/HZ02 percussion, Mysteria choir textures, Rise and Hit, SWAM solo
+  instruments (risky: load one at a time).
+- **EZbass**: write an octave above real pitch; low E = MIDI 40, not 28.
+- **Ample Bass J**: C3 = 60; playable from MIDI 40. Notes 24–33 are latching keyswitches (sustain, mute,
+  slide, hammer, slap, pop), so a bass note there switches articulation. Switch technique like a real player,
+  and never randomize velocity (126–127 = accent).
+- **SWAM** solo instruments: concert pitch, with CC11 expression per note and delayed CC1 vibrato on long
+  notes.
+- **Drums**: Toontrack GM-style map (36 kick, 38 snare, 42/44/46 hats, 49/57 crashes, 51 ride; toms
+  48/47/45/43/41), one drum piece per track.
+
 ## Rules
 - R1 `MUST` Transfer **player** numbers (normalized shape, ms, share of the note) between libraries.
   Never transfer **absolute CC levels or velocity values** between libraries.

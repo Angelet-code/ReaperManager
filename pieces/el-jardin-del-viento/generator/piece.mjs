@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { createPiece } from "file:///A:/PROYECTOS/OPENCODE/Reaper%20Manager/src/music/index.js";
+import { createPiece } from "../../../src/music/index.js";
 import { TRACKS, BREATH_GROUPS, BUILD_TRACKS } from "./tracks.mjs";
 import { exposition } from "./parts/exposition.mjs";
 import { adventure } from "./parts/adventure.mjs";

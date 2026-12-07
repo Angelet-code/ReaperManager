@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Local Codex-to-REAPER assistant bridge for mix setup tasks.",
+  "description": "Local agent-to-REAPER bridge: mix commands, music engine and render-and-measure.",
   "bin": {
     "reaper-manager": "./bin/reaper-manager.js"
   },
