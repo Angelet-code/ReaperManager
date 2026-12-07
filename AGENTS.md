@@ -44,6 +44,10 @@ node .\bin\reaper-manager.js undo --count 1
   the bridge: `build_beat` tempo/meter maps, saving projects, render-and-measure, guitar fingering channels,
   folder tracks, Kontakt patches (capture/load), SSO/Albion/Symphony Series/SWAM keyswitches and CC behaviour,
   gain plugins.
+- `docs/score-library.md`: 507 real scores (MusicXML) indexed as searchable passages, corpus statistics on
+  doubling, melody carriers, forces per dynamic and spacing, and note-by-note measurements of anechoic orchestral
+  players. Read before orchestrating; look passages up with `scripts/score-library/query.py` instead of loading
+  the catalogue. Measured evidence, not validated by ear.
 - `docs/music-engine.md`: the generator in `src/music`. `node scripts/new-piece.mjs` starts a piece; libraries
   are profiles in `src/music/profiles/*.json`; onboard one with `scripts/calibrate-instrument.mjs` (renders
   through REAPER only with the user's OK).

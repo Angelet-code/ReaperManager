@@ -1,0 +1,29 @@
+{
+ "_about": "Findings of anechoic_check.py that were looked at one by one and accepted. One entry = one finding: stem, check, score position q (quarters from the start) and MIDI pitch. An entry is only for a case whose time or pitch was confirmed by other means (say which in 'why'); a finding nobody has looked at stays failing. Entries that no longer occur are reported by the checker so the list does not rot.",
+ "fl1_6": [
+  {
+   "check": "unmatched",
+   "q": 0.0,
+   "midi": 93,
+   "why": "bar 1: the annotation gives the flutes C#5 and C#6 and no A. The player's track starts a note at 4.33 s (the interpolated time is 4.329 s), so the time is right; its octave is the open 'octave' finding of the same note."
+  },
+  {
+   "check": "unmatched",
+   "q": 126.0,
+   "midi": 84,
+   "why": "bar 32, first of the repeated sixteenths: the annotation has no row for it. The track shows a soft re-articulation (5 dB dip) at 118.19-118.20 s; the interpolated time is 118.199 s."
+  },
+  {
+   "check": "octave",
+   "q": 0.0,
+   "midi": 93,
+   "why": "bar 1: the edition has A6 and the flautist plays A5 (strongest partial at 892 Hz, the next ones at 1780 and 2682 Hz, 23 dB under it, read on 4.5-5.0 s of his track)."
+  },
+  {
+   "check": "take-pitch",
+   "q": 0.0,
+   "midi": 93,
+   "why": "bar 1: the edition has A6 and the flautist plays A5 (strongest partial at 892 Hz, the next ones at 1780 and 2682 Hz, 23 dB under it, read on 4.5-5.0 s of his track). The take 'fraseo' plays what he plays (patch_lab.AS_PLAYED)."
+  }
+ ]
+}
