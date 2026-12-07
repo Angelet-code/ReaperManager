@@ -1,4 +1,4 @@
-import { findPatch, loadProfiles } from "file:///A:/PROYECTOS/OPENCODE/Reaper%20Manager/src/music/index.js";
+import { findPatch, loadProfiles } from "../../../src/music/index.js";
 
 export const TRACKS = {
   "FL": { profile: "spitfire-sso/flutes" },

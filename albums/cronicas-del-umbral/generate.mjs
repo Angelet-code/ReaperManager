@@ -1,4 +1,4 @@
-import { createPiece, buildSpec } from "../../src/music/index.js";
+import { createPiece, buildSpec, checkPayload, formatPayloadReport, PayloadError } from "../../src/music/index.js";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -289,6 +289,16 @@ for (const item of midi.GUITAR || []) {
   }
   item.notes = forced;
 }
+// Lo que recibirá REAPER, tras la fusión de técnicas y los String Force: si hay eventos imposibles no se escribe nada.
+const KS = { GUITAR: (n) => n.pitch >= 31 && n.pitch <= 36 && n.len <= 0.031 };
+for (const [dest, sources] of Object.entries(mergeMap)) { const ks = new Set(sources.map(([, k]) => k)); KS[dest] = (n) => ks.has(n.pitch) && n.len <= 0.041; }
+const payload = checkPayload(midi, { timeline: p.timeline, keyswitches: (track, n) => KS[track]?.(n) ?? false });
+for (const line of formatPayloadReport(payload, { max: 30 })) console.error(line);
+// Pendiente de decidir por oído: los keyswitches de un item que empieza con nota en el beat 0 caen en el mismo
+// pulso que la nota (Math.max(0, beat - .05)). Se listan, pero no bloquean la escritura; cualquier otro error sí.
+const blocking = payload.errors.filter((e) => e.code !== "keyswitch");
+if (payload.errors.length > blocking.length) console.error(`AVISO: ${payload.errors.length - blocking.length} keyswitches en el mismo pulso que su nota (ver lista arriba)`);
+if (blocking.length) throw new PayloadError({ ...payload, errors: blocking }, OUT);
 writeFileSync(join(OUT, "midi.json"), JSON.stringify(midi));
 mkdirSync(join(OUT, "cmd"), { recursive: true });
 for (const [track, items] of Object.entries(midi)) writeFileSync(join(OUT, "cmd", `${track.replace(/[^A-Z0-9]+/gi,"_")}.json`), JSON.stringify({ type: "replace_midi", track, midi: items }));
