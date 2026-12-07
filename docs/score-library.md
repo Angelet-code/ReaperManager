@@ -151,9 +151,13 @@ working register, not the range).
 
 Beethoven, Symphony 7, first movement, bars 1–53: one player per instrument recorded alone in an anechoic
 room, all at the same gain, so level differences between tracks are real. Every note is labelled from the
-score (written dynamic, slur, staccato) through the hand-made PHENICX alignment: 3,106 notes. That alignment
-gives the wrong score position to some notes (two notes at one position, the rest of the bar a sixteenth
-early); its order and its times are right, and `timed_events` matches such runs by order.
+score (written dynamic, slur, staccato) through the hand-made PHENICX alignment: 3,483 of 3,770 written notes
+(regenerated 7 Dec 2026; the viola's tremolo strokes now count as their repeats). That alignment gives the
+wrong score position to some notes (two notes at one position, the rest of the bar a sixteenth early); its
+order and its times are right, and `timed_events` matches such runs by order. Each note in the JSON says how
+it was matched (`src`: `position` 3,451, `order` 32) and whether the end of its window came from an
+interpolated neighbour (`next_interpolated`, 179). The 287 notes not measured are counted per track and reason
+under `skipped` (279 with no annotation row, 6 with too short a window, 2 not sounding).
 `python -I scripts/score-library/anechoic_measure.py --summary` prints every table.
 
 **Level of one player** (frontal microphone at about 2 m, dB relative to one violin at the same written
@@ -162,12 +166,12 @@ dynamic).
 | | Flute | Oboe | Clarinet | Bassoon | Horn | Trumpet | Viola | Cello | Double bass |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | at p | +8 | +6 | +7 | +9 | +16 | – | +1 | +6 | +11 |
-| at ff | +7 | +5 | +8 | +4 | +15 | +20 | +2 | +12 | +7 |
+| at ff | +7 | +5 | +8 | +4 | +15 | +20 | +5 (2 notes) | +12 | +7 |
 
 - A section of 14 violins is about 11.5 dB above one violin: roughly one flute or clarinet plus 4 dB, one horn
   minus 4 dB, one trumpet minus 8 dB.
 - From written p to written ff one player gains only 7–8.5 dB (flute 7.5, oboe 6.7, clarinet 8.5, horn 6.7,
-  violin 8.2, viola 8.6; bassoon 3.4). Written pp and p are the same level on the strings (−63.1 and −63.3).
+  violin 8.2; bassoon 3.4; the viola's 12.0 rests on 2 ff notes). Written pp and p are the same level on the strings (−63.1 and −63.3).
   The rest of an orchestral crescendo is the added players in the table further up, and brightness: the
   spectral centroid rises by 1.28 on the flute, 1.34 on the clarinet, 1.15 on the violin and 1.11 on the horn
   between soft and loud notes.
@@ -175,7 +179,7 @@ dynamic).
 **Start and end of a note.**
 
 - Attack from −20 dB to −3 dB of the note's level: oboe 15 ms, flute, clarinet and bassoon 25, horn and
-  trumpet 30, violin 35, cello 45, viola and double bass 50. It does not change between soft and loud notes.
+  trumpet 30, violin 35, cello and viola 45, double bass 50. It does not change between soft and loud notes.
 - After the player lets go, the instrument alone falls 20 dB in: flute 70 ms, clarinet and oboe 100, trumpet
   120, bassoon 130, viola 155, violin 170, horn 320, cello and double bass 450.
 
@@ -200,7 +204,8 @@ dynamic).
   reaching its width about 0.2 s in), flute 53 % (±12 cents, 4.5 Hz, about 0.25 s in), viola 46 % (±16 cents,
   5.7 Hz), bassoon 28 %, clarinet and horn none.
 - A held wind note peaks in its first quarter and loses about 4 dB by the end; brass peak at 15 % and lose
-  8 dB; violin and viola swell — 5–7 dB down at the start, peak at 40 % of the note, 7 dB down at the end;
+  8 dB; the violin swells — 5 dB down at the start, peak at 40 % of the note, 7 dB down at the end — and the
+  viola peaks earlier (30 %) and falls further (11 dB down at the end, 64 notes);
   the flute stays flat within 2 dB.
 - The players sit 3–14 cents above A = 440 (flute and trumpet about +25).
 

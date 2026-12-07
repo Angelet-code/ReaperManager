@@ -231,6 +231,8 @@ def measure_track(stem, score, codes, path=None):
     spans = changing_spans(part)
 
     out = []
+    # why a score note has no row in the JSON: counted, written to the JSON and printed, never dropped silently
+    skipped = {"no_annotation_row": 0, "window_too_short": 0, "not_sounding": 0, "onset_too_late": 0}
     prev_ref = None
     prev_end_q = None
     for k, e in enumerate(ev):
@@ -238,6 +240,7 @@ def measure_track(stem, score, codes, path=None):
         adjacent = prev_end_q is not None and prev_end_q >= on - 0.05
         p_ref, prev_ref, prev_end_q = prev_ref, None, on + dur
         if e["row"] is None:
+            skipped["no_annotation_row"] += 1
             continue
         t_exp = e["t"]
         nxt = ev[k + 1] if k + 1 < len(ev) else None
@@ -252,9 +255,11 @@ def measure_track(stem, score, codes, path=None):
             b_t = min(b_t, t_next - 0.03)
         b = int(np.searchsorted(te, b_t))
         if b - a < 4:
+            skipped["window_too_short"] += 1
             continue
         ref = float(np.percentile(env[a:b], 90))
         if ref < floor + 12:      # the player is not sounding here
+            skipped["not_sounding"] += 1
             continue
         prev_ref = ref
         i_tr = trough(te, env, t_exp)
@@ -279,6 +284,7 @@ def measure_track(stem, score, codes, path=None):
                 t_rise = float(te[i_tr + int(up6[0])])
         i_on = int(np.searchsorted(te, t_on))
         if b - i_on < 4:
+            skipped["onset_too_late"] += 1
             continue
         ip = i_on + int(np.argmax(env[i_on:b]))
         i_lim = int(np.searchsorted(te, (t_next + 0.04) if t_next is not None else t_exp + written_s + 2.0))
@@ -358,6 +364,9 @@ def measure_track(stem, score, codes, path=None):
         r3 = (lambda v, nd=1: None if v is None else round(v, nd))
         out.append({
             "track": stem, "part": part_name, "bar": e["bar"], "q": on, "midi": e["midi"], "chord": e["chord"],
+            # where t_on's reference comes from: 'position' or 'order' (an annotation row; 'order' is the weaker
+            # match). The end of the window can come from an interpolated next note: next_interpolated.
+            "src": e["src"], "next_interpolated": bool(nxt and nxt["row"] is None),
             "qdur": dur, "written_q": e["written_q"], "rep": e["rep"], "dyn": e["dyn"], "accent": e["accent"],
             "changing": any(s <= on < t for s, t in spans), "slur": e["slur"], "slur_start": e["slur_start"],
             "stacc": e["stacc"], "t_on": round(t_on, 4), "ann_on": t_exp, "separated": separated,
@@ -369,7 +378,7 @@ def measure_track(stem, score, codes, path=None):
             "cents": r3(cents), "vib_ext": r3(vib_ext), "vib_rate": r3(vib_rate, 2), "vib_delay": r3(vib_delay, 3),
             "centroid": None if cen is None else round(cen),
         })
-    return out, floor, len(ev)
+    return out, floor, len(ev), skipped
 
 
 def med(v):
@@ -611,13 +620,17 @@ def main():
         codes = mxl.instrument_codes(score)
         allnotes = []
         floors = {}
+        skipped = {}
         for stem in TRACKS:
-            ns, floor, total = measure_track(stem, score, codes)
+            ns, floor, total, skip = measure_track(stem, score, codes)
             floors[stem] = floor
+            skipped[stem] = {"score_notes": total, "measured": len(ns), **skip}
             allnotes += ns
-            print(f"{stem:10} {len(ns):4} of {total:4} score notes measured, noise floor {floor:.1f} dB", flush=True)
+            why = ", ".join(f"{k} {v}" for k, v in skip.items() if v)
+            print(f"{stem:10} {len(ns):4} of {total:4} score notes measured, noise floor {floor:.1f} dB"
+                  + (f" (not measured: {why})" if why else ""), flush=True)
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
-        json.dump({"floors": floors, "notes": allnotes, "tables": tables(allnotes)},
+        json.dump({"floors": floors, "skipped": skipped, "notes": allnotes, "tables": tables(allnotes)},
                   open(OUT, "w", encoding="utf-8"))
     data = json.load(open(OUT, encoding="utf-8"))
     summary(data["notes"])
