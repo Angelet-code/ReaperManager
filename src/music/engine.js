@@ -9,6 +9,7 @@ import { clamp } from "./core/util.js";
 import * as pitch from "./core/pitch.js";
 import { fixSamePitchOverlaps, checkNotes, checkMonophonic, findClashes, lintIdiom } from "./core/validate.js";
 import { trackItems, buildSpec, writeBridgeFiles } from "./core/bridge.js";
+import { checkPayload } from "./core/payload.js";
 import { loadProfiles, resolveTrack } from "./profiles/profiles.js";
 import { createBreathPlanner } from "./styles/breath.js";
 import { performSampled } from "./styles/sampled.js";
@@ -151,14 +152,22 @@ export function createPiece(spec) {
     return api;
   }
 
-  // Trim same-pitch overlaps, default velocities, then check ranges, monophony and idiom.
+  // Trim same-pitch overlaps (listed in overlapFixes and counted in the warnings), default velocities, then
+  // check ranges, monophony and idiom.
   function check({ clashSkip } = {}) {
     if (!performed) perform();
     const errors = [], warns = [];
     const perf = [];
+    const overlapFixes = {};
     for (const [name, d] of Object.entries(score.tracks)) {
       const r = resolve(name);
-      fixSamePitchOverlaps(d);
+      const fix = fixSamePitchOverlaps(d);
+      if (fix.removed.length || fix.trimmed.length) {
+        overlapFixes[name] = { removed: fix.removed, trimmed: fix.trimmed };
+        const first = [...fix.removed, ...fix.trimmed].sort((a, b) => a.pos - b.pos)[0];
+        const residual = fix.trimmed.filter((t) => t.residual).length;
+        warns.push(`${name}: same pitch and channel overlapping: ${fix.removed.length} duplicates dropped, ${fix.trimmed.length} notes trimmed${residual ? ` (${residual} still overlap)` : ""}, first at ${timeline.fmtPos(first.pos)} pitch ${first.pitch}`);
+      }
       for (const n of d.notes) n.vel = clamp(n.vel ?? 90);
       // a CC point without a number reaches the bridge as null and REAPER rejects the whole item
       const blank = d.cc.filter((c) => !Number.isFinite(c.pb ?? c.value));
@@ -171,7 +180,7 @@ export function createPiece(spec) {
     }
     const unpitched = Object.keys(score.tracks).filter((n) => ["percussion", "drums"].includes(resolve(n).style));
     const clashes = findClashes(score.tracks, timeline, { skip: clashSkip ?? unpitched, selfCheck: Object.keys(score.tracks).filter((n) => resolve(n).style === "sampled-long") });
-    return { errors, warnings: [...warnings, ...warns], lint: lintIdiom(perf, timeline), clashes, breaths: breathLog };
+    return { errors, warnings: [...warnings, ...warns], lint: lintIdiom(perf, timeline), clashes, breaths: breathLog, overlapFixes };
   }
 
   // items per track, split at the section bars (single-item tracks: { single: [names] })
@@ -181,15 +190,19 @@ export function createPiece(spec) {
     const S = new Set(single);
     return Object.fromEntries(Object.entries(score.tracks).map(([t, d]) => [t, trackItems(d, timeline, { bounds: B, names: N, single: S.has(t), title })]));
   }
-  function writeBridge(dir, { build, ...opts } = {}) {
+  // The payload against the performed notes: for generators that edit the items of toBridge() themselves.
+  const checkBridge = (midi, o = {}) => checkPayload(midi, { timeline, source: score.tracks, ...o });
+  // Fails (PayloadError, nothing written) if the payload has impossible events; validate: "warn" lists them
+  // and writes anyway. The report stays in piece.payload.
+  function writeBridge(dir, { build, validate, ...opts } = {}) {
     const midi = toBridge(opts);
-    writeBridgeFiles(dir, midi, build ? buildSpec(timeline, build) : null);
+    api.payload = writeBridgeFiles(dir, midi, build ? buildSpec(timeline, build) : null, { validate, timeline, source: score.tracks });
     return midi;
   }
 
   const api = {
     spec, timeline, score, tracks: score.tracks, random, rng, registry, options, sections, sectionAt, warnings, stats, breathLog,
-    resolve, setSections, perform, check, toBridge, writeBridge,
+    resolve, setSections, perform, check, toBridge, checkBridge, writeBridge, payload: null,
     // writing
     pos: timeline.pos, barLen: timeline.barLen, note: score.note, noteAt: score.noteAt, chord: score.chord, cc: score.cc, pb: score.pb,
     ramp: score.ramp, line: score.line, dyn: score.dyn, harm: score.harm, progression: score.progression,

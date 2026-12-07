@@ -2,19 +2,28 @@
 // by track name, so they follow the piece's declarations. Each returns { errors, warnings } lines.
 import { interp } from "./curves.js";
 
-// Same pitch overlapping: the first note's note-off would kill the second → trim the first; an identical
-// onset is a duplicate and is dropped. Mutates and returns the track's notes (sorted).
+// Same pitch overlapping on the same channel: the first note's note-off would kill the second → trim the
+// first; an identical onset is a duplicate and is dropped. Notes on different channels are left alone (on a
+// guitar the channel is the string: the same pitch on two strings is two notes). Mutates the track's notes
+// (sorted) and says what it did: { notes, removed: [{ pos, pitch, chan, len, vel }], trimmed: [{ pos, pitch,
+// chan, from, to, next (onset that cut it), residual (it still reaches that onset: the 0.04 floor) }] }.
 export function fixSamePitchOverlaps(d) {
   d.notes.sort((a, b) => a.pos - b.pos || a.pitch - b.pitch);
+  const cut = new Map();
   for (let i = 0; i < d.notes.length; i++) for (let k = i + 1; k < d.notes.length; k++) {
     const a = d.notes[i], b = d.notes[k];
     if (b.pos > a.pos + a.len + 0.01) break;
-    if (b.pitch !== a.pitch) continue;
+    if (b.pitch !== a.pitch || (b.chan ?? 0) !== (a.chan ?? 0)) continue;
     if (Math.abs(b.pos - a.pos) < 0.005) { b.dup = true; continue; }
-    a.len = Math.max(0.04, b.pos - a.pos - 0.02);
+    const len = Math.max(0.04, b.pos - a.pos - 0.02);
+    if (len !== a.len) cut.set(a, { from: cut.get(a)?.from ?? a.len, next: b.pos });
+    a.len = len;
   }
+  const row = (n) => ({ pos: n.pos, pitch: n.pitch, chan: n.chan ?? 0 });
+  const removed = d.notes.filter((n) => n.dup).map((n) => ({ ...row(n), len: cut.get(n)?.from ?? n.len, vel: n.vel }));
   d.notes = d.notes.filter((n) => !n.dup);
-  return d.notes;
+  const trimmed = [...cut].filter(([n]) => !n.dup).map(([n, c]) => ({ ...row(n), from: c.from, to: n.len, next: c.next, residual: n.pos + n.len > c.next - 1e-9 }));
+  return { notes: d.notes, removed, trimmed };
 }
 
 export function checkNotes(name, d, range, timeline) {

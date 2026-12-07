@@ -52,6 +52,7 @@ src/music/
     humanize.js           deriva de banda, swing (mismo cálculo que swing_midi), humanización
     validate.js           rango, monofonía, solapes de misma altura, choques sostenidos, lint por instrumento
     bridge.js             ítems por sección (replace_midi) y build_beat
+    payload.js            comprobación del payload final de replace_midi (lo que recibe REAPER)
   writing/                pad, bass, harpArp (suelo Do3), roll, pedal, pizzBass; timbal, plato, percusión por zonas
   styles/                 sampled (legato/longs), simple (cortos, piano, percusión, batería), modeled (SWAM),
                           breath (respiraciones), breath-layer (soplo SWAM), balance
@@ -86,6 +87,53 @@ p.writeBridge("./out", { build: { tracks: [...] } });
 ```
 
 `node scripts/new-piece.mjs --dir "<carpeta>" --template orquesta|banda|beat` crea todo esto listo para correr.
+
+## Comprobación del payload
+
+`check()` mira las notas interpretadas; `writeBridge()` comprueba además lo que se va a enviar, ya troceado
+en ítems (`core/payload.js`, `checkPayload`). Con errores **no escribe nada** y lanza `PayloadError` con la
+lista (pista, compás del ítem, altura, pulso), así que el generador sale con código distinto de 0.
+
+| Error | Qué es |
+|---|---|
+| `non-finite`, `pitch`, `velocity`, `channel` | valor no finito; altura no entera o fuera de 0–127; velocity fuera de 1–127; canal fuera de 0–15 |
+| `beat-negative`, `length` | la nota empieza antes de su ítem; `len <= 0` |
+| `outside-item`, `past-end` | empieza fuera de la longitud del ítem; acaba después (REAPER la corta ahí) |
+| `overlap` | misma pista, canal y altura sonando dos veces a la vez |
+| `count`, `missing`, `extra` | el payload no tiene las mismas notas que la interpretación (lista de las que faltan) |
+| `keyswitch` | keyswitch en el mismo pulso que la nota a la que afecta |
+| `cc`, `item` | evento de controlador o ítem mal formado |
+
+Aviso `moved`: nota que empieza más tarde de lo escrito (ver abajo). Los ataques anticipados salen resumidos
+en una línea (cuántos, cuántos ms, por pista); cualquier otra nota movida se lista una a una.
+
+### Eventos escritos justo antes de un límite de sección
+
+`trackItems` parte cada pista en un ítem por sección. Con lo que empieza hasta 0,3 negras antes de un límite:
+
+| Evento | Qué hace | En el informe |
+|---|---|---|
+| Acaba antes del límite (keyswitch adelantado a un golpe en el primer tiempo, última nota corta de la sección) | Se queda donde está escrito, en el ítem de su sección. Si esa sección no tiene nada más, el ítem ocupa solo el compás del evento; si está antes del primer límite (pieza que deja libre el compás 1), el primer ítem empieza en ese compás | nada |
+| Sigue sonando al cruzar el límite (ataque adelantado para compensar la latencia de la librería) | Pasa al ítem de la sección siguiente y empieza en el límite: pierde su adelanto (en El jardín del viento, 435 notas: 0–98 ms, mediana 49) | aviso `moved`, resumido |
+| Keyswitch que sigue pulsado al cruzar el límite | Igual que el anterior: cae en el mismo pulso que su nota | error `keyswitch`; se arregla en el generador, acabándolo antes del límite (los de `writing/` ya lo hacen) |
+
+Hasta el 2026-12-06 el primer caso también se movía al pulso 0 del ítem siguiente y quedaba con longitud
+negativa, sin aviso. REAPER guarda una nota así como una nota de 1 tick en el primer pulso del ítem (visto en
+el `.rpp` de El jardín del viento): el keyswitch cae en el mismo tick que su golpe y la última semicorchea de
+una sección suena en el primer tiempo de la siguiente, casi sin duración.
+
+El segundo caso no se ha cambiado: así suenan las piezas hechas con el motor, y escribir
+esos ataques en su sitio obliga a que los ítems se solapen o empiecen antes de su sección. El generador de
+El Atlas lo hace por su cuenta con `repairEarlyEvents` (ítems solapados); nadie ha comparado de oído las dos
+formas, así que queda pendiente de una prueba de escucha antes de cambiarlo aquí.
+
+- `p.writeBridge(dir, { validate: "warn" })` escribe igualmente y lista los casos: solo si el generador lo pide.
+- `p.checkBridge(midi)` da el mismo informe para generadores que retocan los ítems de `toBridge()` y escriben
+  ellos; `writeBridgeFiles(dir, midi, build, { source, timeline, keyswitches, validate })` hace lo mismo al escribir.
+- `node scripts/check-payload.mjs <out>... [--ks "PISTA=36,38"] [--json]` revisa payloads ya en disco (solo
+  lectura, sin comparar con la interpretación). Código de salida 1 si hay errores.
+- `check()` devuelve en `overlapFixes` las notas que `fixSamePitchOverlaps` eliminó o recortó, por pista, y lo
+  cuenta en los avisos. Solo compara notas del mismo canal (en guitarra el canal es la cuerda).
 
 ## Opciones de interpretación
 

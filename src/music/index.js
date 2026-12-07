@@ -8,5 +8,6 @@ export { interp, linear, thin, rampPoints, smooth, arc } from "./core/curves.js"
 export { clamp } from "./core/util.js";
 export { fixSamePitchOverlaps, checkNotes, checkMonophonic, findClashes, lintIdiom } from "./core/validate.js";
 export { trackItems, replaceMidi, buildSpec, writeBridgeFiles, fileNameOf } from "./core/bridge.js";
+export { checkPayload, formatPayloadReport, timelineFromBuild, PayloadError } from "./core/payload.js";
 export { loadProfiles, resolveTrack, findPatch, listProfiles, PROFILE_DIR } from "./profiles/profiles.js";
 export { swing, bandDrift, humanizeNotes } from "./core/humanize.js";

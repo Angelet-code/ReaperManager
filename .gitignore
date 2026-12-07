@@ -30,6 +30,10 @@ Thumbs.db
 # Reference recordings downloaded for measurement only (no redistribution)
 /reference-audio/
 
+# Symbolic score corpus (MusicXML/MuseScore, CC0 and research sets) plus its generated catalogue and
+# passage cards; rebuilt with scripts/score-library/
+/reference-scores/
+
 # Editor / other-assistant local state
 .vs/
 .kimi-input/
